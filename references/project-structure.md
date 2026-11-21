@@ -35,6 +35,8 @@ py -X utf8 D:\Codes\Luz-Project\scripts\project.py scaffold "智慧健身管理�
 
 仓库根目录的 `README.md` 面向第一次接手的开发者。开头一句说清使用对象和核心任务。接着介绍主要场景与实际成果，列出核心功能及使用角色，挑一条完整的业务流程说明发起、办理和结果。有可公开的界面或演示时放在项目介绍附近。 [中文 README 模板](../templates/项目骨架/README.md)
 
+README 可在快捷导航和主要章节使用少量与内容相符的 Emoji。保留中文名称和已有链接锚点，项目名称、启动命令、路径和文件名沿用原格式。 [GitHub Markdown 语法](https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax#using-emoji)
+
 技术架构写各端、服务、数据与外部依赖的实际职责。快速开始按环境与版本、取代码、装依赖、配置与迁移、启动与验证展开。每条命令标明工作目录和适用环境。验证给出本地地址或入口，以及一项开发者可复现的操作和预期结果。
 
 目录树只列实际存在的主要入口。功能、接口、测试与运维材料用仓库相对链接。协作一节登记实际的检查命令、评审方式和维护渠道。有许可证时链接原文件。开发交接前按 README 走一遍启动过程，核对链接与已实现功能，并清除模板占位符。入口、架构或启动命令变更时随代码更新 README。

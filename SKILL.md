@@ -9,6 +9,8 @@ metadata:
 
 负责项目目录、文件用途、阶段顺序、审批与变更。用户显式调用本技能或给出项目上下文（含 `LUZ_PROJECT_ROOT`）才启用矩阵。
 
+[项目开发与交付规范](references/handbooks/项目开发与交付规范.pdf)涵盖目录、职责、商业项目阶段和交接要求。执行时读取具体阶段手册。
+
 ## 调用协议
 
 以 [references/runbook.md](references/runbook.md) 为唯一执行手册。各方分工、依据、模板及质量规则见 [技能协作](references/skill-architecture.md)、[阶段检索](../Luz-Crawl/references/evidence-policy.md)、[文档验收](../Luz-Design/references/document-evidence.md) 和 `quality_rules.py list --owner luz-project --stage <阶段>`。
