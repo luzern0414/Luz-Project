@@ -23,7 +23,6 @@ import project_core as pc
 from estimate_policy import default_estimate
 from project_paths import STATE_CONFIG, STATE_DATA, ProjectError, deliver_root, is_legacy
 
-DOCS_INDEX_MARK = "文档导航"          # the first line of the docs/README.md that older versions generated
 SKELETONS = (("crawl/evidence.json", lambda v: isinstance(v, dict) and not v.get("sources") and not v.get("coverage") and not v.get("unresolved")),
              ("data/sources.json", lambda v: v == []), ("data/decisions.json", lambda v: v == []))
 
@@ -55,12 +54,6 @@ class _Plan:
         return [f"{m['from']}  →  {'[状态根] ' if m['root'] == 'state' else '[项目目录] '}{m['to']}" + (f"（{m['why']}）" if m["why"] else "") for m in self.moves]
 
 
-def _first_line(path: Path) -> str:
-    try:
-        return path.read_text(encoding="utf-8", errors="replace").splitlines()[0]
-    except (OSError, IndexError):
-        return ""
-
 
 def _plan_roots(plan: _Plan, root: Path) -> list[str]:
     """The move from the first layout to the two roots; ``root`` is the old project root, ``plan.state`` the new state root."""
@@ -71,12 +64,6 @@ def _plan_roots(plan: _Plan, root: Path) -> list[str]:
             plan.add(root / name, state / name, "state", name, name)
     if (root / "README.html").is_file():
         plan.add(root / "README.html", state / "backup" / "README.html", "state", "README.html", "backup/README.html", "旧索引页，由会话的汇总页取代")
-    docs_index = root / "docs" / "README.md"
-    if docs_index.is_file():
-        if DOCS_INDEX_MARK in _first_line(docs_index):
-            plan.add(docs_index, state / "backup" / "docs-README.md", "state", "docs/README.md", "backup/docs-README.md", "工具生成的文档导航，由汇总页取代")
-        else:
-            notes.append("docs/README.md 是手写的，没有移动；docs 根目录只放三个目录，请把它移出 docs")
     raw = root / "raw"
     if raw.is_dir():
         for child in sorted(raw.iterdir()):

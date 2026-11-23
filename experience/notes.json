@@ -506,7 +506,7 @@
       "text": "业务逻辑确认与功能清单的客户文字检查会把任何书名号当成“提及其他文件”，写法规时不要加书名号，直接写“个人信息保护法”；密钥类资料只问“已通过安全渠道发送 / 尚未发送”，项目专属问题的 example 要写成真实可抄的样子。",
       "replaced_at": "2026-11-18"
     },
-    "codified": "Luz-Design/references/document-evidence.md › 内容与引用"
+    "codified": "Luz-Design/docs/workflow/document-evidence.md › 内容与引用"
   },
   {
     "key": "xlsx-rebuild-reopens-approval",

@@ -32,7 +32,7 @@ def test_default_init_and_existing_manifest(root, tmp_path):
     readme = pc.deliver_root(root) / "README.md"
     assert readme.read_text(encoding="utf-8").startswith("# 流程测试\n\n为门店提供预约办理。\n")
     assert list(pc._stage_defs(root)) == [*cw.BATCHES, "implementation", "verification", "release", "operations", "handover"]
-    assert set(p.name for p in pc.locate(root, "docs").iterdir()) == {p.split("/")[1] for p in cw.FOLDERS}
+    assert set(p.name for p in pc.locate(root, "docs").iterdir()) == {p.split("/")[1] for p in cw.FOLDERS} | {"04-工程记录"}
     assert pc.validate_project(root, strict=True) == []
     assert flow_steps.next_report(root)["stage"] == "scope"
     assert pc.stage_context(root, "design", "luz-dev")["blockers"]

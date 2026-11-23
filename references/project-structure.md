@@ -2,26 +2,27 @@
 
 ## 项目目录标准
 
-新项目的目录骨架以 `src/`、`log/`、`docs/` 和 `config/` 为基础。`docs/` 按资料的来源和读者分为三组。骨架用 `project.py scaffold` 创建。启用阶段矩阵的初始化目录见[现行工具目录](#现行工具目录)。
+新项目的目录骨架以 `src/`、`docs/` 和 `config/` 为基础。`docs/` 按来源分为三组阶段资料，另设工程记录。骨架用 `project.py scaffold` 创建。启用阶段矩阵的初始化目录见[现行工具目录](#现行工具目录)。
 
 ```text
 项目名/
-├─ README.md              项目介绍、核心功能、运行方式和开发入口
 ├─ .gitignore             仓库忽略清单
 ├─ .env.example           环境变量名称和填法示例
+├─ README.md              项目介绍、核心功能和启动入口
 ├─ src/                   产品代码，按需分端或分模块
-├─ log/                   本地运行日志
 ├─ config/                应用及组件的配置来源
 ├─ infra/
-│  ├─ README.md          数据库迁移说明
 │  └─ migrations/         数据库迁移源码
 └─ docs/
    ├─ 01-原始资料/         收到的原件及现场原始记录
    ├─ 02-对接资料/         面向客户确认、签署、使用和接收的文档
-   └─ 03-开发资料/         面向开发、测试与运维的工作文档
+   ├─ 03-开发资料/         正式开发说明和原型
+   └─ 04-工程记录/         开发、测试、发布、运维及变更
 ```
 
 `test/` 放测试，`assets/` 放项目素材，`scripts/` 放项目维护脚本，`infra/deploy/` 放部署入口，`data/seeds/` 放开发和测试所需的可复用种子数据。按项目实际需要建立这些目录。测试专用样本随测试放在 `test/fixtures/`。
+
+工程调研、运行说明、测试证据、构建日志及运维记录分类放入 docs/04-工程记录。JSON 与日志只写项目、版本、步骤和结果，引用项目相对路径。正式阶段文件继续使用相应目录。已有 README 和 Git 管理文件沿用原位置。新项目在根目录写 README.md。 [工程记录与交付](../../Luz-Design/docs/workflow/project-records.md)
 
 ### 创建骨架
 
@@ -41,7 +42,7 @@ README 可在快捷导航和主要章节使用少量与内容相符的 Emoji。�
 
 目录树只列实际存在的主要入口。功能、接口、测试与运维材料用仓库相对链接。协作一节登记实际的检查命令、评审方式和维护渠道。有许可证时链接原文件。开发交接前按 README 走一遍启动过程，核对链接与已实现功能，并清除模板占位符。入口、架构或启动命令变更时随代码更新 README。
 
-`scaffold` 和 `init` 建立项目 README，`adopt` 在仓库缺少根目录 README 时补建。三种入口均可用 `--summary` 填写一句话简介。已有 README 由维护者按模板增补，保留原有项目事实和有效入口。
+`scaffold` 和 `init` 建立项目 README，`adopt` 在仓库缺少 README 时补建。三种入口均可用 `--summary` 填写一句话简介。已有 README 由维护者按模板增补，保留原有项目事实和有效入口。
 
 章节顺序参考 GreaterWMS 的功能演示、应用场景、架构介绍和分端启动。 [GreaterWMS README](https://github.com/GreaterWMS/GreaterWMS#readme)
 
@@ -52,7 +53,7 @@ README 可在快捷导航和主要章节使用少量与内容相符的 Emoji。�
 | Git 协作 | 分支、提交、评审和共享范围记录在项目 README。骨架的 `.gitignore` 将原始资料、商务文件、本地日志、秘密值与运行数据排除在默认提交范围外。见[项目 README 的 Git 约定](../templates/项目骨架/README.md#git-协作)与[忽略清单](../templates/项目骨架/.gitignore)。 |
 | 配置与日志 | 产品的非秘密配置集中在 `config/`，从 `config/config.toml` 登记维护来源。仓库的 `.env.example` 说明需注入的变量，环境实值按项目部署方式提供。配置模型、日志策略和实际检查由 Luz-Dev 维护。见[README 配置示例](../templates/项目骨架/README.md#配置)与[配置入口](../../Luz-Dev/references/configuration-entry.md)。 |
 | 数据库 | 迁移源码集中在 `infra/migrations/`。项目记录数据库、迁移工具、执行入口与验证位置。表结构随版本迁移，数据库的实现与验证细则见[技术底座](tech-baseline.md)与[Luz-Dev 工程规则](../../Luz-Dev/references/engineering-rules.md)。维护入口见[迁移说明模板](../templates/项目骨架/infra/README.md)。 |
-| 运行数据 | `log/` 供本地运行记录使用，部署日志按实际平台收集。数据库备份、真实数据和客户资料按项目授权单独保管。公开样本使用合成或脱敏数据。 |
+| 运行数据 | 需留存的项目日志按用途归入 docs/04-工程记录，部署日志按实际平台收集。数据库备份、真实数据和客户资料按项目授权单独保管。公开样本使用合成或脱敏数据。 |
 
 ### 01-原始资料
 
@@ -116,22 +117,23 @@ D:\Codes\NNN-项目名\                              项目目录（deliver_root
     01-需求对接\   客户需求、方案、确认和变更
     02-产品开发\   开发阶段的设计、实现与评审
     03-验收交付\   客户验收、使用与运行资料
+    04-工程记录\   开发、测试、发布、运维、变更
   src\ test\ assets\ infra\ scripts\                 产品的实现、测试、素材、部署与迁移（有东西要写时才建）
   data\schema users roles business fixtures seeds imports exports snapshots   开发与测试用的业务数据（有内容时才建）
   config\       产品自己的配置：project environments urls features validation.json（有内容要写的阶段才建）
-  .gitignore  .env.example
+  README.md  .gitignore  .env.example
 ```
 
 完整文件名、条件和阶段由 [开发矩阵](development-matrix.json) 登记。原型文件按前端名称命名。每份文件的用途、内容结构和生成入口见 [客户文档](client-documents.md) 与 [开发文档](dev-documents.md)。
 
 ### 现行工具的校验规则
 
-1. **项目目录只放成果**：docs 的三个目录和产品的实现。raw、检索记录、客户上传件、评审页、project.json、MANIFEST.json、APPROVALS.json、台账与事实 JSON、Luz 工具的 config、描述文件和生成脚本、构建中间件、备份与临时文件都在状态根。`project.py check` 调用 `check_output_layout.py project` 把混入的这些报成错误。
+1. **项目交付目录**。产品代码随工程结构维护，正式资料和项目工程记录放在 docs。README 与 Git 管理文件沿用原位置。raw、检索记录、客户上传件、评审页、project.json、MANIFEST.json、APPROVALS.json、内部台账与工作流 JSON、工具 config、描述文件和生成脚本、构建中间件、备份与临时文件都在状态根。`project.py check` 调用 `check_output_layout.py project` 把混入的这些报成错误。
 2. **一个事实一个来源**：功能清单、规则、台账、验收项都只在状态根的 `data/` 里有一份 JSON；PDF、Excel、HTML 都是派生物，不手改。
-3. **docs 里只放交付物，每个目录只有一层**：01 和 03 只放给客户的 PDF、XLSX，02 只放开发阶段的 HTML，文件名都是 `NN-名称`（两位序号）；评审页是内部记录（用户不审阅），放状态根的 `reviews\`；docs 下不建子目录，也不放 Markdown、Word 和客户原始资料。`check` 逐个文件检查类型和序号，并按登记的阶段检查放没放对位置。
+3. **阶段交付与工程记录**。在旧矩阵中，01 和 03 平铺 PDF、XLSX，02 平铺开发阶段的 HTML。文件名从两位序号开始。工程记录在 `04-工程记录` 按工作类型分类，内部评审页留在状态根 `reviews\`。`check` 按适用矩阵核对位置、类型和文件名。
 4. **路径怎么写、怎么找**：成果（docs、src、test、assets、infra、scripts、`data` 下的 schema/seeds/fixtures 等业务数据、产品自己的 config）写进项目目录；其余（project.json、`data` 下的 client/stages/ops/acceptance 与 changes/artifacts/baseline/sessions.json、`config` 下的 paths/documents/keys.example.json、00-crawl、reviews、uploads、client-docs）写进状态根。登记的产物路径相对它所在的根（`docs/01-需求对接/01-需求说明书.pdf`、`reviews/01-需求评审.html`），工具按这条规则找回文件；project.json 里其他技能读取的路径（`crawl.evidence_index`）相对状态根。
 5. **给一个路径找状态根**：该路径下有 project.json，它就是状态根（旧项目的项目根也适用）；否则当作项目目录，状态根是 `E:\Skill输出\Luz-Project\<该目录名>\raw`（环境变量 `LUZ_PROJECT_OUTPUT` 改输出根）。`project.py` 接收项目路径的命令（init 以外）两种写法都能用。成果写到 `deliver = project.json 的 deliver_root，没有则状态根`，再写到 `deliver\docs\…`。
-6. **空目录不预先建**：`init` 在项目目录只建 docs 的三个目录，在状态根建 `config`、`data` 和工具马上要写的 `data/client`、`data/stages`、`data/ops`，并为实际生成的机器状态汇总页保存 `00-design` 模板选择、源快照与输出哈希；这不是业务方案，也不递归触发研究。`00-crawl`、`reviews`、`uploads`、`client-docs`、`data/acceptance`，以及项目目录里的 src、test、assets、infra、scripts、`data/schema` 这类，有东西要写时才建。`config/` 在状态根只有 `paths.json`、`documents.json`、`keys.example.json`。项目目录的 `.gitignore` 起手就忽略 `.env`、`node_modules/`、`dist/`、`build/` 等；`adopt`、`migrate` 只补缺的行。
+6. **按需创建目录**。`init` 创建三组阶段资料，有维护资料时建 `04-工程记录` 对应子目录，并在状态根建 `config`、`data` 和工具马上要写的 `data/client`、`data/stages`、`data/ops`，并为实际生成的机器状态汇总页保存 `00-design` 模板选择、源快照与输出哈希；这不是业务方案，也不递归触发研究。`00-crawl`、`reviews`、`uploads`、`client-docs`、`data/acceptance`，以及项目目录里的 src、test、assets、infra、scripts、`data/schema` 这类，有东西要写时才建。`config/` 在状态根只有 `paths.json`、`documents.json`、`keys.example.json`。项目目录的 `.gitignore` 起手就忽略 `.env`、`node_modules/`、`dist/`、`build/` 等；`adopt`、`migrate` 只补缺的行。
 7. **派生物带来源哈希**：`data/client/build.json` 记录每份客户文档构建时的来源哈希，来源变化即“已过期”，重新生成后才能再审批。
 8. **批准后的来源不能悄悄改**：阶段批准时记录跟踪文件的哈希（requirements：requirements；proposal：features/proposal/architecture；client-intake：intake；architecture：`data/baseline.json` 的 stack 与 modules 两段（记作 `data/baseline.json#stack,modules`，frontend 段属于 design，不在内）；handover：manual/checklist/changes）；之后变化必须经变更台账重开阶段。被审批绑定哈希的文件（登记的数据文件与评审页、跟踪的客户数据）迁移时不改内容。
    旧布局的 `00-design` 记录与快照也原样移入状态根。迁移前核验原模板与产物，迁移后只为实际移动且字节相同的输出保存独立凭据；读取时核对原记录哈希、准确旧新路径、模板和产物字节。该凭据不允许新生成沿用旧位置的选择，重新生成仍需准确 `select`。

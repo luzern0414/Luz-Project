@@ -60,14 +60,14 @@ class ProjectScaffoldTests(unittest.TestCase):
             from project import main
             summary = "为仓库作业员提供收货、上架与库存查询。"
             self.assertEqual(main(["scaffold", "骨架项目", "--project-dir", str(target), "--summary", summary]), 0)
-            for path in ("src", "log", "config", "infra/migrations", "docs/01-原始资料", "docs/02-对接资料", "docs/03-开发资料"):
+            for path in ("src", "config", "infra/migrations", "docs/01-原始资料", "docs/02-对接资料", "docs/03-开发资料"):
                 self.assertTrue((target / path).is_dir(), path)
             readme = target / "README.md"
             original = readme.read_text(encoding="utf-8")
             self.assertTrue(original.startswith(f"# 骨架项目\n\n{summary}\n"))
             self.assertLess(original.index("## 核心功能"), original.index("## 快速开始"))
             self.assertIn("## 开发文档", original)
-            self.assertTrue((target / "infra/README.md").is_file())
+            self.assertTrue((target / "docs/04-工程记录/开发/数据库迁移.md").is_file())
             self.assertTrue((target / ".gitignore").is_file())
             self.assertTrue((target / ".env.example").is_file())
             with self.assertRaisesRegex(ProjectError, "目标目录已存在"):
@@ -187,6 +187,28 @@ class ProjectScaffoldTests(unittest.TestCase):
 
 
 class DocsLayoutTests(unittest.TestCase):
+
+    def test_repository_readmes_and_git_files_stay_and_records_are_checked(self) -> None:
+        from check_output_layout import check_project
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            for relative in ("README.md", "infra/README.md", ".github/CONTRIBUTING.md",
+                             "docs/README.md", "config/package.json"):
+                path = folder / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("{}" if path.suffix == ".json" else "# 项目", encoding="utf-8")
+            records = folder / "docs/04-工程记录/发布"
+            records.mkdir(parents=True)
+            (records / "build.json").write_text('{"revision":"3","exit_code":0}', encoding="utf-8")
+            (records / "build.log").write_text("构建完成", encoding="utf-8")
+            self.assertEqual(check_project(folder)[0], [])
+            (records / "build.json").write_text(r'{"\u0073kill":"internal"}', encoding="utf-8")
+            (folder / "infra/release.log").write_text("运行完成", encoding="utf-8")
+            errors, _ = check_project(folder)
+            self.assertTrue(any("build.json" in error and "内部运行元数据" in error for error in errors))
+            self.assertTrue(any("infra/release.log" in error for error in errors))
+
     """The project directory holds results only: docs/ has three folders, one level each, and the folder names say what goes in."""
 
     def test_the_check_names_every_misplaced_file_and_folder(self) -> None:
@@ -206,7 +228,7 @@ class DocsLayoutTests(unittest.TestCase):
             (deliver / "docs/多余").mkdir()
             (deliver / "docs/随手.docx").write_text("x", encoding="utf-8")
             errors = "\n".join(validate_project(project))
-            for expected in ("02-产品开发 平铺", "说明.md", "方案.pdf", "00-客户原始资料", "01-需求对接 只放", "07-需求评审.html", "交付资料", "docs 下只能是", "多出 多余", "多出文件 随手.docx", "使用说明.pdf 应以两位序号开头"):
+            for expected in ("02-产品开发 平铺", "说明.md", "方案.pdf", "00-客户原始资料", "01-需求对接 只放", "07-需求评审.html", "交付资料", "docs 下使用", "多出 多余", "多出文件 随手.docx", "使用说明.pdf 应以两位序号开头"):
                 self.assertIn(expected, errors)
 
     def test_source_and_process_files_in_the_project_directory_are_errors(self) -> None:
@@ -226,7 +248,7 @@ class DocsLayoutTests(unittest.TestCase):
             (deliver / "docs/README.md").write_text("# 导航", encoding="utf-8")
             errors = validate_project(project)
             text = "\n".join(errors)
-            for expected in ("raw\\", "reviews\\", "uploads\\", "client-docs\\", "backup\\", "project.json", "MANIFEST.json", "APPROVALS.json", "README.html", "x.tmp", "data\\client", "data\\stages", "config\\paths.json", "docs 下只有三个目录，多出文件 README.md"):
+            for expected in ("raw\\", "reviews\\", "uploads\\", "client-docs\\", "backup\\", "project.json", "MANIFEST.json", "APPROVALS.json", "README.html", "x.tmp", "data\\client", "data\\stages", "config\\paths.json"):
                 self.assertIn(expected, text)
             self.assertNotIn("data\\seeds", text, "开发与测试用的业务数据和 src 是成果，不报错")
             self.assertNotIn("src", text)
@@ -362,7 +384,7 @@ class InitContractTests(unittest.TestCase):
             self.assertNotIn(gone, tree)
         for there in ("paths.json", "documents.json", "keys.example.json", "00-crawl", "baseline.json", "project.json", "docs", "reviews", "uploads", "client-docs"):
             self.assertIn(there, tree)
-        self.assertIn("不预先建", init_contract)
+        self.assertIn("有维护资料时建", init_contract)
 
     def test_migrate_repoints_an_older_project_and_names_the_empty_skeletons_without_deleting_them(self) -> None:
         from project_core import migrate_project
@@ -768,7 +790,7 @@ class MatrixTextTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[1]
         std = (root / "references" / "dev-documents.md").read_text(encoding="utf-8")
         mode = (root / "references" / "project-mode.md").read_text(encoding="utf-8")
-        ownership = (root.parent / "Luz-Design" / "references" / "ui-ownership.md").read_text(encoding="utf-8")
+        ownership = (root.parent / "Luz-Design" / "docs" / "workflow" / "ui-ownership.md").read_text(encoding="utf-8")
         for kind in ("frontend-spec", "frontend-spec-page", "entrances", "proto-logic"):
             self.assertIn(f"`{kind}`", std)
         self.assertIn("架构文档本身不设前端页签", std)

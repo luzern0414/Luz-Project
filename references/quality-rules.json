@@ -2211,7 +2211,7 @@
       "required_evidence": "实际版本、浏览器或设备走查和关键状态截图",
       "source_ids": [],
       "severity": "blocker",
-      "local_policy": "项目使用者确定的应用界面成品要求，详见 Luz-Design/references/design/hard-rules.md。",
+      "local_policy": "项目使用者确定的应用界面成品要求，详见 Luz-Design/docs/design/hard-rules.md。",
       "implementation_status": "由项目场景实测并核验成品及所用规则版本。"
     },
     {

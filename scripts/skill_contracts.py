@@ -45,7 +45,8 @@ def entry_errors(codes: Path) -> list[str]:
         if len(content) > SKILL_LIMIT:
             errors.append(f'{name}: SKILL.md has {len(content)} characters, over {SKILL_LIMIT}; move detail into references or rule cards')
         for contract, owner in CONTRACTS.items():
-            expected = (codes / f'Luz-{owner}' / 'references' / contract).resolve()
+            folder = 'docs/workflow' if owner == 'Design' else 'references'
+            expected = (codes / f'Luz-{owner}' / folder / contract).resolve()
             matches = re.findall(r'\]\(([^)\n]*' + re.escape(contract) + r')\)', content)
             if not matches:
                 errors.append(f'{name}: missing shared contract link {contract}')

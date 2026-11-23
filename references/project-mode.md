@@ -87,4 +87,4 @@ python -X utf8 D:\Codes\Luz-Project\scripts\project.py trace "<project>"
 
 ## 目录与配置
 
-见 [project-structure.md](project-structure.md)。`init` 在项目目录只建 docs 的三个目录，在状态根建 `data`、`config`（`paths.json`、`documents.json` 文档主题与 `estimate` 人日、报价开关、`keys.example.json` 仅列密钥引用）；项目参数、URL、环境、功能开关这几类产品配置（`project/environments/urls/features/validation.json`）写在项目目录的 `config/`，在有内容要写的阶段才创建，不造空文件；真实 key 放本机 .env 或密钥服务。
+见 [project-structure.md](project-structure.md)。`init` 按矩阵创建阶段资料目录，有工程记录时按项目结构分类到 docs，在状态根建 `data`、`config`（`paths.json`、`documents.json` 文档主题与 `estimate` 人日、报价开关、`keys.example.json` 仅列密钥引用）；项目参数、URL、环境、功能开关这几类产品配置（`project/environments/urls/features/validation.json`）写在项目目录的 `config/`，在有内容要写的阶段才创建，不造空文件；真实 key 放本机 .env 或密钥服务。

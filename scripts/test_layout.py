@@ -193,11 +193,11 @@ class MigrateTests(unittest.TestCase):
             moves = "\n".join(result["move"])
             for expected in ("project.json  →  [状态根] project.json", "00-design  →  [状态根] 00-design", "raw/reviews  →  [状态根] reviews", "raw/00-crawl  →  [状态根] 00-crawl", "raw/uploads  →  [状态根] uploads",
                              "raw/architecture-tools  →  [状态根] architecture-tools", "data/client  →  [状态根] data/client", "config/paths.json  →  [状态根] config/paths.json",
-                             "README.html  →  [状态根] backup/README.html", "docs/README.md  →  [状态根] backup/docs-README.md",
+                             "README.html  →  [状态根] backup/README.html",
                              "docs/03-验收交付/使用说明.pdf  →  [项目目录] docs/03-验收交付/01-使用说明.pdf",
                              "docs/01-需求对接/00-客户原始资料/客户清单.docx  →  [状态根] uploads/客户清单.docx"):
                 self.assertIn(expected, moves)
-            for stays in ("src", "data/seeds", "config/environments.json", ".gitignore"):
+            for stays in ("src", "data/seeds", "config/environments.json", ".gitignore", "docs/README.md"):
                 self.assertNotIn(f"{stays}  →", moves, f"{stays} 是成果，留在项目目录")
             self.assertIn("预演", result["mode"])
             self.assertEqual(Path(result["state_root"]), (Path(tmp) / "out" / "014-旧项目" / "raw").resolve())
@@ -224,13 +224,13 @@ class MigrateTests(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in (root / "data").iterdir()), ["seeds"])
             self.assertEqual((root / "config" / "environments.json").read_text(encoding="utf-8"), "{}", "产品自己的配置留在项目目录")
             self.assertTrue((root / "src" / "app.py").is_file() and (root / "data" / "seeds" / "users.json").is_file())
-            self.assertEqual(sorted(p.name for p in (root / "docs").iterdir()), ["01-需求对接", "02-产品开发", "03-验收交付"])
+            self.assertEqual(sorted(p.name for p in (root / "docs").iterdir()), ["01-需求对接", "02-产品开发", "03-验收交付", "README.md"])
             self.assertEqual([p.name for p in (root / "docs" / "03-验收交付").iterdir()], ["01-使用说明.pdf"], "交付文件补上两位序号")
             self.assertEqual(list((root / "docs" / "01-需求对接").iterdir()), [])
             self.assertTrue((state / "uploads" / "客户清单.docx").is_file() and (state / "uploads" / "客户需求说明.docx").is_file())
             self.assertTrue((state / "reviews" / "01-需求评审.html").is_file() and (state / "00-crawl" / "luz-project-requirements.json").is_file())
             self.assertTrue((state / "architecture-tools" / "build.py").is_file())
-            self.assertTrue((state / "backup" / "README.html").is_file() and (state / "backup" / "docs-README.md").is_file())
+            self.assertTrue((state / "backup" / "README.html").is_file() and (root / "docs" / "README.md").is_file())
             manifest = json.loads((state / "project.json").read_text(encoding="utf-8"))
             self.assertEqual(Path(manifest["deliver_root"]), root.resolve())
             self.assertEqual(manifest["crawl"]["evidence_index"], "00-crawl")
@@ -372,7 +372,7 @@ class CommandLineTests(unittest.TestCase):
             code, text = run("check", str(deliver))
             self.assertEqual(code, 1)
             errors = json.loads(text)["errors"]
-            self.assertTrue(any("raw" in e and "不保存源文件或过程文件" in e for e in errors), errors)
+            self.assertTrue(any("raw" in e and "内部过程目录" in e for e in errors), errors)
             self.assertTrue(any("README.html" in e for e in errors), errors)
             self.assertTrue(any("草稿.docx" in e for e in errors), errors)
             (deliver / "MANIFEST.json").write_text("{}", encoding="utf-8")

@@ -1,6 +1,6 @@
 # 技术底座取材时发现的源规范矛盾与空白
 
-本页保留早期底座取材记录。当前项目从 [前端底座](frontend.json)、[业务功能](functions.json)和[技术栈](stack.json)取值；应用 UI 的现行依据是 [Design 成品要求](../../../Luz-Design/references/design/hard-rules.md)。
+本页保留早期底座取材记录。当前项目从 [前端底座](frontend.json)、[业务功能](functions.json)和[技术栈](stack.json)取值；应用 UI 的现行依据是 [Design 成品要求](../../../Luz-Design/docs/design/hard-rules.md)。
 
 2026-11-21 校订覆盖画布与导航、绿色和青绿色、图形头像、窄屏导航、办理表单、图表与返回恢复。下表的抽屉、底部弹层、带输入的确认框及旧品牌色等属于历次来源对照。
 

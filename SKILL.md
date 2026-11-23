@@ -13,7 +13,9 @@ metadata:
 
 ## 调用协议
 
-以 [references/runbook.md](references/runbook.md) 为唯一执行手册。各方分工、依据、模板及质量规则见 [技能协作](references/skill-architecture.md)、[阶段检索](../Luz-Crawl/references/evidence-policy.md)、[文档验收](../Luz-Design/references/document-evidence.md) 和 `quality_rules.py list --owner luz-project --stage <阶段>`。
+README 和 Git 管理文件沿用原位置。开发、测试、发布、运维和变更记录归入项目 docs 对应子目录。项目交付 JSON 和日志只记录项目活动。按[项目结构](references/project-structure.md)检查。
+
+以 [references/runbook.md](references/runbook.md) 为唯一执行手册。各方分工、依据、模板及质量规则见 [技能协作](references/skill-architecture.md)、[阶段检索](../Luz-Crawl/references/evidence-policy.md)、[文档验收](../Luz-Design/docs/workflow/document-evidence.md) 和 `quality_rules.py list --owner luz-project --stage <阶段>`。
 
 1. 运行 `python -X utf8 scripts/project.py matrix`，读手册和 [经验](experience/catalog.md)。搭建新目录用 `project.py scaffold`，见[项目目录标准](references/project-structure.md#项目目录标准)。启用阶段矩阵用 `project.py init`，既有仓库用 `adopt`，旧布局先预演 `migrate`。阶段执行路径见[现行工具目录](references/project-structure.md#现行工具目录)。
 2. `project.py next`、`project.py checklist <项目> <阶段>` 确认当前步骤。取 `project.py context <项目> <阶段> --skill <技能>` 后依次完成规则、阶段依据、领域自检、模板绑定和追溯。遇 `blockers` 先补前置条件。内部步骤不省略。
@@ -24,7 +26,7 @@ metadata:
 
 ## 项目文件
 
-涉及应用界面的项目，从第二批前端开发说明开始采用 [Design 成品要求](../Luz-Design/references/design/hard-rules.md)。第三批构建在浏览器逐步检查入口、动作和结果页，把 HTML、规则版本与走查记录绑定到本批确认。Ops 验收浏览器界面时保存内置浏览器的实际操作结果。
+涉及应用界面的项目，从第二批前端开发说明开始采用 [Design 成品要求](../Luz-Design/docs/design/hard-rules.md)。第三批构建在浏览器逐步检查入口、动作和结果页，把 HTML、规则版本与走查记录绑定到本批确认。Ops 验收浏览器界面时保存内置浏览器的实际操作结果。
 
 每个项目根目录的 `README.md` 按[项目 README 写法](references/project-structure.md#项目-readme)介绍用途、核心功能、业务流程和开发入口。按[中文模板](templates/项目骨架/README.md)填写，开发交接前核对启动步骤和仓库内链接。
 
@@ -34,6 +36,6 @@ metadata:
 
 阶段矩阵生成的正式文件及顺序见 `project.py matrix`，内容要求见[客户文档](references/client-documents.md)与[开发文档](references/dev-documents.md)。正式文件从状态根的事实数据生成，沿用 Luz-Design 的版式。
 
-调研、检索和其他通用成文文件按 [Luz-Design 通用文档模板](../Luz-Design/references/design/documents.md#通用文档模板) 制作。[通用文档模板 PDF](templates/通用模板/通用文档模板.pdf)供查阅。
+调研、检索和其他通用成文文件按 [Luz-Design 通用文档模板](../Luz-Design/docs/design/documents.md#通用文档模板) 制作。[通用文档模板 PDF](templates/通用模板/通用文档模板.pdf)供查阅。
 
 修改技能入口、路由或共享合同后，运行 `python -X utf8 scripts/skill_contracts.py`。

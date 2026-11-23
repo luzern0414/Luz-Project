@@ -621,7 +621,7 @@
           "baseline": "从已选真实模板和组件库实现业务页面，令牌、导航与交互遵循 Design 成品要求。",
           "detail": "先绑定实际输出与模板，再检查复用组件的输入、选择、错误、键盘和窄屏行为。样例中的数据、主题与导航方式以本项目合同为准。交付可离线使用的原型时，将所需资源与组件打包，并在实际浏览器逐步走查。",
           "replace_when": "项目的真实前端按其他组件库实现时，原型也用该库，令牌与布局规则不变",
-          "source": "Luz-Design/references/component-reuse.md；Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/docs/workflow/component-reuse.md；Luz-Design/docs/design/hard-rules.md"
         }
       ]
     },
@@ -1316,7 +1316,7 @@
           ],
           "mandatory": true,
           "replace_when": "品牌提供的色板先经过成品硬规则筛选，再验证实色、浅底及交互状态。",
-          "source": "Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/docs/design/hard-rules.md"
         },
         {
           "id": "FE-CL-02",
@@ -1339,7 +1339,7 @@
           ],
           "mandatory": true,
           "replace_when": "组件表面按业务选色，保留白色页面与导航。",
-          "source": "Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/docs/design/hard-rules.md"
         },
         {
           "id": "FE-CL-03",
@@ -1391,7 +1391,7 @@
           ],
           "mandatory": true,
           "replace_when": "主色与状态色色相过近时可以调整状态色；调整时写出新取值和与主色的色相差。",
-          "source": "Luz-Design/scripts/export_tokens.py --surface application；Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/scripts/export_tokens.py --surface application；Luz-Design/docs/design/hard-rules.md"
         },
         {
           "id": "FE-CL-04",
@@ -1506,7 +1506,7 @@
           ],
           "mandatory": true,
           "replace_when": "项目登记各端实际支持的主题和适用条件。既有界面按已批准的需求及已有能力处理。",
-          "source": "Luz-Design/references/ui-ownership.md › 主题；Luz-Design/references/visual-design.html › 配色；Luz-Design/scripts/export_tokens.py --surface application"
+          "source": "Luz-Design/docs/workflow/ui-ownership.md › 主题；Luz-Design/references/visual-design.html › 配色；Luz-Design/scripts/export_tokens.py --surface application"
         },
         {
           "id": "FE-CL-08",
@@ -1862,7 +1862,7 @@
           ],
           "mandatory": true,
           "replace_when": "依据对象内容与触发位置在就近展开和独立详情页之间选择。",
-          "source": "Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/docs/design/hard-rules.md"
         },
         {
           "id": "FE-CD-08",
@@ -2272,7 +2272,7 @@
           ],
           "mandatory": true,
           "replace_when": "项目可选择线性人像或其他符合业务身份的图形。",
-          "source": "Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/docs/design/hard-rules.md"
         }
       ]
     },
@@ -2519,7 +2519,7 @@
           ],
           "mandatory": true,
           "replace_when": "数据极密或极稀的场景可以改行高档位；调整时写明采用的档位和首屏行数。",
-          "source": "Luz-Design/references/design/hard-rules.md；Luz-Design/references/component-reuse.md；Luz-System/references/admin-design.html"
+          "source": "Luz-Design/docs/design/hard-rules.md；Luz-Design/docs/workflow/component-reuse.md；Luz-System/references/admin-design.html"
         },
         {
           "id": "FE-LY-05",
@@ -2671,7 +2671,7 @@
           ],
           "mandatory": true,
           "replace_when": "客户的设备以桌面为主、不需要手机应急时可以降低窄屏要求；调整时写明支持的最小宽度。",
-          "source": "Luz-Design/references/design/hard-rules.md；Luz-Design/references/component-reuse.md；Luz-System/references/admin-design.html"
+          "source": "Luz-Design/docs/design/hard-rules.md；Luz-Design/docs/workflow/component-reuse.md；Luz-System/references/admin-design.html"
         },
         {
           "id": "FE-LY-08",
@@ -3318,7 +3318,7 @@
           ],
           "mandatory": true,
           "replace_when": "项目没有金额或不可撤销操作时对应分级可以简化；调整时写明哪些操作属于哪一级。",
-          "source": "Luz-Design/references/design/hard-rules.md"
+          "source": "Luz-Design/docs/design/hard-rules.md"
         },
         {
           "id": "FE-IT-03",
@@ -3565,7 +3565,7 @@
           ],
           "mandatory": true,
           "replace_when": "页面总数很少时一级平铺即可；调整时写明页面数量和导航树层数。",
-          "source": "Luz-Design/references/design/hard-rules.md；Luz-Design/references/component-reuse.md；Luz-System/references/admin-design.html"
+          "source": "Luz-Design/docs/design/hard-rules.md；Luz-Design/docs/workflow/component-reuse.md；Luz-System/references/admin-design.html"
         },
         {
           "id": "FE-IT-08",
@@ -3601,7 +3601,7 @@
           ],
           "mandatory": true,
           "replace_when": "仅按用户对具体范围的明确要求及 Design 硬规则允许的例外调整。",
-          "source": "Luz-Design/references/design/hard-rules.md；Luz-Design/references/component-reuse.md；Luz-System/references/admin-design.html"
+          "source": "Luz-Design/docs/design/hard-rules.md；Luz-Design/docs/workflow/component-reuse.md；Luz-System/references/admin-design.html"
         }
       ]
     },

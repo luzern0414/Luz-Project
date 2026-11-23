@@ -935,13 +935,13 @@ def render_project(project: Path | str) -> list[Path]:
 def layout_errors(project: Path | str) -> list[str]:
     """The project directory holds results only: what check_output_layout.py's project check finds (a source or process file, a folder or file in
     docs that does not belong, a document without its two-digit number). A project of the old layout still has its tool files in the project root:
-    only the rules of docs/ apply to it, and the numbers and the generated docs/README.md are left for ``migrate``."""
+    only the rules of docs/ apply to it, and the numbering is left for ``migrate``."""
     import check_output_layout
 
     root = _project_root(project)
     errors, _notes = check_output_layout.check_project(deliver_root(root), commercial=commercial_at(root))
     if is_legacy(root):
-        errors = [e for e in errors if e.startswith("docs") and "应以两位序号开头" not in e and not e.endswith("多出文件 README.md")]
+        errors = [e for e in errors if e.startswith("docs") and "应以两位序号开头" not in e]
     return [f"目录约定：{e}" for e in errors]
 
 

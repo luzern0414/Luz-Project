@@ -103,12 +103,12 @@
 - 前端页签和“前端规范”“检查与差异”里都不能有 `image` 块（截图）；`prototype` 块只能出现在前端页签里。
 - 联网阶段在页签后列 `sources`（“来源与依据”表），填写至少两条实际采用的结论。本地阶段写清正文依据，`sources` 保持空数组。
 
-**界面包怎么进项目**：新界面默认按 Design 的 [组件复用合同](../../Luz-Design/references/component-reuse.md) 做成完整界面包（`frontend.py init → seal → review → check`），留在关联的 Design 会话 raw 里；`prototype` 块的 `source` 指向它。
+**界面包怎么进项目**：新界面默认按 Design 的 [组件复用合同](../../Luz-Design/docs/workflow/component-reuse.md) 做成完整界面包（`frontend.py init → seal → review → check`），留在关联的 Design 会话 raw 里；`prototype` 块的 `source` 指向它。
 
 - 包里的入口、样式、脚本、字体、图片、依赖和许可保留完整文件树与相对引用，在关联 Design 会话 raw 中核验，不把入口单独搬走，也不压平。Design 会话的 MANIFEST 必须关联当前项目状态根和 design 阶段，并用 `project.py session` 登记为本项目的 luz-design/design 会话。
 - `prototype.file` 是 Project 用 Luz-Design **`reading-html`** 真实模板生成的静态访问页：先按具体路径 select，生成后 post 绑定最终哈希。设计图册的 iframe 直接指向包里已审阅的入口。访问页的模板、入口、回执、审阅摘要、包的完整性与项目关联在出示和审批时重验，登记任意 HTML 不能替代它们。
 - `kind: phone/wide` 只控制浏览器预览尺寸。响应式 Web 原型不等于原生小程序、原生 App 或已接入生产业务；原生 SDK、登录、支付、设备 API 等没有经过本次真实验证的能力写进限制，不从预览尺寸或名称推断通过。
-- 已登记的来源锁定包（回执是 `luz-source.json`）继续按原合同核验：只核对原件已有的视口、外观、状态和交互，缺的能力记缺口，不往里插新代码。Design 现在没有新建这类包的工具；用户明确要求严格沿用已有界面时，按 Design [ui-ownership.md](../../Luz-Design/references/ui-ownership.md) 的来源锁定交接处理。
+- 已登记的来源锁定包（回执是 `luz-source.json`）继续按原合同核验：只核对原件已有的视口、外观、状态和交互，缺的能力记缺口，不往里插新代码。Design 现在没有新建这类包的工具；用户明确要求严格沿用已有界面时，按 Design [ui-ownership.md](../../Luz-Design/docs/workflow/ui-ownership.md) 的来源锁定交接处理。
 
 **独立获授权的旧原型/生产集成**继续其单文件、平台适配、演示数据、主题令牌和浏览器检查流程；该分支只在明确生产/旧维护范围内执行，不能扩大新来源锁定任务。项目审批保持已有合同，没有新增风格或许可确认。
 

@@ -28,7 +28,7 @@
 | Crawl | 问题驱动检索、原文采集、组件候选、源代码获取线索与证据核验 | 逐字摘录、发布主体、覆盖、来源版本、失败路线与限制 | 不宣称搜索结果已获准复用，不替领域技能选方案 |
 | Writing | 事实整理、受众、术语、操作文案与正式文字 | 声明表、术语/文案键及简洁正文 | 不编业务事实、不扩功能、不添加装饰性标语 |
 
-System 在 [系统设计](../../Luz-System/references/system-design.html#module-boundaries)与[入口规范](../../Luz-System/references/ui-standards.html#entry-ownership)决定模块、规则和入口。Project 在[项目目录](project-structure.md)、[客户文件](client-documents.md)和[开发矩阵](development-matrix.json)定义项目文件。Design 的[文件设计](../../Luz-Design/references/file-design.html)负责模板与排版，[文档证据](../../Luz-Design/references/document-evidence.md)负责正文来源表达和成品核对。检索按 Crawl 的[依据合同](../../Luz-Crawl/references/evidence-policy.md)，审批按 Project [操作手册](runbook.md)。
+System 在 [系统设计](../../Luz-System/references/system-design.html#module-boundaries)与[入口规范](../../Luz-System/references/ui-standards.html#entry-ownership)决定模块、规则和入口。Project 在[项目目录](project-structure.md)、[客户文件](client-documents.md)和[开发矩阵](development-matrix.json)定义项目文件。Design 的[文件设计](../../Luz-Design/references/file-design.html)负责模板与排版，[文档证据](../../Luz-Design/docs/workflow/document-evidence.md)负责正文来源表达和成品核对。检索按 Crawl 的[依据合同](../../Luz-Crawl/references/evidence-policy.md)，审批按 Project [操作手册](runbook.md)。
 
 每项规则只在负责技能维护。交接只传已确认文件、稳定编号、必要字段、证据与版本，消费方读取本次需要的公开合同或命令。独立任务可从本技能入口执行。只有实际需要对方的模板、证据或批准产物时才连接对应入口。
 
@@ -72,13 +72,13 @@ System 先列任务全貌、上下游、角色权限、实体和状态不变量�
 
 ## 三、UI 模式与复用顺序
 
-默认 `component-reuse`：System 行为合同 → 有来源的统一框架 → 本地组件 → Crawl 网络补齐 → 统一适配 → 整体验证。可运行的界面包由 Design 的 `frontend.py` 构建、`ui_package.py` 检查，细则只在 [Design 组件合同](../../Luz-Design/references/component-reuse.md) 维护。
+默认 `component-reuse`：System 行为合同 → 有来源的统一框架 → 本地组件 → Crawl 网络补齐 → 统一适配 → 整体验证。可运行的界面包由 Design 的 `frontend.py` 构建、`ui_package.py` 检查，细则只在 [Design 组件合同](../../Luz-Design/docs/workflow/component-reuse.md) 维护。
 
 用户明确要求严格沿用已有界面时：保留原件的构图、组件和资产，只改他允许的部分；功能对不上就另选来源或记录缺口，不改原件来补。已登记的来源锁定包继续按原合同核验，交接要求见 Design 的 `references/ui-ownership.md`。
 
 已有的定点维护或项目定制授权只覆盖原记录的项目与范围，不是全局豁免。历史产物保持原来的模式，不靠补一个字段迁到更宽松的规则。
 
-交接产品高频路径时，System 给出 [操作步骤、确认和作用范围](../../Luz-System/references/ui-standards.html#short-task-paths)。Design 给出 [首屏、间距和终端的实际审阅](../../Luz-Design/references/design/review.md)。Dev 依同一业务动作接入，Ops 按同起点复验实际路径和结果。Project 使用原阶段文件登记这些交接与证据。
+交接产品高频路径时，System 给出 [操作步骤、确认和作用范围](../../Luz-System/references/ui-standards.html#short-task-paths)。Design 给出 [首屏、间距和终端的实际审阅](../../Luz-Design/docs/design/review.md)。Dev 依同一业务动作接入，Ops 按同起点复验实际路径和结果。Project 使用原阶段文件登记这些交接与证据。
 
 ## 四、UX／DX／AX 是同一决定的三个检查面
 

@@ -5,11 +5,17 @@ from shutil import copyfile
 from tempfile import TemporaryDirectory
 
 from project_paths import ProjectError
+from check_output_layout import RECORDS_DIR, is_readme
 
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "templates" / "项目骨架"
-DIRECTORIES = ("src", "log", "config", "docs/01-原始资料", "docs/02-对接资料", "docs/03-开发资料", "infra/migrations")
-FILES = (".gitignore", ".env.example", "infra/README.md")
+DIRECTORIES = ("src", "config", "docs/01-原始资料", "docs/02-对接资料", "docs/03-开发资料", "infra/migrations")
+README_PATH = "README.md"
+FILES = {
+    ".gitignore": ".gitignore",
+    ".env.example": ".env.example",
+    "infra/README.md": f"{RECORDS_DIR}/开发/数据库迁移.md",
+}
 
 
 def render_readme(name: str, summary: str | None = None) -> str:
@@ -27,10 +33,12 @@ def render_readme(name: str, summary: str | None = None) -> str:
 
 def write_missing_readme(project_dir: Path, contents: str) -> None:
     """Create the repository introduction once, including on case-sensitive filesystems."""
-    if any(p.name.partition(".")[0].casefold() == "readme" for p in project_dir.iterdir()):
+    docs = project_dir / "docs"
+    existing = tuple(project_dir.iterdir()) + (tuple(docs.iterdir()) if docs.is_dir() else ())
+    if any(p.is_file() and is_readme(p.name) for p in existing):
         return
     try:
-        with (project_dir / "README.md").open("x", encoding="utf-8", newline="\n") as readme:
+        with (project_dir / README_PATH).open("x", encoding="utf-8", newline="\n") as readme:
             readme.write(contents)
     except FileExistsError:
         pass
@@ -47,8 +55,10 @@ def create_scaffold(name: str, project_dir: Path, *, summary: str | None = None)
         staged = Path(temporary) / "project"
         for relative in DIRECTORIES:
             (staged / relative).mkdir(parents=True, exist_ok=True)
-        for relative in FILES:
-            copyfile(TEMPLATE / relative, staged / relative)
+        for relative, target in FILES.items():
+            output = staged / target
+            output.parent.mkdir(parents=True, exist_ok=True)
+            copyfile(TEMPLATE / relative, output)
         write_missing_readme(staged, contents)
         staged.rename(destination)
     return destination
