@@ -14,7 +14,7 @@ The canonical source is JSON. Edit source data or the skill artifact and rerende
 
 ## The summary page
 
-The overview of a project is the page `NNN-项目名.html` at the root of its Luz-Project session (written by `project.py render`, frame by `make_summary.py`, checked by `check_output_layout.py session`): `lang="zh-CN"`, light, one font family, the Markdown type scale (desktop body 18, phone 16), zoom not disabled, a tab icon, the main title `h1` first and only once with no subtitle, timestamp or hash, then one `h2` per section with one captioned table — results (paths relative to the project directory), stages with their approvals, sessions of the other skills, the files the tools keep. A section without content is not written. No README.html or other index is generated inside the project directory.
+The overview of a project is the HTML page named after its Luz-Project session directory (written by `project.py render`, frame by `make_summary.py`, checked by `check_output_layout.py session`): `lang="zh-CN"`, light, one font family, the Markdown type scale (desktop body 18, phone 16), zoom not disabled, a tab icon, the main title `h1` first and only once with no subtitle, timestamp or hash, then one `h2` per section with one captioned table — results (paths relative to the project directory), stages with their approvals, sessions of the other skills, the files the tools keep. A section without content is not written. No README.html or other index is generated inside the project directory.
 
 ## Look of the pages
 

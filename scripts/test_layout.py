@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "Luz-Crawl" / "scripts"))
@@ -58,6 +59,68 @@ def run(*argv: str) -> tuple[int, str]:
 
 
 class PathRuleTests(unittest.TestCase):
+    def test_adopt_accepts_the_existing_root_name_and_checks_the_child_layout(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            deliver = base / "work" / "010ERP"
+            (deliver / "backend").mkdir(parents=True)
+            original = deliver / "backend" / "app.py"
+            original.write_bytes(b"existing application\n")
+            output = base / "out"
+            with patch.dict(os.environ, {"LUZ_PROJECT_OUTPUT": str(output)}):
+                code, message = run("adopt", str(deliver), "--alias", "src/backend=backend")
+                self.assertEqual(code, 0, message)
+                state = resolve_state_root(deliver)
+                self.assertEqual(state, output / "010ERP" / "raw")
+                self.assertEqual(original.read_bytes(), b"existing application\n")
+                self.assertTrue((state.parent / "010ERP.html").is_file())
+                self.assertEqual(validate_project(deliver, strict=True), [])
+
+                extra = deliver / "docs" / "03-开发资料" / "无编号.html"
+                extra.write_text("<html>文档</html>", encoding="utf-8")
+                self.assertTrue(any("应以两位序号开头" in error
+                                    for error in validate_project(deliver, strict=True)))
+
+    def test_init_accepts_a_root_with_spaces_and_preserves_the_project_name(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            deliver = base / "财务 ERP 实施"
+            output = base / "out"
+            code, message = run("init", "财务试点", "--project-dir", str(deliver),
+                                "--output-root", str(output))
+            self.assertEqual(code, 0, message)
+            state = output / deliver.name / "raw"
+            self.assertEqual(deliver_root(state), deliver)
+            self.assertEqual(load_project(state)["name"], "财务试点")
+            self.assertEqual(validate_project(state, strict=True), [])
+
+    def test_numbering_still_applies_to_standalone_skill_sessions(self) -> None:
+        from check_output_layout import check_session
+
+        with tempfile.TemporaryDirectory() as tmp:
+            session = Path(tmp) / "独立审阅"
+            (session / "raw").mkdir(parents=True)
+            (session / "独立审阅.html").write_text(
+                '<html lang="zh-CN"><h1>独立审阅</h1></html>', encoding="utf-8",
+            )
+            self.assertTrue(any("三位序号-主题" in error for error in check_session(session, False)[0]))
+
+    def test_runtime_inputs_and_outputs_are_distinct_from_engineering_records(self) -> None:
+        from check_output_layout import check_project
+
+        with tempfile.TemporaryDirectory() as tmp:
+            deliver = Path(tmp)
+            for relative in ("backend/.venv-erp/pyvenv.cfg", "backend/.venv-erp/Lib/LICENSE.md",
+                             "config/prompts/model.md", "data/logs/app.log", "data/phase1/logs/app.log",
+                             "backend/design-notes.md", "data/other/report.log"):
+                path = deliver / relative
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text("example", encoding="utf-8")
+
+            errors, _ = check_project(deliver)
+            self.assertEqual([error.split(" 应归入")[0] for error in errors],
+                             ["backend/design-notes.md", "data/other/report.log"])
+
     def test_results_belong_to_the_project_directory_and_everything_else_to_the_state_root(self) -> None:
         for rel in ("docs/01-需求对接/01-需求说明书.pdf", "src/app.py", "test/unit/a.py", "assets/logo.png", "infra/dev/x.yml", "scripts/build.py",
                     "data/schema/orders.sql", "data/seeds/users.json", "data/fixtures/a.json", "config/environments.json"):
@@ -297,7 +360,7 @@ class MigrateTests(unittest.TestCase):
             self.assertEqual(tree(root), before)
             self.assertFalse(output.exists())
 
-    def test_the_new_session_must_not_exist_and_the_directory_name_must_carry_a_serial(self) -> None:
+    def test_migrate_accepts_the_root_name_and_protects_an_occupied_state_root(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = legacy_project("旧项目", tmp)
             blocker = Path(tmp) / "out" / "014-旧项目" / "raw"
@@ -306,11 +369,17 @@ class MigrateTests(unittest.TestCase):
             with self.assertRaises(ProjectError) as taken:
                 migrate_project(root, output=Path(tmp) / "out")
             self.assertIn("已存在", str(taken.exception))
+            self.assertEqual((blocker / "something").read_text(encoding="utf-8"), "x")
             renamed = root.parent / "没有序号"
             root.rename(renamed)
-            with self.assertRaises(ProjectError) as named:
-                migrate_project(renamed, output=Path(tmp) / "out2")
-            self.assertIn("三位序号", str(named.exception))
+            output = Path(tmp).resolve() / "out2"
+            preview = migrate_project(renamed, output=output)
+            self.assertIn("预演", preview["mode"])
+            self.assertFalse(output.exists())
+            migrate_project(renamed, apply=True, output=output)
+            state = output / renamed.name / "raw"
+            self.assertEqual(deliver_root(state), renamed.resolve())
+            self.assertEqual(validate_project(state, strict=True), [])
 
     def test_files_of_the_older_docs_layouts_go_to_their_flat_places_in_the_same_run(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -335,6 +404,65 @@ class MigrateTests(unittest.TestCase):
 
 
 class CommandLineTests(unittest.TestCase):
+    def test_project_can_keep_its_explicit_research_note(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = new_project("研发索引", tmp)
+            docs = deliver_root(state) / "docs"
+            note = docs / "research.md"
+            note.write_text("# 工程调研索引\n", encoding="utf-8")
+            approval_ledger = (state / "APPROVALS.json").read_bytes()
+            code, text = run("layout", str(state))
+            self.assertEqual(code, 1, text)
+            self.assertTrue(any("research.md" in error for error in json.loads(text)["errors"]))
+
+            code, text = run("layout", str(state), "--research-note", "keep", "--note", "用户附件要求保留 docs/research.md")
+            self.assertEqual(code, 0, text)
+            status = json.loads(text)
+            self.assertEqual(status["research_note"]["path"], "docs/research.md")
+            self.assertEqual(status["errors"], [])
+            self.assertEqual(load_project(state)["policies"]["implementation_research_note"], status["research_note"])
+            self.assertEqual((state / "APPROVALS.json").read_bytes(), approval_ledger)
+            code, text = run("check", str(state), "--strict")
+            self.assertEqual(code, 0, text)
+
+            (docs / "other.md").write_text("# Other\n", encoding="utf-8")
+            (docs / "extra").mkdir()
+            code, text = run("layout", str(state))
+            self.assertEqual(code, 1, text)
+            errors = json.loads(text)["errors"]
+            self.assertTrue(any("other.md" in error for error in errors), errors)
+            self.assertTrue(any("extra" in error for error in errors), errors)
+            self.assertFalse(any("research.md" in error for error in errors), errors)
+            note.unlink()
+            note.mkdir()
+            code, text = run("layout", str(state))
+            self.assertEqual(code, 1, text)
+            self.assertTrue(any("research.md" in error for error in json.loads(text)["errors"]))
+
+            note.rmdir()
+            note.write_text("# 工程调研索引\n", encoding="utf-8")
+            (docs / "other.md").unlink()
+            (docs / "extra").rmdir()
+            code, text = run("layout", str(state), "--research-note", "default")
+            self.assertEqual(code, 1, text)
+            self.assertIsNone(json.loads(text)["research_note"])
+            self.assertNotIn("implementation_research_note", load_project(state)["policies"])
+            self.assertTrue(note.is_file())
+
+    def test_cannot_enable_the_research_note_for_a_link(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            state = new_project("引用路径", tmp)
+            outside = Path(tmp) / "outside.md"
+            outside.write_text("# Outside\n", encoding="utf-8")
+            link = deliver_root(state) / "docs" / "research.md"
+            try:
+                link.symlink_to(outside)
+            except OSError as exc:
+                self.skipTest(f"建立文件链接不可用: {exc}")
+            code, text = run("layout", str(state), "--research-note", "keep", "--note", "用户附件要求保留 docs/research.md")
+            self.assertEqual(code, 2, text)
+            self.assertNotIn("implementation_research_note", load_project(state)["policies"])
+
     def test_init_check_and_context_through_the_command_line(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             deliver, out = Path(tmp) / "work" / "021-命令行", Path(tmp) / "out"
@@ -356,9 +484,6 @@ class CommandLineTests(unittest.TestCase):
                 self.assertEqual(Path(context["output_root"]), deliver.resolve() / "docs" / "01-需求对接")
             code, text = run("init", "命令行项目", "--workflow", "legacy", "--project-dir", str(deliver), "--output-root", str(out))
             self.assertEqual(code, 2, "同一个项目不能 init 两次")
-            code, text = run("init", "没序号", "--project-dir", str(Path(tmp) / "work" / "没序号"), "--output-root", str(out))
-            self.assertEqual(code, 2)
-            self.assertIn("三位序号", text)
 
     def test_check_reports_a_source_file_in_the_project_directory_as_an_error(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

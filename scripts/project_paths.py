@@ -1,6 +1,6 @@
 """Where the files of a Luz project live.
 
-A project has two roots. The *deliver root* is the project directory (``D:\\Codes\\NNN-名称``) and holds results only: ``docs/`` and the
+A project has two roots. The *deliver root* is the project's own directory and holds results only: ``docs/`` and the
 implementation. The *state root* is the ``raw/`` of the project's Luz-Project session (``<输出根>\\NNN-名称\\raw``) and holds everything the
 tools need: project.json, MANIFEST.json, APPROVALS.json, ``data/``, ``config/``, ``00-crawl/``, ``uploads/``, ``reviews/``, ``client-docs/``.
 
@@ -15,7 +15,6 @@ from __future__ import annotations
 
 import json
 import os
-import re
 from pathlib import Path
 
 
@@ -25,7 +24,6 @@ class ProjectError(ValueError):
 
 DEFAULT_OUTPUT_ROOT = r"E:\Skill输出\Luz-Project"
 OUTPUT_ROOT_ENV = "LUZ_PROJECT_OUTPUT"
-SESSION_NAME = re.compile(r"^\d{3}-[^\\/:*?\"<>|]+$")
 
 # What belongs to the project directory. Everything else a path can name is tool state and lives in the state root.
 DELIVER_DIRS = ("docs", "src", "test", "assets", "infra", "scripts")

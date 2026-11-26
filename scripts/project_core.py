@@ -66,7 +66,7 @@ PATHS = {"src": "src", "frontend": "src/frontend", "backend": "src/backend", "sh
 # Folders of the state root (``raw/<name>`` in a project of the old layout; state_name() gives the right one).
 EVIDENCE_DIR = "00-crawl"       # Crawl preflight records: <caller>-<stage>.json and .html; project.json points at the folder
 UPLOADS_DIR = "uploads"         # the client's original material
-# docs/ has exactly three folders and no folder below them, and holds only what is handed over: the PDF and XLSX of the client in 需求对接 and
+# docs/ has three delivery folders and no folder below them: the PDF and XLSX of the client in 需求对接 and
 # 验收交付, the HTML of the development stages in 产品开发. The review pages of the other stages (for your approval and for developers) are internal:
 # they live in the state root's reviews/.
 REVIEW_DIR = "reviews"
@@ -397,11 +397,9 @@ def _number_of(project_dir: Path) -> int:
 
 
 def _session_for(project_dir: Path, output: Path | str) -> Path:
-    """The Luz-Project session of a project directory: ``<输出根>/<项目目录名>``. The directory name is ``NNN-项目名`` and the session carries the same name."""
-    from project_paths import SESSION_NAME
-
-    if not SESSION_NAME.match(project_dir.name):
-        raise ProjectError(f"项目目录名应为“三位序号-项目名”（如 014-示例项目），当前是 {project_dir.name}；会话目录与项目目录同名")
+    """Use the actual project directory name for its session lookup."""
+    if not project_dir.name:
+        raise ProjectError(f"项目目录需指向文件系统根下的目录: {project_dir}")
     parent = Path(output).expanduser()
     if not parent.is_absolute():
         parent = Path.cwd() / parent
@@ -939,10 +937,40 @@ def layout_errors(project: Path | str) -> list[str]:
     import check_output_layout
 
     root = _project_root(project)
-    errors, _notes = check_output_layout.check_project(deliver_root(root), commercial=commercial_at(root))
+    record = load_project(root).get("policies", {}).get("implementation_research_note")
+    keep_research_note = (isinstance(record, dict)
+                          and record.get("path") == check_output_layout.IMPLEMENTATION_RESEARCH_NOTE.as_posix()
+                          and isinstance(record.get("note"), str) and bool(record["note"].strip()))
+    errors, _notes = check_output_layout.check_project(
+        deliver_root(root), commercial=commercial_at(root), keep_research_note=keep_research_note,
+    )
     if is_legacy(root):
         errors = [e for e in errors if e.startswith("docs") and "应以两位序号开头" not in e]
     return [f"目录约定：{e}" for e in errors]
+
+
+def configure_layout(project: Path | str, research_note: str | None, note: str | None) -> dict[str, Any]:
+    from check_output_layout import IMPLEMENTATION_RESEARCH_NOTE, is_local_research_note
+
+    root = _project_root(project)
+    manifest = load_project(root)
+    policies = manifest.setdefault("policies", {})
+    key = "implementation_research_note"
+    if research_note == "keep":
+        evidence = (note or "").strip()
+        if not evidence:
+            raise ProjectError("登记工程调研索引须用 --note 记录用户要求或原件出处")
+        if not is_local_research_note(deliver_root(root) / IMPLEMENTATION_RESEARCH_NOTE):
+            raise ProjectError("工程调研索引须为项目 docs/research.md 下的普通文件")
+        previous = policies.get(key)
+        if not isinstance(previous, dict) or previous.get("note") != evidence or previous.get("path") != IMPLEMENTATION_RESEARCH_NOTE.as_posix():
+            policies[key] = {"path": IMPLEMENTATION_RESEARCH_NOTE.as_posix(), "note": evidence, "recorded_at": now_iso()}
+            _save_manifest(root, manifest)
+    elif research_note == "default" and key in policies:
+        policies.pop(key)
+        _save_manifest(root, manifest)
+    errors = layout_errors(root)
+    return {"ok": not errors, "research_note": policies.get(key), "errors": errors}
 
 
 def session_errors(project: Path | str) -> list[str]:

@@ -2,6 +2,8 @@
 
 ## 项目目录标准
 
+项目根目录名称由用户或现有仓库决定。项目内的阶段资料、工程记录、源码和运行配置按下列结构管理。既有仓库用路径别名登记实际源码、测试和部署位置。
+
 新项目的目录骨架以 `src/`、`docs/` 和 `config/` 为基础。`docs/` 按来源分为三组阶段资料，另设工程记录。骨架用 `project.py scaffold` 创建。启用阶段矩阵的初始化目录见[现行工具目录](#现行工具目录)。
 
 ```text
@@ -53,7 +55,7 @@ README 可在快捷导航和主要章节使用少量与内容相符的 Emoji。�
 | Git 协作 | 分支、提交、评审和共享范围记录在项目 README。骨架的 `.gitignore` 将原始资料、商务文件、本地日志、秘密值与运行数据排除在默认提交范围外。见[项目 README 的 Git 约定](../templates/项目骨架/README.md#git-协作)与[忽略清单](../templates/项目骨架/.gitignore)。 |
 | 配置与日志 | 产品的非秘密配置集中在 `config/`，从 `config/config.toml` 登记维护来源。仓库的 `.env.example` 说明需注入的变量，环境实值按项目部署方式提供。配置模型、日志策略和实际检查由 Luz-Dev 维护。见[README 配置示例](../templates/项目骨架/README.md#配置)与[配置入口](../../Luz-Dev/references/configuration-entry.md)。 |
 | 数据库 | 迁移源码集中在 `infra/migrations/`。项目记录数据库、迁移工具、执行入口与验证位置。表结构随版本迁移，数据库的实现与验证细则见[技术底座](tech-baseline.md)与[Luz-Dev 工程规则](../../Luz-Dev/references/engineering-rules.md)。维护入口见[迁移说明模板](../templates/项目骨架/infra/README.md)。 |
-| 运行数据 | 需留存的项目日志按用途归入 docs/04-工程记录，部署日志按实际平台收集。数据库备份、真实数据和客户资料按项目授权单独保管。公开样本使用合成或脱敏数据。 |
+| 运行数据 | 应用持续写入的本地日志随运行环境保存，可使用 `data/logs/` 或 `data/<环境>/logs/`。需留存的工程记录按用途归入 docs/04-工程记录。数据库备份、真实数据和客户资料按项目授权单独保管。公开样本使用合成或脱敏数据。 |
 
 ### 01-原始资料
 
@@ -76,7 +78,7 @@ README 可在快捷导航和主要章节使用少量与内容相符的 Emoji。�
 ### 编号与归档
 
 - 三个资料目录按 `NN-名称.扩展名` 平铺，每组独立从 `01` 开始，按实际归档文件编号。
-- 对接资料和开发资料的正式文件名统一为 `NN-短文种.扩展名`。文件名只写两位序号和文种，期次、版本、对象或前端名称按辨识需要保留。项目名称、项目编号和项目代号写在项目目录和文档正文。同一规则用于新建、整理既有文档和选用模板成稿。更名后同步导航、引用和产物记录。
+- 对接资料和开发资料的正式文件名统一为 `NN-短文种.扩展名`。文件名只写两位序号和文种，期次、版本、对象或前端名称按辨识需要保留。项目名称、编号和代号由项目登记和文档正文承载。同一规则用于新建、整理既有文档和选用模板成稿。更名后同步导航、引用和产物记录。
 - 按来源与用途放置。客户发来的需求原件在 `01`，双方确认的系统需求说明在 `02`，实现权限、状态和异常规则的功能文档在 `03`。现场记录属于 `01`，给客户的硬件选型清单属于 `02`，接线与维护步骤属于 `03`。
 - 用文件路径、功能编号或版本在状态根记录资料间的对应关系。项目目录归档原件、对接材料和开发文档，状态根保存制作源稿、历史版本、工具状态、证据及审批记录。对外归档前核对文件版本及共享范围。
 
@@ -89,11 +91,11 @@ README 可在快捷导航和主要章节使用少量与内容相符的 Emoji。�
 
 商业项目将原件、对接和开发三组目录作为全程正式路径。哪些文档在哪次确认点产生见[商业项目路线](commercial-project.md)。本节所列 `01-需求对接/02-产品开发/03-验收交付` 是旧十二阶段布局，继续用于已有项目。
 
-一个项目有两个根。**项目目录**（`D:\Codes\NNN-项目名`）放产品实现、软件源代码和正式交付物。制作源稿、项目审批和过程记录在状态根。**状态根**是项目会话的 `raw\`，放工具的全部状态与过程文件。会话目录与项目目录同名，根上只有 `raw\` 和汇总页：
+一个项目有两个根。**项目目录**放产品实现、软件源代码和正式交付物。**状态根**是项目会话的 `raw\`，放制作源稿、审批和工具状态。项目会话沿用项目目录名，根上只有 `raw\` 和同名汇总页。独立技能任务仍使用带序号的会话目录。
 
 ```
-E:\Skill输出\Luz-Project\NNN-项目名\        会话（项目总览）
-  NNN-项目名.html                                 汇总页：成果清单（项目内路径）、各阶段状态与审批、各技能会话索引、过程文件
+E:\Skill输出\Luz-Project\<项目目录名>\       会话（项目总览）
+  <项目目录名>.html                              汇总页：成果清单（项目内路径）、各阶段状态与审批、各技能会话索引、过程文件
   raw\                                            状态根（LUZ_PROJECT_ROOT 和 project context 指这里）
     project.json  MANIFEST.json  APPROVALS.json   状态、审批（project.json 为准，deliver_root 记项目目录；approval_policy 记审批模型 document 与模式 user|blanket；APPROVALS.json 里逐文件记录 scope=document，内部完成 scope=stage，动作门 scope=action）
     config\     paths.json documents.json keys.example.json    目录对应、文档主题和 estimate 开关（人日与报价，默认都关）、密钥引用清单（密钥只写引用）；init 就有
@@ -112,7 +114,7 @@ E:\Skill输出\Luz-Project\NNN-项目名\        会话（项目总览）
     client-docs\  客户文档的 Word 源文件、构建中间件、页面总览图
     architecture\frontend-spec\  架构阶段的随附产物（界面功能说明、入口表、原型逻辑，登记在 architecture 阶段下，见 dev-documents.md）
     backup\     迁移时搬来的旧索引页与备份；approvals-upgrade 写之前的 APPROVALS.json、project.json 备份
-D:\Codes\NNN-项目名\                              项目目录（deliver_root）
+D:\Codes\<项目目录名>\                             项目目录（deliver_root）
   docs\
     01-需求对接\   客户需求、方案、确认和变更
     02-产品开发\   开发阶段的设计、实现与评审
@@ -129,6 +131,8 @@ D:\Codes\NNN-项目名\                              项目目录（deliver_root
 ### 现行工具的校验规则
 
 1. **项目交付目录**。产品代码随工程结构维护，正式资料和项目工程记录放在 docs。README 与 Git 管理文件沿用原位置。raw、检索记录、客户上传件、评审页、project.json、MANIFEST.json、APPROVALS.json、内部台账与工作流 JSON、工具 config、描述文件和生成脚本、构建中间件、备份与临时文件都在状态根。`project.py check` 调用 `check_output_layout.py project` 把混入的这些报成错误。
+
+   用户明确指定在 `docs/research.md` 交付工程调研索引时，保留该普通文件，运行 `project.py layout <项目> --research-note keep --note "<原始要求或原件出处>"` 登记。登记只作用于当前项目的这个路径。正式文档继续从三组资料目录交接。调研正文归档、检索过程和正式阶段的来源回执保存在状态根。用 `project.py layout <项目>` 回读，用 `--research-note default` 恢复默认目录检查。
 2. **一个事实一个来源**：功能清单、规则、台账、验收项都只在状态根的 `data/` 里有一份 JSON；PDF、Excel、HTML 都是派生物，不手改。
 3. **阶段交付与工程记录**。在旧矩阵中，01 和 03 平铺 PDF、XLSX，02 平铺开发阶段的 HTML。文件名从两位序号开始。工程记录在 `04-工程记录` 按工作类型分类，内部评审页留在状态根 `reviews\`。`check` 按适用矩阵核对位置、类型和文件名。
 4. **路径怎么写、怎么找**：成果（docs、src、test、assets、infra、scripts、`data` 下的 schema/seeds/fixtures 等业务数据、产品自己的 config）写进项目目录；其余（project.json、`data` 下的 client/stages/ops/acceptance 与 changes/artifacts/baseline/sessions.json、`config` 下的 paths/documents/keys.example.json、00-crawl、reviews、uploads、client-docs）写进状态根。登记的产物路径相对它所在的根（`docs/01-需求对接/01-需求说明书.pdf`、`reviews/01-需求评审.html`），工具按这条规则找回文件；project.json 里其他技能读取的路径（`crawl.evidence_index`）相对状态根。
@@ -138,5 +142,5 @@ D:\Codes\NNN-项目名\                              项目目录（deliver_root
 8. **批准后的来源不能悄悄改**：阶段批准时记录跟踪文件的哈希（requirements：requirements；proposal：features/proposal/architecture；client-intake：intake；architecture：`data/baseline.json` 的 stack 与 modules 两段（记作 `data/baseline.json#stack,modules`，frontend 段属于 design，不在内）；handover：manual/checklist/changes）；之后变化必须经变更台账重开阶段。被审批绑定哈希的文件（登记的数据文件与评审页、跟踪的客户数据）迁移时不改内容。
    旧布局的 `00-design` 记录与快照也原样移入状态根。迁移前核验原模板与产物，迁移后只为实际移动且字节相同的输出保存独立凭据；读取时核对原记录哈希、准确旧新路径、模板和产物字节。该凭据不允许新生成沿用旧位置的选择，重新生成仍需准确 `select`。
 9. **config 不放秘密值**，`data/` 里只放开发/测试/脱敏数据，线上数据在业务服务里。
-10. **汇总页**是会话根的 `NNN-项目名.html`，由 `project.py render`（以及 init、adopt、migrate、每次审批）生成，是用户读的页面：顶部只有“当前待审文件”（路径、是什么、怎么看）和按顺序的文件清单与状态；各阶段内部检查、审批记录、`project.py session` 登记的各技能会话、过程文件折叠在末尾“过程记录（无需审阅）”（旧模型的项目仍是成果清单加阶段审批表）；项目目录里不生成 README.html 之类的索引。
+10. **汇总页**在会话根，文件名为 `<项目目录名>.html`，由 `project.py render`、init、adopt、migrate 和审批生成。顶部列出“当前待审文件”和按顺序的文件及状态。各阶段内部检查、审批记录、`project.py session` 登记的各技能会话和过程文件折叠在末尾。旧模型继续使用成果清单和阶段审批表。项目目录的导航沿用 README.md。
 11. **旧项目**（project.json 在项目目录里、没有 `deliver_root`、工具文件在 `raw\`）继续按原样工作，成果仍在原项目根；用 `project.py migrate <项目>` 预演，确认后加 `--apply` 迁移：状态与过程文件搬到新建的状态根，项目目录只留成果，台账里的路径改写（内容不变，审批哈希不变），旧 docs 布局的文件按名字搬进本节所列的目录并补两位序号，补新增阶段；默认不改任何文件。检索记录里写着旧项目根下日志的绝对路径，搬家后 `project_crawl_gate.py` 在新的 `00-crawl` 下按同样的位置读取，日志哈希照样核对。

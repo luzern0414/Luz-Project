@@ -68,15 +68,16 @@
   {
     "key": "adopt-in-place",
     "kind": "lesson",
-    "text": "既有仓库用 adopt 接入：仓库本身做项目目录（目录名要是 NNN-项目名），状态与过程文件进新建的会话 raw（状态根）；文档 --move 到 docs 三个目录时用 git mv 并自动修复链接，旧文档等源文件 --move 到状态根（如 uploads/旧文档/…），代码目录靠状态根 config/paths.json 的别名保留，不预设任何阶段已批准。",
-    "why": null,
-    "uses": 2,
+    "text": "既有仓库用 adopt 就地接入。项目根目录沿用原名称，状态与过程文件进同名会话 raw。只迁移明确选定的文档，已有代码、部署和测试路径可登记别名。历史材料可用于说明现状，审批仍按项目记录核对。",
+    "why": "010ERP 直接使用既有路径完成接入。",
+    "uses": 3,
     "first_seen": "2026-11-02",
-    "last_confirmed": "2026-11-05",
+    "last_confirmed": "2026-11-23",
     "previous": {
-      "text": "既有仓库用 adopt 就地接入：文档 git mv 进三个目录并自动修复链接，代码目录靠 paths.json 别名保留，不预设任何阶段已批准。",
-      "replaced_at": "2026-11-05"
-    }
+      "text": "既有仓库用 adopt 接入：仓库本身做项目目录（目录名要是 NNN-项目名），状态与过程文件进新建的会话 raw（状态根）；文档 --move 到 docs 三个目录时用 git mv 并自动修复链接，旧文档等源文件 --move 到状态根（如 uploads/旧文档/…），代码目录靠状态根 config/paths.json 的别名保留，不预设任何阶段已批准。",
+      "replaced_at": "2026-11-23"
+    },
+    "codified": "references/project-mode.md › 既有仓库"
   },
   {
     "key": "intake-library-scope",
@@ -315,15 +316,16 @@
   {
     "key": "init-vs-adopt-current-dir",
     "kind": "lesson",
-    "text": "init 要显式给 --project-dir（NNN-项目名，不存在则建）：项目目录只放成果，会话与状态根建在输出根下同名目录里；当前目录已经是仓库、里面有代码或文档时用 adopt，仓库就是项目目录，原有文件保持原位，check 仍通过。",
-    "why": "两个根分开之后，init 不再在输出根下替项目目录取号，项目目录由用户定",
-    "uses": 2,
+    "text": "init 显式传入用户指定的 --project-dir，必要时创建。已有代码和文档的路径用 adopt，旧状态布局用 migrate。三种入口沿用实际根目录名，子目录继续按项目结构检查。",
+    "why": "用户要求取消项目根目录名称格式限制并保持子目录规范。",
+    "uses": 3,
     "first_seen": "2026-11-03",
-    "last_confirmed": "2026-11-05",
+    "last_confirmed": "2026-11-23",
     "previous": {
-      "text": "用户要求在当前目录规范文件夹时用 adopt，不用 init：init 会在输出根下另建编号子目录，adopt 就地建标准目录，目录里已有的原始需求文件保持原位，check 仍通过。",
-      "replaced_at": "2026-11-05"
-    }
+      "text": "init 要显式给 --project-dir（NNN-项目名，不存在则建）：项目目录只放成果，会话与状态根建在输出根下同名目录里；当前目录已经是仓库、里面有代码或文档时用 adopt，仓库就是项目目录，原有文件保持原位，check 仍通过。",
+      "replaced_at": "2026-11-23"
+    },
+    "codified": "references/project-structure.md › 项目目录标准"
   },
   {
     "key": "web-voice-input-routes",
@@ -752,11 +754,16 @@
   {
     "key": "project-two-roots",
     "kind": "preference",
-    "text": "项目有两个根：项目目录（D:\\Codes\\NNN-项目名）只放成果，即 docs 三个平铺目录和产品的实现；状态与过程文件（project.json、MANIFEST、APPROVALS、data、config 的工具文件、00-crawl、uploads、reviews、client-docs、备份）都在会话的 raw（状态根）。工具给一个路径找状态根：有 project.json 的就是状态根，否则按项目目录名到输出根下找；写成果时 deliver = deliver_root，没有则状态根（旧项目）。路径登记成相对它所在的根，不要在项目目录里放 raw、README.html、project.json。",
-    "why": "用户 2026-11-05 定的输出目录规范：项目不保存任何原始文件，只在项目目录下生成结果，原始与过程文件进 skill输出 的会话 raw",
-    "uses": 1,
+    "text": "项目目录保存源码、规范子目录和正式资料，状态根保存制作源稿、审批及过程记录。项目会话与用户指定或仓库现有的根目录同名。独立任务仍使用编号会话，项目内正式资料仍按文种编号。",
+    "why": "用户明确要求按实际项目命名，整理子目录。",
+    "uses": 2,
     "first_seen": "2026-11-05",
-    "last_confirmed": "2026-11-05"
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "项目有两个根：项目目录（D:\\Codes\\NNN-项目名）只放成果，即 docs 三个平铺目录和产品的实现；状态与过程文件（project.json、MANIFEST、APPROVALS、data、config 的工具文件、00-crawl、uploads、reviews、client-docs、备份）都在会话的 raw（状态根）。工具给一个路径找状态根：有 project.json 的就是状态根，否则按项目目录名到输出根下找；写成果时 deliver = deliver_root，没有则状态根（旧项目）。路径登记成相对它所在的根，不要在项目目录里放 raw、README.html、project.json。",
+      "replaced_at": "2026-11-23"
+    },
+    "codified": "references/project-structure.md › 现行工具目录"
   },
   {
     "key": "migrate-previews-first-and-keeps-approved-files",
@@ -1468,14 +1475,14 @@
   {
     "key": "project-docs-source-and-audience",
     "kind": "lesson",
-    "text": "对接资料和开发资料共用 NN-短文种.扩展名 命名规则，项目名称、编号和代号由目录与正文承载。按实际选用文档连续编号，缺项跳过。已发对接编号沿用，新增文件顺延。模板编号用于定位母版。更名同步导航、引用与产物记录，功能编号贯穿开发、测试与验收。",
-    "why": "对接资料已去项目名前缀后，开发资料模板仍要求补项目名称，导致同一项目出现两套命名方式。已统一入口、归档规范和开发模板。",
-    "uses": 8,
+    "text": "对接资料和开发资料共用 NN-短文种.扩展名 命名规则，项目名称、编号和代号由项目登记和正文承载。按实际选用文档连续编号，缺项跳过。已发编号沿用，新增文件顺延。模板编号用于定位母版。更名同步导航、引用及产物记录，功能编号贯穿开发、测试与验收。",
+    "why": "保留既有对接和开发文档编号，与项目根目录命名自由的规则一致。",
+    "uses": 9,
     "first_seen": "2026-11-19",
-    "last_confirmed": "2026-11-20",
+    "last_confirmed": "2026-11-23",
     "previous": {
-      "text": "对接资料用 NN-文种.扩展名，项目名称和编号由目录与正文承载。按项目实际顺序为已采用文件连续编号，缺项跳过。已发编号沿用，新增文件顺延。模板编号用于定位母版。方案和功能清单之后确认规则，再安排实施与商务事项。产品介绍以交付成果为依据，开发、测试和验收使用同一功能编号追溯。",
-      "replaced_at": "2026-11-20"
+      "text": "对接资料和开发资料共用 NN-短文种.扩展名 命名规则，项目名称、编号和代号由目录与正文承载。按实际选用文档连续编号，缺项跳过。已发对接编号沿用，新增文件顺延。模板编号用于定位母版。更名同步导航、引用与产物记录，功能编号贯穿开发、测试与验收。",
+      "replaced_at": "2026-11-23"
     },
     "scope": "maintenance",
     "codified": "references/project-structure.md › 编号与归档"
@@ -1518,6 +1525,116 @@
     "codified": "Luz-Design references/design/documents.md 通用文档模板；Luz-Project SKILL.md 模板"
   },
   {
+    "key": "023-gold-dashboard-scaffold-first",
+    "kind": "preference",
+    "text": "黄金动态报价看板先在当前目录搭框架，明确行情与商家报价、账号、会员和三个支付渠道，再逐阶段接入。",
+    "why": "用户本轮明确要求使用 luz-project，先思考并搭好框架。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-rongtongjin-reference",
+    "kind": "preference",
+    "text": "黄金动态报价看板按用户指定以融通金公开贵金属行情页参考价格分列和状态提示，并核对行情时间与网页时钟。",
+    "why": "用户提供页面要求参考，Luz-Crawl 已复核正文和快照。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-merchant-membership-casting",
+    "kind": "preference",
+    "text": "黄金动态报价看板面向商家。商家用手机号登录，查看账户及办理会员支付，会员生效后调价和启用门店全屏给顾客观看。",
+    "why": "项目发起人在本轮明确补充使用对象、付费条件、登录、调价和投屏要求。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-local-demo-first",
+    "kind": "preference",
+    "text": "黄金动态报价看板需求通过后，本轮直接制作并验证本地前端 Demo。行情、手机验证、支付及会员使用清楚标明的演示状态。",
+    "why": "用户明确要求需求通过后先做可运行的前端 Demo，后续由用户调整项目流程规范。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-no-green",
+    "kind": "preference",
+    "text": "黄金动态报价看板禁止使用绿色，适用于页面、走势图、状态提示、支付方式高亮和全屏投屏。",
+    "why": "用户本轮明确要求禁止绿色，已检查 Demo 的配色及浏览器画面。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-standalone-demo",
+    "kind": "preference",
+    "text": "黄金动态报价看板的 Demo 可交付为独立 HTML 文件，打包现有源码与许可，布置可直接打开的黑金版。",
+    "why": "用户本轮要求直接生成 Demo，已用本地文件地址实测。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-quote-table",
+    "kind": "preference",
+    "text": "黄金动态报价看板的工作台和投屏使用商 品、回 购、销 售、高/低四列表，包含黄金 9999、白银、铂金、钯金。北京时间每秒走，行情更新时间只在收到新行情时变化。点击商品名单独调价。",
+    "why": "用户指定列表列名、多个品种及两种时间。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-red-fullscreen",
+    "kind": "preference",
+    "text": "黄金动态报价看板的全屏投屏使用深红色背景和金色销售价。",
+    "why": "用户指定红色投屏背景，深红色保证金色售价和时间标签的对比度。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-demokit-actual-device-cover",
+    "kind": "lesson",
+    "text": "黄金报价看板参照 DemoKit 的 ModernWMS 和易软通 OpenWMS 介绍页，使用平台模板从线上红底投屏和手机看板生成 1280×720 WebP，两端实际画面等高 480 像素。",
+    "why": "用户要求与已上线演示统一。用原公开链接校验封面与看板，发布时先实测健康接口的 data.ready 字段。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-mobile-fullscreen-landscape",
+    "kind": "preference",
+    "text": "黄金报价看板的手机端点全屏投屏后横向展示。原生全屏后尝试锁定方向，浏览器无法锁定时使用旋转布局，退出后解锁。",
+    "why": "用户明确要求手机端点击全屏后横屏展示。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "malaysia-wa-onboarding-research-template",
+    "kind": "preference",
+    "text": "022-Malaysia 先以通用模板独立提交 WhatsApp 商家入驻与开发测试的研究报告，供用户审阅。",
+    "why": "本轮用户指定先大量搜索、看报告，并要求使用 Luz-Project 的通用模板。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
     "key": "agreement-quote-subtotal-conflict",
     "kind": "lesson",
     "text": "生成合作协议时逐项复核人工报价的单价、数量与小计，出现互相抵消的差额也应留空协议价款，待签署双方书面确认。",
@@ -1545,6 +1662,46 @@
     "last_confirmed": "2026-11-20",
     "scope": "maintenance",
     "codified": "templates/03-开发资料/README.md#agent-数据底座"
+  },
+  {
+    "key": "018-mes-matrix-directory-layout",
+    "kind": "lesson",
+    "text": "018-MES 按在用开发矩阵整理项目目录。逐文件审批依赖原路径和 SHA-256。原件和历史商务文件移入现有状态根 uploads，并登记旧路径、新路径及摘要。目录检查与严格检查分别核对，后者报告历史检索证据缺口。",
+    "why": "现有状态根在早期输出位置，默认输出根查不到；8 份逐文档审批都有有效的文件哈希。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-existing-repo-layout",
+    "kind": "lesson",
+    "text": "010ERP 的资料按来源与读者平铺编号，业务代码使用现有目录。归档旧产物前检索脚本和测试依赖，迁移后核对链接、忽略规则和原件字节。",
+    "why": "现有图像回归曾从历史输出目录加载辅助脚本，迁移到测试夹具后以合成小图核对入口。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "021-wms-running-reference-layout",
+    "kind": "lesson",
+    "text": "021-WMS 用目录骨架归档参考源码。整理前核对运行进程、Git 工作树与外部脚本的固定路径。OpenWMS UI 保留原工作树位置，标准目录提供入口。已移动的前端仓库通过旧路径链接支持原有调用。",
+    "why": "本机的 Vite 预览占用 OpenWMS UI，DemoKit 从固定路径导出 ModernWMS 提交。PowerShell 的递归目录移动在失败前已移出部分文件，恢复并检查 Git 后按独立仓库使用同卷目录重命名，候选仓库的文件身份及 Git 状态与原先一致。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-standard-development-docs",
+    "kind": "lesson",
+    "text": "010ERP 开发资料重编按实际入口和源码使用 Project 标准文种。归档原稿并登记去向，核验新文档和链接后替换旧 Markdown。",
+    "why": "重编涉及多代开发计划、实现与运行记录，原件可恢复且各版本证据可追溯。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
   },
   {
     "key": "commercial-project-three-review-packages",
@@ -1587,5 +1744,728 @@
     "last_confirmed": "2026-11-21",
     "scope": "maintenance",
     "codified": "references/project-structure.md#项目-readme"
+  },
+  {
+    "key": "atlas-numbered-management-source-reuse",
+    "kind": "preference",
+    "text": "Agent Atlas 沿用现有产品名与 D:/Codes/Agent 仓库路径，目录与正式文档就地整理，Luz 项目状态在本机输出根。",
+    "why": "用户明确要求命名不变并直接整理原仓库。",
+    "uses": 2,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "previous": {
+      "text": "Agent Atlas 以编号项目目录管理阶段和交付资料，通过 repository 指向现有 Agent 仓库。",
+      "replaced_at": "2026-11-21"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "commercial-design-shared-technical-research",
+    "kind": "preference",
+    "text": "新商业项目在第二批由 System 和 Dev 共同使用本阶段实际技术检索，新设计来源与该阶段采纳原文绑定。",
+    "why": "本次在现行商业矩阵落实用户要求的底层开发技术、组件与兜底调查。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "maintenance",
+    "codified": "references/commercial-project.md › 功能与技术设计"
+  },
+  {
+    "key": "既有项目归档短文种",
+    "kind": "preference",
+    "text": "既有编号项目按原始资料、对接资料、开发资料整理。对接和开发文件采用两位序号和短文种，项目代号留在项目目录，客户原件保留。",
+    "why": "用户确认批量整理编号项目，要求 02 和 03 直接命名并保留客户资料。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "codified": "references/project-structure.md#编号与归档"
+  },
+  {
+    "key": "readme-section-emoji",
+    "kind": "preference",
+    "text": "项目中文 README 在快捷导航与主要章节使用少量符合主题的 Emoji，保留文字和已有锚点。",
+    "why": "用户确认在 README 模板的标题和内容中加入图标。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "codified": "references/project-structure.md#项目-readme"
+  },
+  {
+    "key": "atlas-established-ui-entry-as-baseline",
+    "kind": "lesson",
+    "text": "Agent Atlas 既有界面以真实构建为验收基线，资料目录迁移时记录 apps 与 tests 的实际位置。",
+    "why": "第三批原型的页面框架与现有工作台不同。用户要求沿用实际界面和项目名。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-repeat-e2e-on-release-bundle",
+    "kind": "lesson",
+    "text": "Agent Atlas 的界面与接口证据都绑定实际候选构建，记录每次复现、修复、预演和现场复核。",
+    "why": "当前版的记忆搜索和来源菜单由已确认的用例发现问题，经双浏览器、候选镜像和实际部署逐步核对。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-design-change-verified-at-current-entry",
+    "kind": "lesson",
+    "text": "Agent Atlas 的设计规范更新在现有工作台和候选构建上核对，已验证的修复、正式验收受阻及实际发布均各留可追溯记录。",
+    "why": "本次复测覆盖双浏览器与同一个构建，内置浏览器工具以旧目标拦截，保留实际状态。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-scope-refresh-before-batch-confirmation",
+    "kind": "lesson",
+    "text": "Agent Atlas 的范围批次失效后，按已确认变更校正事实，用现行模板重建并保留旧文件哈希，再整批提交确认。",
+    "why": "范围文档仍有早期对话配置入口，和已实施的管理页启停不一致。重建完成后 scope 的六项内部门已通过。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "continued-goal-resume-evidence",
+    "kind": "lesson",
+    "text": "持续目标按可运行的业务切片推进，记录分支、独立验收、证据版本和下一条操作。续接前重查工作区与原阶段授权。允许并行时明确文件归属和验收环境，主代理集成并复核交接。逐项证据齐全才收尾。",
+    "why": "Agent Atlas 的模板界面、上游依据和隔离运行并行完成。协调端回收浏览器实测，并通过独立验收发现及修正了停用附件后模板仍可选的回归。",
+    "uses": 2,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "previous": {
+      "text": "持续目标按可运行的业务切片推进，记录分支、独立验收、证据版本和下一条操作。续接前重查工作区与原阶段授权，逐项证据齐全才收尾。",
+      "replaced_at": "2026-11-22"
+    },
+    "codified": "references/runbook.md › 持续目标与续接"
+  },
+  {
+    "key": "atlas-harness-task-files",
+    "kind": "preference",
+    "text": "Agent Atlas Harness 在根目录维护 AGENTS.md、PLANS.md、tasks.json 和 PROGRESS.md，开源依据写 docs/research.md。",
+    "why": "用户附件明确指定仓库续接文件和开源依据位置。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-portable-postgres-acceptance",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 PostgreSQL 迁移可先用经校验和签名验证的本机便携实例验收。保存双连接测试、业务与检查点备份摘要、恢复实例回读和外部供应商失败回执。",
+    "why": "本轮在没有 Docker 的工作机启动真实 PostgreSQL 17.12，使用新库还原运行和检查点。模型上游 502 独立记录。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-durable-handoff",
+    "kind": "lesson",
+    "text": "Agent Atlas 的持久运行续接按配置校验、组件联通、进程启动与实际流转记录证据；每轮写明验到的运行环境、同一运行 ID 的事件回放和还需验证的组合。",
+    "why": "实际 PostgreSQL 与 Redis 的故障复现覆盖 Windows 独立进程和 Ubuntu WSL1 prefork 子进程，Docker Compose 另有配置校验回执。",
+    "uses": 2,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project",
+    "codified": "references/runbook.md › 持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-budget-and-ingest-evidence",
+    "kind": "lesson",
+    "text": "Agent Atlas 的并行验收保留模型端实际请求数、账号并发拒绝后的原状态、文档队列重投、内置浏览器回读和现有模型不可用回执。",
+    "why": "预算耗尽和缺用量在真实 HTTP 上通过，合成文档故障恢复可重现，实际模型网关返回 502。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md › 持续目标与续接"
+  },
+  {
+    "key": "atlas-parallel-integration-receipts",
+    "kind": "lesson",
+    "text": "Agent Atlas 并行交接需记录进程端口、源码边界、浏览器入口和独立测试回执。先分别验证真实组件，再由主任务在同一产品入口复验并记录配置、真实服务、测试夹具和现场环境各自的证据。",
+    "why": "数据库进程、嵌入权重、上传界面与记忆逻辑可独立验证，最后在项目台账按真实证据登记，并以实际用户入口核对上传回执。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-windows-original-path-fixture",
+    "kind": "lesson",
+    "text": "Agent Atlas Windows 验收应在默认临时目录下覆盖原件保存、解析、读取、备份和恢复。短路径跑通后还要验证含工作区标识和摘要的真实对象路径。",
+    "why": "普通 TEMP 下真实网关导入触发 Win32 路径长度限制，端到端回归区分应用文件存取和验收脚本的备份清理边界。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-approval-replacement-worker",
+    "kind": "lesson",
+    "text": "Agent Atlas 的独立进程审批验收用同一运行标识关联批准事务、续接作业、事件和真实工具日志。替换工作进程后重放，核对待批为零及获批写入次数。",
+    "why": "PostgreSQL 17、真实 Redis/Celery 与本机 MCP 验证同一运行，两次批准与三次投递重放各自可追溯。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-subagent-worker-evidence",
+    "kind": "lesson",
+    "text": "Agent Atlas 以同一父调用标识串联子任务实际发送、用量和事件，故障演练至少包含已完成和已发送待回执两支，复核替换进程后的实际发送次数。",
+    "why": "在真实 PostgreSQL、Redis、独立 Celery worker 和本机模型连接上复现，两个子请求各只发送一次。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-file-receipt-cutover",
+    "kind": "lesson",
+    "text": "Agent Atlas 的可下载产物验收串联运行、操作和内容摘要。替换进程与数据库迁移后都从实际入口读回文件字节。",
+    "why": "Agent Atlas，真实工作进程替换、SQLite 迁移后的字节与权限核对",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-frozen-skill-plan-handoff",
+    "kind": "lesson",
+    "text": "Agent Atlas 的续接记录保留获批技能版本、计划修订、当前授权和原运行编号，通过实际事件核对工作进程释放及恢复。",
+    "why": "Agent Atlas 的浏览器计划版本、PostgreSQL 与 Redis 替换 worker 的原作业与事件回执",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-record-expiry-manual-and-object-outcomes",
+    "kind": "lesson",
+    "text": "Agent Atlas 的续接台账保留审批期限、外部调用原始状态、独立人工业务回执和真实发送次数。S3 交付另登记工作区元数据和对象字节回读。",
+    "why": "同一运行在独立数据库连接、浏览器刷新和 SeaweedFS 验收时有可回读证据",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-context-audit-handoff",
+    "kind": "lesson",
+    "text": "Agent Atlas 的实际模型证据关联运行、调用、请求阶段、保守输入占用和供方回报。交接时以同一回放确认实时、重试、结束和刷新后的来源统计。",
+    "why": "隔离回环 HTTP 和实际桌面、窄屏工作台一致",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-terminal-event-retention-replay",
+    "kind": "lesson",
+    "text": "Agent Atlas 的保留期验收用相同终态运行和游标核对 REST、SSE、AG-UI 与工作台，同时留存取消后的业务回执及独立库维护预览。",
+    "why": "两个实际业务存储与内置浏览器回放已覆盖，字段隐藏、主表清理和备份保留分列。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "atlas-real-local-model-acceptance",
+    "kind": "lesson",
+    "text": "Agent Atlas 既有生成服务受阻时，在隔离 Windows 进程用校验过官方许可和摘要的模型完成真实文件入库、运行内工具和原文引用联验。沿同一运行保存请求、事件和游标回执。",
+    "why": "真实 Qwen3 运行完成 4 次模型请求、1 次知识工具及 60 条连续事件，宿主机容器部署仍待验。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "frozen-run-config-workflow",
+    "kind": "lesson",
+    "text": "验收生效配置时，按同一运行核对保存值、实际调用和刷新回读。运行中修改普通默认值，再对照原运行和新运行。撤权单列外部发送次数。",
+    "why": "Agent Atlas 生效配置、实际调用、撤权与回放验收",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "explicit-project-research-note-path",
+    "kind": "lesson",
+    "text": "用户明确指定 docs/research.md 时，通过项目状态登记该普通文件，保留三组正式资料目录。正式调研原文、模板、事实和审批各走原关口。",
+    "why": "Agent Atlas 附件第 245 行与 docs 默认结构产生实测冲突；已核对默认、选择性放行和审批账本不变。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "codified": "references/project-structure.md#现行工具目录"
+  },
+  {
+    "key": "agent-atlas-planning-receipt-acceptance",
+    "kind": "lesson",
+    "text": "Agent Atlas 的显式多工具任务用同一运行核对模型提议、获准发送、每步业务回执、最终答复及检查点恢复。分开记录确定性夹具、真实模型与独立工作进程的源码版本。",
+    "why": "真实 Qwen 的旧运行只保存首版却宣称取得计算结果。同提示复验取得计算器 63 和两次持久计划。",
+    "uses": 2,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "Agent Atlas 的真实任务验收按同一运行核对模型提议、已授权工具发送、持久业务回执、事务版本及最终文字。组件验证、确定性负路径与真实模型执行使用各自证据。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "project",
+    "codified": "references/runbook.md §持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-runtime-lock-and-release-manifest",
+    "kind": "lesson",
+    "text": "Agent Atlas 升级执行框架时同时确认源码锁与容器安装清单，用旧锁建等待运行，再用新锁核对原运行、实际工具结果及游标续读。分别记录已验证的环境与正式发布条件。",
+    "why": "Deep Agents 0.7.41 产品锁在 SQLite 与 PostgreSQL 17 上续接旧运行，事件前缀、SSE 和实际计算回执一致。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md §持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-history-version-resume",
+    "kind": "lesson",
+    "text": "Atlas 历史压缩版本随新运行保存，缺字段的旧等待运行用原选择器继续，并始终重新应用当前来源权限。",
+    "why": "E:/Skill输出/Luz-Project/025-AgentAtlas/raw/harness-context-component-20261123/api-regression/legacy-process-verification.json",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-live-delegation-replay",
+    "kind": "lesson",
+    "text": "Atlas 从同一真实委派运行登记父模型决定、每支实际模型请求和总用量，再用相同持久记录验证工作台及另一答复的详情归属。",
+    "why": "E:/Skill输出/Luz-Project/025-AgentAtlas/raw/harness-live-delegation-20261123/real/verification-index.json 及 E:/Skill输出/Luz-Project/025-AgentAtlas/raw/harness-live-delegation-20261123/ui/browser-verification.json",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-demokit-scoped-release",
+    "kind": "preference",
+    "text": "Agent Atlas 每项完成并验收的功能和界面修改都直接发布到 DemoKit /agent/，同一次交付完成可回退发布、线上复核和发布记录。回执绑定用户授权、实际运行镜像和核验结果。",
+    "why": "用户明确说修改好要上线，每次都是。本次按站点实际运行构建记录验收和回退镜像。",
+    "uses": 2,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "Agent Atlas 的 DemoKit 发布回执应绑定本次用户指令原话、发布入口、实际运行镜像和上线后核验，项目文档继续按审阅批次及版本记录。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 的 DemoKit 交付"
+  },
+  {
+    "key": "deployment-evidence-by-process-and-kernel",
+    "kind": "lesson",
+    "text": "Agent Atlas 部署验收绑定 API、网页、锁和部署文件的制品摘要，登记实际内核、数据卷、配置解析、API 就绪、worker 领取、业务终态和再次回读。Windows 原生、软件模拟的 Linux 来宾和 WSL2 分别登记。",
+    "why": "相同网页和当前 API 的 198 项制品已在 Windows 原生启动及 Linux ext4 来宾运行。宿主没有启用固件虚拟化，现有 WSL1 发行版不足以证明 WSL2 可用。",
+    "uses": 2,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "codified": "runbook.md §持续目标与续接",
+    "previous": {
+      "text": "Agent Atlas 部署验收绑定制品、实际内核和共享数据卷，分别登记配置解析、API 就绪、worker 领取和业务终态。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "atlas-preserve-entry-and-route-on-ux-change",
+    "kind": "lesson",
+    "text": "Agent Atlas 的对话入口和短创建表单变更用同尺寸的线上基线和候选实测，分别检查锚点、系统选取器、创建后路径与刷新回读。项目发布与全量范围文档的正式验收各自记录。",
+    "why": "用户纠正加号与新建项目交互。已在候选实际完成菜单、文件和原页新建，持续目标保留原自托管验收范围。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-existing-architecture-inventory",
+    "kind": "lesson",
+    "text": "010ERP 的架构初稿同时核对当前平台容器、财务试点和一期客户需求。历史验收按各自版本引用，架构评审稿与商业批次确认分别登记。工程分类保留运行日志、提示词与依赖的实际工作路径。",
+    "why": "目录与架构盘点核对了打包和启动入口、需求编号及历史文件哈希。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-calculator-independent-check",
+    "kind": "preference",
+    "text": "Agent Atlas 对话调用计算器时，模型和工具独立计算同一算式，结果一致后使用回执，不一致时在原运行预算内重算两边。",
+    "why": "用户明确要求模型算一遍、工具算一遍并在不一致时重新计算。已在生产隔离工作区用 DeepSeek 验证一致，在断网副本验证重算。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 的 Harness 研发与续接"
+  },
+  {
+    "key": "atlas-memory-off-execution-and-replay",
+    "kind": "lesson",
+    "text": "Agent Atlas 验收关闭记忆时，同时核对实际运行、文件工具、子任务、REST 和 SSE 回放的长期记忆读写。记录隔离运行和真实回执。",
+    "why": "授权文件和委派同轮成功时，旧回放读取记忆表三次。修复后执行和回放均为零，历史删除标记仍正常。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 的 Harness 研发与续接"
+  },
+  {
+    "key": "atlas-readonly-memory-replay",
+    "kind": "lesson",
+    "text": "Agent Atlas 只读记忆验收结合文件读取、委派和模型重试，分别观察授权召回、历史脱敏查询和写表，重开原数据后核对记忆和修订不变。",
+    "why": "回环原始协议两条组合用例共 213 条事件，均出现授权记忆召回，禁止写入和自动提炼。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-celery-unknown-result-evidence",
+    "kind": "lesson",
+    "text": "Agent Atlas 验收外部结果未知时，使用独立进程写入无害合成回执后中断，记录跨真实队列重投和人工核对的作业、操作及调用编号，再按原始次数核对。",
+    "why": "PostgreSQL 与 Redis Celery 联验只保留一次合成写入，额外两次重投不执行，授权核对保持幂等。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-windows-workspace-lab-and-e-environment",
+    "kind": "preference",
+    "text": "Agent Atlas 的 Windows 实验目录和临时运行数据放在当前仓库，Python、Node、浏览器、模型和依赖缓存放在 E 盘。",
+    "why": "用户明确纠正盘符归属。核对实际使用的两个端口、物理运行路径及已搬迁文件。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "AGENTS.md#项目资料"
+  },
+  {
+    "key": "atlas-xiaozhi-wifi-acceptance-boundary",
+    "kind": "lesson",
+    "text": "Agent Atlas 接小智时分别记录 OTA/WSS、云端转写与可解码语音、工作区来源权限、真机 Wi-Fi 与扬声器回执。固件配置和授权须绑定当前实体与工作区。",
+    "why": "本次 USB 与 WLAN 识别成功，云端合成设备走通语音收发。设备仍需要一次配置切换和实机播报确认。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-native-provider-release-proof",
+    "kind": "lesson",
+    "text": "Agent Atlas 的模型能力在兼容代理、隔离产品和已发布镜像上分别取回执。核对真实工具、输出、回放、权限和可回退版本后再关闭能力验收。",
+    "why": "原始代理探测成功后，首个产品候选仍实际重复调用计算器。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-phone-navigation-release",
+    "kind": "lesson",
+    "text": "Agent Atlas 修复手机导航前先在已发布版本实点并测网格尺寸，沿用现有入口，发布后用同尺寸核对唯一主区、选项跳转和返回。",
+    "why": "旧回归把导航与内容上下并存当作正确布局。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-source-connectors-delivery",
+    "kind": "lesson",
+    "text": "Agent Atlas 的源项目接入分开登记适配器制品、来源工作区授权和 Atlas 发布。用同一个源任务编号保存实际运行、回执、逐条回答回放和未获授权的线上状态。",
+    "why": "独立样本真实执行与公共环境可用性需要各自证据。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-real-index-format-matrix",
+    "kind": "lesson",
+    "text": "Agent Atlas 用实际解析器、已校验的本机嵌入权重和独立工作区记录每种必需文件的阶段、原件摘要、切片定位、向量与重启回读。坏文件、权限、替换和删除各有反例。",
+    "why": "同一轮用接口检索与向量表核对真实样本，排除关键词命中伪装成向量验证。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-workbench-overlay-release",
+    "kind": "lesson",
+    "text": "Agent Atlas 同轮涉及界面和网关的发布要分别绑定已验证制品、实际入口和可回退记录，并用线上签入复核确认工作台。项目续接记录指向同一轮的逐帧、协议和发布证据。",
+    "why": "本轮由旧界面逐帧复现和同版鉴权子请求回放确定两处原因，分别验证镜像覆盖与网关变更。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-real-embedding-switch-coverage",
+    "kind": "lesson",
+    "text": "Agent Atlas 用真实模型和同一项目的已发布文档验收嵌入切换。保存两套索引指纹，用实测查询区分选定范围完成、全范围部分重建、缺权重和回退。",
+    "why": "SQLite 验证了独立的 512 与 1024 维向量、断点补建、回退和删除。pgvector 对照以独立进程验证真实重建和旧行保持。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-account-capability-isolation",
+    "kind": "lesson",
+    "text": "Agent Atlas 以登录主体和工作包保存个人开关，验收身份隔离、逐项调用、重启读回和回退后恢复。单次运行冻结原配置，当前限制在后续执行前再次生效。",
+    "why": "双账号实际计算器、MCP、记忆、知识库和技能验证，内置浏览器刷新回读。回环小智直连工具也核对绑定账号。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-text-button-capsule",
+    "kind": "preference",
+    "text": "Agent Atlas 文字按钮的背景统一用胶囊圆角，覆盖主次操作、筛选、菜单选项、分段标签和主导航高亮。用同尺寸前后构建核对实际背景层和触控尺寸。",
+    "why": "用户以筛选与分类按钮为参考。桌面与手机实测筛选背景为 28 像素高，文字按钮与背景层共享圆角。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 界面文字"
+  },
+  {
+    "key": "atlas-trial-capacity-by-runtime",
+    "kind": "lesson",
+    "text": "Agent Atlas 用冻结制品分开验证入口分流、按事务接纳的队列和上游故障恢复。并发容量记录目标环境、实际响应数和分位延迟，发布以隔离恢复与线上回读闭环。",
+    "why": "同一候选在 Windows 和 Linux 的高并发结果不同。隔离 Linux 的制品指纹、工作区组合和实际响应数可核对，线上先观察受控试运行。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas config/README.md 并发和故障恢复"
+  },
+  {
+    "key": "atlas-latency-phase-verification",
+    "kind": "lesson",
+    "text": "Agent Atlas 的答复性能先在同一线上工作区跑等价合成题，记录首字、总耗时、模型阶段和真实工具调用。算式和明确折扣可复用一次模型独立计算和一次计算器核验，出入须两边重算。总耗时和分段共用有效运行区间，工具跨度从实际发起算起，补充、审批和暂停期间不计入。",
+    "why": "两道计算题实际各走五轮模型，约20秒。旧工具计时包含模型复算，旧摘要遗漏规划和生成；本次回放展开后九段合计和总计都为22439毫秒。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-settings-and-voice-speed",
+    "kind": "lesson",
+    "text": "Agent Atlas 的小智独立语音配置取当前工作区与选库权限的交集。分别验收设备 Wi-Fi、专用 OTA、真实实体 WSS、扬声器及浏览器保存。语音速率用同一 Opus 输入比较停讲至首声，区分转写、首声与播完。",
+    "why": "本轮公网四组回放读取知识和记忆并返回可解码帧，真实设备仍需配网和扬声器回执。配置浏览器刷新与实体链路需要各自证明。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-demokit-full-coverage-confirmed-image",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 DemoKit 全量检查先冻结并核对线上镜像、API 源码和 Web 构建指纹。按同一最终收集清单合并各平台与真实可选依赖的原始测试报告。已在线且字节一致的候选执行同版本部署同步，并核对容器启动时间、就绪和线上文字与语音。",
+    "why": "本轮工作台与语音制品均可逐项核对，实际结论由回归、发布和线上回执共同支撑。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-echoear-demo-workspace-ota",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 EchoEar 配网使用经设备登记的专用 OTA 地址，通过本机受限文件交付。说明要写清已绑定的 DemoKit 工作区，确认知识库和记忆适用范围。可用无设备头的 GET 核对地址存在。实体上线和扬声器结果单独实测。",
+    "why": "本次公网健康与设备专用入口均返回 200，现有配网地址对应验收工作区。原厂固件进入配网的实际操作仍以设备提示为准。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-echoear-hotspot-after-existing-wifi",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 EchoEar 若已连路由器，说明引导应指明在开机搜索网络阶段轻触屏幕一次或短按 BOOT，然后按屏幕显示的名称查找配网热点。区分设备联网和设备取得 Atlas OTA 配置，使用该工作区的实际知识回执验证服务。",
+    "why": "实体已联网由屏幕和局域网同设备身份核对。重新进入配网动作由喵伴使用说明和板级上游代码支持。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "echoear-cloud-provisioning-and-vad",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 EchoEar 独立核验 OTA、GetXConfig、WSS 和真实语音闭环。自动聆听以无手动停止的 Opus 验收，分别记录说完到退出聆听、转写和可解码首声。候选须用带句中停顿的语句检查完整性。",
+    "why": "EchoEar 真机与 20261124095442 公网对照，快速接收和首声是两个不同阶段。",
+    "uses": 2,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "previous": {
+      "text": "Agent Atlas 的 EchoEar 上线应分别核验真机 OTA、厂商 GetXConfig、WSS 握手和实际语音闭环；自动断句以无手动停止的 Opus 输入验证，计时从同一段语音结束到第一段可解码回复。",
+      "replaced_at": "2026-11-24"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-front-desk-workflow",
+    "kind": "preference",
+    "text": "Agent Atlas 的小智在已建立连接后保持在线，语音对话实时进入设备绑定的工作区，明确客房服务请求生成前台待确认卡片，工作人员确认后原设备自动播报接单状态。",
+    "why": "2026-11-24 用户指出每次等待连接、当前页面看不到实时聊天，并要求送拖鞋请求由前台确认后回复。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-echoear-single-turn-tap",
+    "kind": "preference",
+    "text": "Agent Atlas 的 EchoEar 每轮只在用户主动点按时采集语音，答完回待机并保持网络连接；设备在线、麦克风采集和接单回执各自验证。",
+    "why": "2026-11-24 用户明确要求不一直聆听、点击对话并持续保持连接。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-echoear-online-standby",
+    "kind": "preference",
+    "text": "Agent Atlas 的 EchoEar 联网后在待机时保持语音连接，只有点按才开始收音，答完关闭收音并回待机。",
+    "why": "用户明确要求点击对话，同时实时保持连接，真机确认了单轮回到待机。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-step-seconds-and-e-drive",
+    "kind": "preference",
+    "text": "Agent Atlas 小智语音沿用文本消息与折叠执行步骤，界面显示整秒和短于一秒的提示，数据保留原始实测值。Windows 代码和实验结果沿用项目目录，运行环境、缓存与进程临时目录放在 E 盘。",
+    "why": "用户要求分步耗时显示到秒，并将 C 盘项目文件移至 E 盘。借助文件哈希与本机回读复核迁移。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md"
+  },
+  {
+    "key": "atlas-voice-shared-tool-dispatch",
+    "kind": "preference",
+    "text": "Agent Atlas 的小智语音按意图和授权选择真实工具，已知意图与模型工具调用共用执行入口。路由只提取参数，正文依据实际输出，步骤耗时由执行者计量。用变换问法、日期、时区与不同工具覆盖验收。",
+    "why": "用户确认完整圆屏文字后，明确要求真实调用及避免逐题写固定答复。日期快路径和模型调用已经使用同一工具函数。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md"
+  },
+  {
+    "key": "atlas-desk-request-summary",
+    "kind": "preference",
+    "text": "Agent Atlas 小智把客户最后确认的客房需求提炼为前台工单，保留数量、时段和配送限制。房号沿用设备配对及识别规则，需求有歧义时先询问。",
+    "why": "用户要求前台查看整理后的需求。两种语音服务和自定义回复已在隔离实例实际验证。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-clear-workbench",
+    "kind": "preference",
+    "text": "Agent Atlas 小智在当前工作区清空记录时，用持久化清空时间同步清空语音对话、前台工单展示和知识库引用，新业务继续显示。",
+    "why": "用户要求清空记录同时清空中间业务结果。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-first",
+    "kind": "preference",
+    "text": "Agent Atlas 小智优先给即时语音反馈，同时识别意图。查资料、计算或办理业务时继续执行实际工具，核验后播报结果。验收拆开记录说完到首声和说完到结果的时间。",
+    "why": "用户要求减少听觉空白，知识库和业务准确性仍需真实依据。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-query-only",
+    "kind": "preference",
+    "text": "Agent Atlas 小智普通问答直接播正式答复。只有真实查询已经开始且仍在等待时，播一次正在查询。后台处理耗时与实际工具耗时分别记录。",
+    "why": "通用等待句在未触发任何查询的对话也会出现，用户要求只在需要查询时提示。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-knowledge-directory",
+    "kind": "lesson",
+    "text": "验收 Atlas 小智知识库时，用同一已配对工作区分别验证库名、已发布文档清单、正文引用和关闭知识库后的行为。",
+    "why": "目录问题可在已有已发布资料时触发原文未命中，单测正文检索看不出这类故障。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-answer-quality-cross-surface",
+    "kind": "lesson",
+    "text": "Atlas 用真实失败问法归类复测网页、设备 MCP 和语音，分别检查普通问答、日期时区、计算、公开信息、知识库正文与跟问。",
+    "why": "目录答对无法覆盖问资料内容。网页和语音可能对相同资料给出不同状态，验收要核对各端实际答复和工具证据。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-single-local-project",
+    "kind": "preference",
+    "text": "Agent Atlas 小智底栏依次为 MCP、知识库、记忆。先开启 MCP 的 RAG，才可启用知识库并选择一个经授权的外部 RAG 项目。",
+    "why": "2026-11-25 用户最后明确知识库位于外部 MCP，取代先前的本地项目说法。",
+    "uses": 2,
+    "first_seen": "2026-11-25",
+    "last_confirmed": "2026-11-25",
+    "previous": {
+      "text": "Agent Atlas 小智右栏底部的知识库选择限一个本站本地项目，可跟随工作区；联网检索及配套网页读取由 MCP 选项控制。",
+      "replaced_at": "2026-11-25"
+    },
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md › 界面文字"
+  },
+  {
+    "key": "atlas-natural-memory-replies",
+    "kind": "preference",
+    "text": "Agent Atlas 网页和小智的普通问答直接表达相关的有效记忆，按用户身份和已保存条件回答。明确查询记录、来源或原文时按该意图呈现。",
+    "why": "用户要求普通答复省略查阅记忆的叙述，真实网页与配对接口分别用同一多轮场景验证。",
+    "uses": 1,
+    "first_seen": "2026-11-25",
+    "last_confirmed": "2026-11-25",
+    "scope": "project",
+    "codified": "D:/Codes/Agent/AGENTS.md › 界面文字"
   }
 ]

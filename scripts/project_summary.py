@@ -1,4 +1,4 @@
-"""The summary page of a project: ``<输出根>\\NNN-项目名\\NNN-项目名.html``, the overview of the Luz-Project session.
+"""The project overview uses the Luz-Project session directory's name for its HTML filename.
 
 Three tables the reader needs (the results with their place in the project directory, the stages with their approvals, the sessions of the other
 skills) and one for the files the tools keep. The frame is make_summary.py's, the same page every Luz skill writes.

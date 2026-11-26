@@ -17,7 +17,7 @@
 
 ## 接入既有仓库
 
-已有代码和文档的项目不重建目录：`project.py adopt <仓库目录> --name <名称> --move <旧路径>=<新路径> … --alias test=tests --alias infra=config`。仓库成为项目目录（目录名要是 `NNN-项目名`），状态根在新建的会话里。`--move` 的目标是成果位置（docs 的三个目录等）时用 `git mv` 留在仓库里，是源文件或过程文件的位置（如 `uploads/旧文档/…`）时搬进状态根；代码目录不改名，只在状态根 `config/paths.json` 的 `aliases` 记录标准目录与实际目录的对应；留在仓库里的移动之后自动修复 Markdown 相对链接和 `docs/…` 路径提及（`project.py relink` 可重跑）。不预设任何阶段为已批准，历史文档只当输入材料。
+已有代码和文档的项目用 `project.py adopt <仓库目录> --name <名称> --move <旧路径>=<新路径> … --alias test=tests --alias infra=config` 就地接入。仓库原路径和根目录名称继续使用，状态根在同名会话中。`--move` 将正式成果移入项目内的规范目录，将制作源稿或过程文件移入状态根。源码、测试和部署路径可以通过 `config/paths.json` 的 `aliases` 登记。项目内文件移动时自动修复 Markdown 相对链接和 `docs/…` 路径提及，`project.py relink` 可重跑。历史文档作为阶段输入，现有批准记录按原模型续接。
 
 ## 路由（十二个阶段，每个阶段先做 Crawl 前置检索等内部步骤，再由用户逐个审批 docs 里的文件）
 

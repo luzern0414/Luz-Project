@@ -13,7 +13,7 @@ metadata:
 
 ## 调用协议
 
-README 和 Git 管理文件沿用原位置。开发、测试、发布、运维和变更记录归入项目 docs 对应子目录。项目交付 JSON 和日志只记录项目活动。按[项目结构](references/project-structure.md)检查。
+项目根目录沿用用户指定或仓库现有的名称。内部目录按[项目结构](references/project-structure.md)检查。README 和 Git 管理文件沿用原位置。开发、测试、发布、运维和变更记录归入项目 docs 对应子目录。项目交付 JSON 和日志只记录项目活动。
 
 以 [references/runbook.md](references/runbook.md) 为唯一执行手册。各方分工、依据、模板及质量规则见 [技能协作](references/skill-architecture.md)、[阶段检索](../Luz-Crawl/references/evidence-policy.md)、[文档验收](../Luz-Design/docs/workflow/document-evidence.md) 和 `quality_rules.py list --owner luz-project --stage <阶段>`。
 
@@ -23,6 +23,8 @@ README 和 Git 管理文件沿用原位置。开发、测试、发布、运维�
 4. 需求变化先 `project.py change`。受影响的阶段按[变更规则](references/change-control.md)重新确认。生产发布和最终验收是动作门，用 `project.py action` 记录当次授权。项目整体预先授权条件见手册。
 5. 预算、人日与报价默认不写。用户或客户明确要求才用 `project.py client <项目> estimate`，记录要求人、日期和原话。没有人工报价时显示“等待人工报价”，agent 不得自拟。
 6. 用 `project.py trace`、`project.py render`、`project.py check <项目> --strict` 复核交付。`experience.py note` 写入或确认本次经验。
+
+用户明确要求跨会话持续执行时，按[手册的持续目标与续接](references/runbook.md#持续目标与续接)设定完成条件并保存可恢复记录。
 
 ## 项目文件
 

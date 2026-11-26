@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Command line interface for the Luz project control plane.
 
-A running project is given as its project directory (``D:\\Codes\\NNN-项目名``) or as its state root (the ``raw`` of its session in the output root).
+A running project is given as its project directory or as its state root (the ``raw`` of its session in the output root).
 The ``init`` and ``scaffold`` commands use an explicit project destination."""
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from project_paths import command_project
 from project_core import (
     ProjectError,
     approve_stage,
+    configure_layout,
     create_project,
     deliver_root,
     is_legacy,
@@ -47,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     init = sub.add_parser("init", help="创建项目：会话（状态根与汇总页）在输出根，项目目录只有成果")
     init.add_argument("name")
-    init.add_argument("--project-dir", required=True, help="项目目录 D:/Codes/NNN-项目名（不存在则创建）；会话目录与它同名")
+    init.add_argument("--project-dir", required=True, help="项目目录路径，沿用指定名称，不存在时创建")
     init.add_argument("--output-root", help="Luz-Project 的输出根（默认 E:/Skill输出/Luz-Project，或环境变量 LUZ_PROJECT_OUTPUT）")
     init.add_argument("--repository")
     init.add_argument("--summary", help="写入新 README 的一句话项目简介")
@@ -140,6 +141,12 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check", help="检查状态根、项目目录（只放成果）、会话和产物")
     check.add_argument("project")
     check.add_argument("--strict", action="store_true")
+
+    layout = sub.add_parser("layout", help="检查目录或登记用户指定的项目工程调研索引")
+    layout.add_argument("project")
+    layout.add_argument("--research-note", choices=["keep", "default"],
+                        help="keep 登记已存在的 docs/research.md，default 恢复默认检查")
+    layout.add_argument("--note", help="keep 的依据，如用户要求或原件位置")
 
     matrix = sub.add_parser("matrix", help="输出完整开发矩阵")
     matrix.add_argument("project", nargs="?", help="按此项目实际保存的流程列出矩阵")
@@ -472,6 +479,10 @@ def execute(args: argparse.Namespace) -> int:
             _print(approval_docs.approvals_upgrade(_path(args.project), apply=args.apply))
         elif args.command == "render":
             _print({"rendered": [str(path) for path in render_project(_path(args.project))]})
+        elif args.command == "layout":
+            result = configure_layout(_path(args.project), args.research_note, args.note)
+            _print(result)
+            return 0 if result["ok"] else 1
         elif args.command == "check":
             errors = validate_project(_path(args.project), args.strict)
             notes = ["项目是旧布局（状态与过程文件还在项目目录里）：运行 project.py migrate <项目> 预演迁移，确认后加 --apply"] if not errors and is_legacy(_path(args.project)) else []
