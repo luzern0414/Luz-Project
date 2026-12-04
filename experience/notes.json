@@ -1,0 +1,2658 @@
+[
+  {
+    "key": "hash-gate",
+    "kind": "lesson",
+    "text": "用户逐份批准须绑定当前文件与来源哈希；文件批准与客户回填是不同输入，不能把未填的审核或资料格当成真实答复。",
+    "why": null,
+    "uses": 5,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-07",
+    "previous": {
+      "text": "用户逐份批准须绑定当前文件与来源哈希；文件批准与客户回填是不同输入，不能把未填的审核或资料格当成真实答复。",
+      "replaced_at": "2026-11-07"
+    }
+  },
+  {
+    "key": "preflight-crawl-before-stage",
+    "kind": "lesson",
+    "text": "每个业务阶段先完成 Crawl run、正文阅读、conclude 和 check；缺来源或补充信息时阻断该阶段，内部验证命令不递归检索。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "client-docs-single-source",
+    "kind": "lesson",
+    "text": "客户文档（PDF/Excel）与开发评审页都由 data/ 的 JSON 渲染，来源哈希变化即过期；先改事实再重建，不手改成品。",
+    "why": null,
+    "uses": 5,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-07",
+    "previous": {
+      "text": "客户文档（PDF/Excel）与开发评审页都由 data/ 的 JSON 渲染，来源哈希变化即过期；先改事实再重建，不手改成品。",
+      "replaced_at": "2026-11-07"
+    }
+  },
+  {
+    "key": "change-ledger-first",
+    "kind": "lesson",
+    "text": "客户新增需求、改规则、补细节、删功能都先写入全局变更台账再动手；已确认变更改功能清单并重开最早受影响的已批准阶段。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "signature-human-only",
+    "kind": "lesson",
+    "text": "验收签字只来自客户回填表的姓名与日期；脚本和模型不代签，豁免需确认人与理由。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "stable-ids-traceability",
+    "kind": "fact",
+    "text": "REQ/FN/ACC/CHG 稳定 ID 串起需求、功能、架构落点、使用说明、验收项与变更；trace 报缺口，防止上下文在技能之间丢失。trace 的架构缺口读系统架构 spec 里 function 功能卡的所属模块（也兼容旧的 logic.modules）：范围内的功能没有 link 登记、登记的模块与功能卡所属模块不一致、引用了不存在的模块，都是缺口。",
+    "why": "trace 曾只认旧结构，新结构读不到就整段跳过，gaps 为空是假的“无缺口”",
+    "uses": 2,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-04",
+    "previous": {
+      "text": "REQ/FN/ACC/CHG 稳定 ID 串起需求、功能、架构落点、使用说明、验收项与变更；trace 报缺口，防止上下文在技能之间丢失。",
+      "replaced_at": "2026-11-04"
+    }
+  },
+  {
+    "key": "adopt-in-place",
+    "kind": "lesson",
+    "text": "既有仓库用 adopt 就地接入。项目根目录沿用原名称，状态与过程文件进同名会话 raw。只迁移明确选定的文档，已有代码、部署和测试路径可登记别名。历史材料可用于说明现状，审批仍按项目记录核对。",
+    "why": "010ERP 直接使用既有路径完成接入。",
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "既有仓库用 adopt 接入：仓库本身做项目目录（目录名要是 NNN-项目名），状态与过程文件进新建的会话 raw（状态根）；文档 --move 到 docs 三个目录时用 git mv 并自动修复链接，旧文档等源文件 --move 到状态根（如 uploads/旧文档/…），代码目录靠状态根 config/paths.json 的别名保留，不预设任何阶段已批准。",
+      "replaced_at": "2026-11-23"
+    },
+    "codified": "references/project-mode.md › 既有仓库"
+  },
+  {
+    "key": "intake-library-scope",
+    "kind": "lesson",
+    "text": "通用问题库默认不用（它问的是每个项目都一样的通用信息）：只在 intake-extra 的 library 写 all、tagged 或列表时借用；确认表以功能清单自动生成的逻辑行和项目专属的 logic 行为主。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "client-doc-ids-visible",
+    "kind": "lesson",
+    "text": "客户看的文字里不出现技术词、内部编号和其他文件的名称：功能编号（FN-001…）只在数据文件、变更台账和验收清单里用，客户功能清单不带编号。变更台账（06 与交付快照）是客户文件：变更条目用 client_visible 决定进不进（默认只有来源为客户、分类为需求/规则/范围的可见，显式设置优先），内部、技术、界面变更只留在 data/changes.json；detail 只写客户看得懂的逻辑，审批编号、阶段名、出处这类过程记录写进 note（update 的 --note 也只进 note），可见条目含 APPROVAL-/STK-/FE- 编号或《文件名》会被拒绝；确认日期按北京时间（UTC+8）取日期，和提出日期都是日期型单元格。自动登记的条目也一样：出处写进 note，detail 和提出人不写“业务逻辑确认表”“M02”。",
+    "why": "审计发现交给客户的台账里有“组件库选 Vant”“基线 FE-IC-08”、审批编号过程日志、UTC 切错的确认日期，以及自动登记条目里的文件名和模块编号",
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-04",
+    "previous": {
+      "text": "功能编号（FN-001…）只在数据文件、变更台账和验收清单里使用，客户看的功能清单不带编号；台账里用中文阶段名与功能名，不出现英文标识。",
+      "replaced_at": "2026-11-04"
+    }
+  },
+  {
+    "key": "client-docs-through-design-showcase",
+    "kind": "lesson",
+    "text": "客户方案说明书和使用说明走 Luz-Design 的 docx 规则卡（make_docx_paginated.py，只交付导出的 PDF）；架构图册走 showcase 规则卡的 atlas 样式；Excel 走 xlsx 卡（make_xlsx.py 生成功能清单、业务逻辑确认表、台账、验收清单，开了报价才有报价清单，estimate 块带证据才放行工时与金额，字体字号与配色见 references/client-documents.md 第 3 节）。Project 只提供事实与检查，不在 Project 里自己排版，也不因为“给客户看”就用展示版引擎。",
+    "why": null,
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "客户方案说明书和使用说明走 Luz-Design 的 docx 规则卡（make_docx_paginated.py，只交付导出的 PDF）；架构图册走 showcase 规则卡的 atlas 样式；Excel 走 xlsx 卡（make_xlsx.py 生成功能清单、报价清单、业务逻辑确认表、台账、验收清单，字体字号与配色见 references/client-documents.md 第 3 节）。Project 只提供事实与检查，不在 Project 里自己排版，也不因为“给客户看”就用展示版引擎。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "dev-pages-follow-design",
+    "kind": "lesson",
+    "text": "开发评审页同样走 Design 的页面构建：标题图标、主题色、标签页图标、按列对齐的表格、中文状态词，不再用自带的临时样式；项目总览是会话根的汇总页，用 make_summary.py 的统一版式，项目目录里不生成索引页。",
+    "why": null,
+    "uses": 2,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "开发评审页和项目索引同样走 Design 的页面构建：标题图标、主题色、标签页图标、按列对齐的表格、中文状态词，不再用自带的临时样式。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "worked-example",
+    "kind": "fact",
+    "text": "references/examples 保存了一个完整项目的 Word 方案、架构图册（atlas）、功能清单（不含工时与金额，开了人日才加 hours 与 hours_basis）和业务逻辑确认表补充问题（含 why），新项目从它改起，不从空白写；技能里不放任何示例单价（报价单只能由 project.py client <项目> quote 记录人工数字）。",
+    "why": null,
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "references/examples 保存了一个完整项目的 Word 方案、架构图册（atlas）、功能清单（含 hours）、报价单价和业务逻辑确认表补充问题（含 why），新项目从它改起，不从空白写。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "client-gets-pdf-only",
+    "kind": "preference",
+    "text": "给客户的是 PDF 和 Excel：方案说明书、系统架构图、使用说明是 PDF（方案和使用说明用 Word 排版后导出，Word 源文件留在状态根的 client-docs，不交给客户），功能清单、业务逻辑确认表、台账是 Excel；HTML 只给开发看（放项目目录的产品开发文件夹），需求对接和验收交付目录出现 HTML 视为错误；文件名都是两位序号加名称。",
+    "why": null,
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "给客户的是 PDF 和 Excel：方案说明书、系统架构图、使用说明是 PDF（方案和使用说明用 Word 排版后导出，Word 源文件留在 raw 不交给客户），功能清单、业务逻辑确认表、台账是 Excel；HTML 只给开发看（放产品开发目录），需求对接目录出现 HTML 视为错误。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "client-doc-theme",
+    "kind": "preference",
+    "text": "Word 正式文档全黑白；系统架构图册用沉稳低饱和的浅色主题（深蓝 japanese-sushi 或钢青 salon），一次选定，只用于表头浅底、发丝线和图。图册要有高级感、清楚：不用黑线黑框，表头用主题浅底，行间浅色发丝线，字体用微软雅黑 Light 加常规、全文不加粗，标题前不放图标，泳道连线不写标签，页脚页码居中；页眉的取舍见 client-pdf-header-follows-style。",
+    "why": "用户：“系统架构图太丑了，要有高级感，清楚，而不是一堆黑线黑框表格，字体也丑，还粗”",
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "feature-list-as-excel",
+    "kind": "preference",
+    "text": "功能清单用 Excel 交付，默认一个工作表：功能清单（使用端→使用角色→功能模块→功能、功能说明、类型，纵向合并），没有工时、金额、小计、合计；用户明确要求并有证据时才加：开 workdays 在类型后加“工时（人天）”列，表下方基础功能小计、可选功能小计、工时合计（公式）；开 quote 再加“报价清单”工作表（工时、单价取人工报价单、报价=工时×单价，小计与合计都是公式）。不显示编号，不写业务规则（业务规则在业务逻辑确认表）。",
+    "why": "用户 2026-11-05：「补充，有一些项目是不需要写预算的，只有明确要求写人日和报价，才写，否则只需要给出清单即可，且报价必须人工报价，不允许agent随便填」",
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "功能清单用 Excel 交付，两个工作表：功能清单（使用端→使用角色→功能模块→功能、功能说明、类型，纵向合并）和报价清单（同一份清单加工时人天与报价，表下方基础功能小计、可选功能小计、报价合计）；不显示编号，不写业务规则（业务规则在业务逻辑确认表）。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "intake-two-level-category",
+    "kind": "preference",
+    "text": "收集表的分类拆成“分类”“子类”两列并分别纵向合并，不用“·”把两级拼在一个格子里；没有子类的写“通用”。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "intake-two-sheets",
+    "kind": "preference",
+    "text": "业务逻辑确认表分两个工作表：业务逻辑确认（每个功能一行，先给出拟定的业务逻辑或常见做法并逐条写出，客户选确认或需修改并写修改后的逻辑；再是待决定的规则）和需要提供的资料（只放客户才有的定制信息）；不问每个项目都一样的通用内容，信息项写清楚、不抽象；每一行写说明与理由。",
+    "why": "用户：“信息项太抽象，你只需要让用户填写一些比较定制化的东西……改成业务逻辑确认表，先给出方案，再由用户确认或者修改”",
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "atlas-figures-and-tables-only",
+    "kind": "preference",
+    "text": "系统架构图册只用图（分层、泳道、部署）和表，不写段落、卡片说明和结论句。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "group-columns-sweep",
+    "kind": "lesson",
+    "text": "新增或改动任何客户 Excel 时先排分组列：使用端→角色→模块这类由大到小放最前并合并，再放编号和名称。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "client-doc-division",
+    "kind": "preference",
+    "text": "每份客户文件把自己的内容写完整，文件里不提及其他文件（不写“详见《功能清单》”“配套文件”）：方案说明书做需求分析后给出解决方案（系统、角色、业务流程、各系统的功能与业务逻辑、交付内容）；功能清单给具体功能（用户明确要求时才再加人日和人工报价）；系统架构图给完整架构、模块逻辑、依赖和数据链路；业务逻辑确认表先给出拟定的逻辑再由客户确认或修改。",
+    "why": "用户：“方案只需给出方案，功能清单给出具体功能和报价，系统架构图给出完整架构，每个文件要清晰，互补而不重复”（2026-11-05 补充：报价和人日只在明确要求时才写，见 no-estimate-unless-asked）",
+    "uses": 2,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "每份客户文件把自己的内容写完整，文件里不提及其他文件（不写“详见《功能清单》”“配套文件”）：方案说明书做需求分析后给出解决方案（系统、角色、业务流程、各系统的功能与业务逻辑、交付内容）；功能清单给具体功能和报价；系统架构图给完整架构、模块逻辑、依赖和数据链路；业务逻辑确认表先给出拟定的逻辑再由客户确认或修改。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "proposal-chapters-and-headings",
+    "kind": "preference",
+    "text": "方案说明书用 Word 正式文档版式并作为后续项目标准，只交付导出的 PDF：封面、可点击的目录、一级标题“一、”、二级“（一）”、标题不写括号说明、页眉标题、页脚页码居中、全文黑白（表格也不上色）、每张表有表题并跨页续表；内容是项目背景与需求分析、建设目标、解决方案、交付内容，不写实施计划、双方职责、风险、验收、变更约定，不写价格。",
+    "why": "用户：“可以，就按照当前的格式作为后续项目的标准，目录要能点击并跳转，一级标题要是中文的格式一、，标题不要有（）说明，精简一点……第八点及以后的内容都删掉”",
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "quote-hours-are-estimates",
+    "kind": "lesson",
+    "text": "开了 workdays 的功能清单，工时是 agent 按功能复杂度、涉及的页面与接口数、同类功能估的人天，每个功能在 features.json 里写 hours（0.5 的倍数）和 hours_basis（估算依据，不能只有数字）；用户批准功能清单之前一律标“拟定”（next、checklist、汇总页出示时写明）。不要把总额去“对齐”已有预算：数字只由 hours 与人工给的单价算出，见 estimate-policy-human-quote。",
+    "why": "用户 2026-11-05：「补充，有一些项目是不需要写预算的，只有明确要求写人日和报价，才写，否则只需要给出清单即可，且报价必须人工报价，不允许agent随便填」",
+    "uses": 2,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "报价清单的工时是按功能复杂度估的人天，总额对齐方案里已有的预算；写进 features.json 的 hours 和 quote.json 的 unit_price 后须请用户确认，再交给客户。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "word-route-needs-wps",
+    "kind": "fact",
+    "text": "方案说明书和使用说明的 Word 排版需要本机有 WPS 文字或 Word（经 Luz-Design 的 docx_layout.ps1 用 COM 排版并导出 PDF）；没有时 client proposal 报“找不到排版用的 Word 兼容软件”。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "legal-docs-are-client-deliverables",
+    "kind": "preference",
+    "text": "用户协议和隐私政策是 implementation 阶段给客户的交付物：PDF，放项目目录的 docs/03-验收交付，文件名固定为 07-用户协议.pdf、08-隐私政策.pdf；由 Luz-Dev 的 formal_doc.py build 经 Design 的 Word 排版导出，再用 project.py artifact <项目> implementation <PDF> --kind legal-pdf 登记。04-验收测试报告、05-发布说明、06-运维手册同理是 Ops 三个阶段的客户 PDF。",
+    "why": "用户要求把协议和隐私政策加进交付物；给客户的只有 PDF 和 Excel，目录由矩阵和 test_project 的目录约定测试把关",
+    "uses": 2,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "用户协议和隐私政策是 implementation 阶段给客户的交付物：PDF，放 docs/03-验收交付，文件名固定为 用户协议.pdf、隐私政策.pdf；由 Luz-Dev 的 formal_doc.py build 经 Design 的 Word 排版导出，再用 project.py artifact <项目> implementation <PDF> --kind legal-pdf 登记。验收测试报告、发布说明、运维手册同理是 Ops 三个阶段的客户 PDF。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "acceptance-plan-before-verification",
+    "kind": "lesson",
+    "text": "验收清单数据要在 verification 开始前生成：运行 project.py client acceptance-plan（只写 data/acceptance/checklist.json，不出 Excel）；交付阶段再运行 client acceptance 保留结果并出 Excel，测试证据列写 Ops 的中文检查名，不写内部检查编号。",
+    "why": "Ops 在验收测试阶段就读清单的 evidence_checks，原先清单只在交付阶段才生成，两边对不上",
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "crawl-before-every-document",
+    "kind": "preference",
+    "text": "每个文档的生成必须先走 Luz-Crawl 取得足够的信息才能写入：阶段评审页、方案说明书、系统架构图、功能清单、业务逻辑确认表、使用说明、验收清单（Project），验收测试报告、发布说明、运维手册（Ops），用户协议、隐私政策（Dev）。没有该阶段通过 check 的前置检索时，生成命令直接报错、什么都不写；变更台账、客户回填导入、汇总页除外。",
+    "why": "用户明确要求：每个文档的生成，必须走 crawl 获取足够的信息才能写入；之前只在审批和校验时检查，写文档的入口没有拦",
+    "uses": 2,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "每个文档的生成必须先走 Luz-Crawl 取得足够的信息才能写入：阶段评审页、方案说明书、系统架构图、功能清单、业务逻辑确认表、使用说明、验收清单（Project），验收测试报告、发布说明、运维手册（Ops），用户协议、隐私政策（Dev）。没有该阶段通过 check 的前置检索时，生成命令直接报错、什么都不写；变更台账、客户回填导入、项目索引页除外。",
+      "replaced_at": "2026-11-05"
+    },
+    "codified": "Luz-Project/references/runbook.md › 4"
+  },
+  {
+    "key": "dev-documents-standard",
+    "kind": "preference",
+    "text": "给开发看的 HTML 放项目目录的 docs/02-产品开发，用“两位序号加中文名”，平铺、一个序号顺序：01-系统架构、02-前端界面设计、各前端的原型（03 起，序号加前端名称加“原型”，有几个前端就几个：手机页加后台是 03-手机原型、04-后台原型，小程序加后台是 03-小程序原型）、05-后端设计规范、06-实现报告、07-验收测试评审、08-发布评审、09-运维评审；需求阶段的评审页另排（01-需求评审到 05-交付评审），放状态根的 reviews。设计阶段的交付物清单不写死在矩阵里：init、migrate、context、document 都按项目 data/stages/design.json 的 prototype 块生成，document 同时把原型文件登记为 design 阶段产物，没有设计文档时才用矩阵默认；check 查已登记评审页的阶段，其必须的 HTML 交付物是否都在。不为每个阶段写空壳概况页，总览只有会话根的汇总页。每份文档的章节、必须有的表、图、原型和来源见 references/dev-documents.md，scripts/dev_documents.py 校验，不合格写不出来也不能审批。接口和库表从代码取，界面用来自真实组件库的可交互原型，来源来自本阶段的 Crawl 前置检索。",
+    "why": "用户要的是“系统具体架构、前端 UI 设计、后端具体设计规范”三份有具体内容的 HTML；审计发现矩阵把设计交付物写死为 03-小程序原型，手机网页加后台的项目就一直对不上",
+    "uses": 3,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "给开发看的 HTML 放 docs/02-产品开发，用“两位序号加中文名”，平铺、一个序号顺序：01-系统架构、02-前端界面设计、各前端的原型（03 起，序号加前端名称加“原型”，有几个前端就几个：手机页加后台是 03-手机原型、04-后台原型，小程序加后台是 03-小程序原型）、05-后端设计规范、06-实现报告、07-验收测试评审、08-发布评审、09-运维评审；需求阶段的评审页另排（01-需求评审到 05-交付评审），放 raw/reviews。设计阶段的交付物清单不写死在矩阵里：init、migrate、context、document 都按项目 data/stages/design.json 的 prototype 块生成，document 同时把原型文件登记为 design 阶段产物，没有设计文档时才用矩阵默认；check 查已登记评审页的阶段，其必须的 HTML 交付物是否都在。不为每个阶段写空壳概况页，总览只有 README.html。每份文档的章节、必须有的表、图、原型和来源见 references/dev-documents.md，scripts/dev_documents.py 校验，不合格写不出来也不能审批。接口和库表从代码取，界面用来自真实组件库的可交互原型，来源来自本阶段的 Crawl 前置检索。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "dev-docs-facts-from-code",
+    "kind": "lesson",
+    "text": "写开发文档先从代码和运行中的系统取事实：控制器抽接口（与 OpenAPI 逐项核对）、迁移脚本抽库表字段、构建文件取版本、真实运行取截图。旧设计文档只当措辞来源，与代码不一致的地方写进“已知限制”，不悄悄抹平。工作区没有旧文档时，从版本库历史读（git show），不恢复。",
+    "why": "重写一个已交付项目的三份文档时，旧文档与代码有多处不一致（测试容器、鉴权库版本、日期条天数）",
+    "uses": 1,
+    "first_seen": "2026-11-02",
+    "last_confirmed": "2026-11-02"
+  },
+  {
+    "key": "init-vs-adopt-current-dir",
+    "kind": "lesson",
+    "text": "init 显式传入用户指定的 --project-dir，必要时创建。已有代码和文档的路径用 adopt，旧状态布局用 migrate。三种入口沿用实际根目录名，子目录继续按项目结构检查。",
+    "why": "用户要求取消项目根目录名称格式限制并保持子目录规范。",
+    "uses": 3,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "init 要显式给 --project-dir（NNN-项目名，不存在则建）：项目目录只放成果，会话与状态根建在输出根下同名目录里；当前目录已经是仓库、里面有代码或文档时用 adopt，仓库就是项目目录，原有文件保持原位，check 仍通过。",
+      "replaced_at": "2026-11-23"
+    },
+    "codified": "references/project-structure.md › 项目目录标准"
+  },
+  {
+    "key": "web-voice-input-routes",
+    "kind": "fact",
+    "text": "网页语音录入分三层：浏览器原生语音识别（caniuse 为“部分支持”：Chrome、安卓 Chrome、Safari 14.1+、iOS Safari 14.5+ 可用；Edge 桌面与火狐不支持；苹果需开 Siri，主屏幕和应用内网页不可用，须真机验证）、录音上传后端转写（录音接口广泛可用，腾讯云一句话识别每月 5000 次免费）、输入法语音键保底；必须 https 且公网可访问；国产手机自带浏览器的支持没有资料。浏览器兼容性以 caniuse 为准，不要采信博客的说法。",
+    "why": "2026-11-03 调研阶段更正：此前笔记沿用博客称 Edge 可用，与 caniuse 官方表不符。",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "baseline-single-statement",
+    "kind": "lesson",
+    "text": "项目对技术底座的表态只写一份 data/baseline.json（stack、frontend、modules 三张表），开发文档里的底座对照表必须与它一致，校验器两边都查；功能到基础功能的对应写在功能卡的 inherits 里，不再写进表态文件。三段分属两个阶段：stack 和 modules 属架构阶段，批准时把这两段的内容哈希记为 data/baseline.json#stack,modules（approved_sources 的键可以带 #段名，只算那几段），之后改动要走变更台账；frontend 段属设计阶段，不进架构的哈希。早批准的架构阶段由 migrate 在文档与文件逐行一致时补记，不写审批记录。",
+    "why": "文档和数据文件各写一遍会漂移；baseline.json 不在任何阶段的跟踪里时，批准之后谁改 stack 都不会使架构审批失效",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-04",
+    "previous": {
+      "text": "项目对技术底座的表态只写一份 data/baseline.json（stack、frontend、modules 三张表），开发文档里的底座对照表必须与它一致，校验器两边都查；功能到基础功能的对应写在功能卡的 inherits 里，不再写进表态文件。",
+      "replaced_at": "2026-11-04"
+    }
+  },
+  {
+    "key": "tabbed-doc-browser-pass",
+    "kind": "fact",
+    "text": "分标签页开发文档在真实 Edge 里逐个标签和子标签点一遍，1440 与 390 两个宽度都量页面横向溢出：功能卡里的长路径和底座对照表是最常见的溢出来源，用 overflow-wrap:anywhere、minmax(0,1fr) 和窄屏表格横向滚动解决；点标签的测试要用 :visible 取当前面板，否则会选中隐藏父级里的子面板。",
+    "why": "三份文档 390 宽曾溢出 448 与 6 像素，修复后全部为 0",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "baseline-source-conflicts",
+    "kind": "fact",
+    "text": "技术底座取材时发现的来源规范互相矛盾处记在 references/baseline/CONFLICTS.md，每处写了底座取哪一边；改 Luz-System、Luz-Design、Luz-Dev 的规范时按它逐项对齐，对齐后从清单里删掉。",
+    "why": "四位底座作者各自报告了矛盾（断点两套、HSTS 年限、限流数值、MySQL 可选无法落地、模块表名与状态不一致等），分散在会话里容易丢",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "prototype-embed-fresh-build",
+    "kind": "lesson",
+    "text": "文档嵌入的原型要在生成文档前从当前源码重建，并核对成品里没有占位字样：旧构建会留下只显示占位文字的空壳，体积检查看不出来；演示口令的字段名不要叫 password，项目严格检查会把“password 加赋值”的代码当作疑似秘密值拦下。",
+    "why": "小程序原型嵌进文档后只显示 mini stub，是早先的旧构建；后台原型因配置项名为 password 被严格检查拦下，改名 demoPass 后通过",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "migrate-docs-dir-stale",
+    "kind": "lesson",
+    "text": "skill 改了目录规则后，旧项目先 project.py migrate <项目> 预演（列出会搬的文件和会改的路径，不改任何东西），确认后加 --apply，再 check --strict；migrate 同步各阶段的 docs_dir 与交付物路径，不会自动执行，预演里没有的文件它不动。",
+    "why": "skill 在会话中被改为平铺目录，migrate 后 00-需求与方案 反复出现，根因是前四个阶段的 docs_dir 仍是旧值；后来迁移改为默认只预演",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "skill 改了 docs 目录规则后，旧项目跑 migrate 不会刷新 project.json 各阶段的 docs_dir，render 会把旧子目录重新建出来、check 持续报“只有一层”。处理：按矩阵同步各阶段 docs_dir，删空目录，再 render 与 check --strict。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "docs-flat-three-folders",
+    "kind": "preference",
+    "text": "项目目录的 docs 只有三个目录且每个只有一层，按目录名放：01-需求对接和 03-验收交付只放给客户的 PDF、XLSX，02-产品开发只放开发阶段（系统架构、前端界面设计与各前端原型、后端设计规范、实现报告、测试、发布、运维）的 HTML，文件名 NN-名称；需求、调研、方案、客户信息、交付的评审页是内部页，放状态根的 reviews，不进项目目录；不建子目录，客户原始资料放状态根的 uploads，Word 源文件放 client-docs，旧 Markdown 放状态根，空目录不预先建。",
+    "why": "用户两次纠正：层级太多，客户的文件和开发的 HTML 要分开放；技能的路径表曾写死子目录并让 03 混放；需求阶段的评审页后来从 01 移到 raw/reviews",
+    "uses": 3,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "项目 docs 只有三个目录且每个只有一层，按目录名放：01-需求对接和 03-验收交付只放给客户的 PDF、XLSX，02-产品开发只放开发阶段（系统架构、前端界面设计与各前端原型、后端设计规范、实现报告、测试、发布、运维）的 HTML；需求、调研、方案、客户信息、交付的评审页是内部页，放 raw/reviews，不进 docs；不建子目录，客户原始资料放 raw/uploads，Word 源文件和旧 Markdown 放 raw，空目录不预先建。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "skill-rules-must-be-checked-not-only-written",
+    "kind": "lesson",
+    "text": "目录、命名这类规则不能只写在文档里：校验要逐个文件核对位置、类型和所属阶段，并提供 migrate 搬旧项目；规则表、模板、示例、迁移默认值互相矛盾时，先改规则源（矩阵和常量），再改文档与测试，最后在真实项目上跑一遍；改了编号要同步查所有技能的文档里的旧句子。",
+    "why": "路径表写“受众决定目录”却让 03 混放，检查只看已登记产物；平铺后 client-documents.md 还留着旧的原始资料子目录句子，被另一个 agent 发现",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "crawl-task-bound-per-project",
+    "kind": "lesson",
+    "text": "同一项目所有阶段的检索必须在项目绑定的 Crawl 任务里做：后续阶段 crawl_preflight run 要带 --task 指向 project.json 的 crawl.task_root，否则 approve 报“必须复用绑定的 Crawl 任务”，只能重新检索。",
+    "why": "调研阶段漏传 --task 另开了任务，批准被拒，重新检索一遍才通过。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "skill-changes-mid-session",
+    "kind": "lesson",
+    "text": "skill 脚本、标准文档、校验器和底座必有项可能在会话中途被改动（目录布局、交付物清单、前端界面设计的页签结构、新增必有项）：遇到 check 或 gate 的新报错，先读脚本当前内容和 migrate 结果，以代码为准，参考文档可能滞后；每次渲染文档前先重跑 dev_documents.validate，并看 references 与 scripts 的修改时间；底座新增必有项要补项目 baseline.json 的声明（沿用、调整、新增、不用加理由）；标准变化后，子代理此前的验收结论要重跑才算数。不要照旧路径硬写，也不要自行改 skill。",
+    "why": "目录规则一小时内改了两次并新增必做的需求说明书 PDF；设计文档渲染前校验器突然报页签结构与 FE-CL-07 缺失，原有校验结论作废",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-04"
+  },
+  {
+    "key": "requirements-pdf-reopens-approval",
+    "kind": "lesson",
+    "text": "需求阶段的客户 PDF（01-需求说明书，来源 requirements.json）是被跟踪的来源：它在需求批准之后才生成，会让需求回到待审、调研被取代。应先写好需求说明书给用户看，再请用户批准需求与调研。",
+    "why": "先批准了评审页，随后生成需求说明书，两个阶段都被重开，需要用户重新批准。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "requirements-document-first",
+    "kind": "preference",
+    "text": "需求对接要先有需求文档：客户没有就先写一份 PDF 需求说明书（项目背景与按使用方的现状问题、建设目标、范围与使用者、需求清单、业务规则与约束、验收标准、需要客户确认的事项），用 Luz-Design 的客户正式文档版式（Word 排版导出）；之后才写方案和功能清单；客户有自己的需求文档时放状态根的 uploads 并登记。",
+    "why": "用户要求：没有需求文档就先生成 PDF 需求文档，列清具体的背景和需求，再生成方案等",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "需求对接要先有需求文档：客户没有就先写一份 PDF 需求说明书（项目背景与按使用方的现状问题、建设目标、范围与使用者、需求清单、业务规则与约束、验收标准、需要客户确认的事项），用 Luz-Design 的客户正式文档版式（Word 排版导出）；之后才写方案和功能清单；客户有自己的需求文档时放 raw/uploads 并登记。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "client-doc-build-pitfalls",
+    "kind": "lesson",
+    "text": "客户文档构建的几个坑：Word 版方案不允许 auto 块，功能总览和角色矩阵要用功能清单数据算出来再写成文段和 matrix 块；架构图册表格里不能出现“更新时间”这类制作信息词；图册节点名不超过 4 个字否则在字中间折行；图册 min_fill 要用规范值 0.7 而不是示例的 0.3，小表挪前才能占满页；窄列（使用方、系统、功能数）要加宽 widths，否则表头折成两行。 给客户的 Word 正式文档过 check_document 时，数据来源、免责声明、仅供参考、由大模型生成会被判为元信息或建议文案而报错；改写成数据提供方、风险揭示、分析结果、利用生成式人工智能技术产生内容后通过，写需求说明书前先避开这些词。",
+    "why": "方案说明书与架构图册多轮构建与逐页目检总结；需求说明书首次构建 7 处报错，改词后零错误",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "surface-values-no-mobile-web",
+    "kind": "lesson",
+    "text": "功能清单的使用端只有七个固定取值，没有“手机网页”：手机浏览器加电脑浏览器的网页系统全部标 web-admin（显示为网页管理后台），并在方案评审页写明请用户确认。",
+    "why": "销售用手机浏览器、主管用电脑浏览器，没有对应使用端取值。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "preflight-url-failure-blocks-run",
+    "kind": "lesson",
+    "text": "crawl_preflight run 里任何一个 --url 采集失败（如当前网络打不开的境外站）会让整轮记录标 blocked 且没有来源；先用 curl 探测官方页是否可达，只把可达的网址放进 --url。整轮要把全部查询放进同一次 run，后一次 run 会覆盖同阶段的记录。",
+    "why": "需求阶段检索：一个境外官方文档站点打不开导致一整轮作废，改用探测过的官方页重跑才通过",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "crawl-recapture-keeps-old-archive",
+    "kind": "fact",
+    "text": "Luz-Crawl 同一网址再次采集不再自动续接并改写旧归档，而是另存为新序号的归档（manifest 与 identity 写 recapture_of 指向前一份），旧归档哈希不变，各阶段登记的来源仍能核验，同一网址可以在两个阶段各采一次；要续接才明确加 --resume，续接的是该网址最新的一份。每次检索后仍对所有已有阶段记录跑 crawl_preflight check，批准之前发现问题。若旧记录已被早先版本的改写破坏（check --strict 报来源清单已变化）：用不会再抓到那个网址的查询重跑受损阶段的检索，重新写补充信息并生成评审页，再请用户重新批准；记录里的校验值和采集时间绑定抓取日志，不要手改。",
+    "why": "原来的自动续接会改写旧 manifest，让前一个阶段登记的归档校验失效，只好规定一个来源只属于一个阶段；旧版行为下，后续阶段的重复抓取曾破坏早先阶段的记录，导致多个阶段重新批准",
+    "uses": 4,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "pii-retention-not-forever",
+    "kind": "fact",
+    "text": "个人信息保护法第十九条：个人信息的保存期限应为实现处理目的所必要的最短时间，第十七条要求处理前告知保存期限。方案里涉及联系人姓名等个人信息时，不要写“长期保存”，要拟定可确认的保存期限或清除提示，并请客户确认。",
+    "why": "业务逻辑确认阶段检索个保法原文后，把已批准的“洽谈记录长期保存”拆开，请客户确认联系人信息的保存期限。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "intake-text-no-book-marks",
+    "kind": "lesson",
+    "text": "客户文档完整说明本文件承担的事项。内部文件名有共用检查，正文引用法规或外部资料时可以保留书名号。",
+    "why": "旧的功能清单和写作检查把法规标题判为项目文件引用。已共用正式客户文件名检查并补回归。",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-18",
+    "previous": {
+      "text": "业务逻辑确认与功能清单的客户文字检查会把任何书名号当成“提及其他文件”，写法规时不要加书名号，直接写“个人信息保护法”；密钥类资料只问“已通过安全渠道发送 / 尚未发送”，项目专属问题的 example 要写成真实可抄的样子。",
+      "replaced_at": "2026-11-18"
+    },
+    "codified": "Luz-Design/docs/workflow/document-evidence.md › 内容与引用"
+  },
+  {
+    "key": "xlsx-rebuild-reopens-approval",
+    "kind": "lesson",
+    "text": "规范更新后重做已批准阶段的 Excel，会让该阶段回到待审、下游被取代。只重做受影响的那份：用 client_render.build_xlsx 加 register_artifact，其余 PDF 不动，不用 client proposal --force；做完提醒用户重新批准。",
+    "why": "表格版式更新后重做功能清单，方案阶段需要重新批准。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "xlsx-card-sections-disagree",
+    "kind": "fact",
+    "text": "Luz-Design 的 xlsx 规则卡在表格版式更新后，“颜色与边框”和“用什么做”小节仍写旧的蓝灰配色加微软雅黑，与“表格文件”小节和最新偏好的宋体、黑字、淡色底不一致；以 make_xlsx.py 的实际输出和 check_document 为准，并用 WPS 导出 PDF 逐页目检。",
+    "why": "重做两份 Excel 时发现规则卡内部冲突。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "intake-form-filled-in-place",
+    "kind": "lesson",
+    "text": "客户直接在已登记的空白确认表里填写，会让该表哈希漂移、check 不通过；而重新生成确认表会清空 intake.json 里已入库的回答、选择和暂缓。修法：先备份填好的文件，intake-form --force 恢复空白表，再用备份路径（不是 -回填 目标文件，同一文件复制会失败）intake-import，最后重新 intake-defer。以后请客户填写副本。",
+    "why": "客户直接在 05 业务逻辑确认表原文件里填写并回传。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "dev-doc-placeholder-regex-xxx",
+    "kind": "lesson",
+    "text": "开发文档校验的占位字样检查对大小写不敏感，正文里写“新建客户：xxx”这类示意会被当成占位 XXX 拒绝；规则条目不足 6 个字（如“只读”“默认按周”）也会被拒，要写成完整的一句话。",
+    "why": "架构文档功能卡校验两次被这类写法拦下。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "baseline-small-project-statement",
+    "kind": "lesson",
+    "text": "给小系统写 data/baseline.json 时，先列出底座全部必有项再按项目事实表态：小程序、对象存储、Redis、多租户这类整层不适用的写“不用”并说明项目事实，调整项写出本项目取值和理由，最后用 baseline.py 与 dev_documents.validate 迭代到零错误；长脚本用 Write 写文件再运行，不用 shell heredoc。",
+    "why": "一个小系统要对技术栈、前端、基础功能三张表逐项表态，条目很多。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "no-miniprogram-wording",
+    "kind": "preference",
+    "text": "项目没有小程序时，文档和底座表态里不要写小程序：不写“放弃了小程序”“没有小程序所以不用”这类理由，直接说这一端项目没有、使用者全部用浏览器；备选栏写真实考虑过的方案。",
+    "why": "用户原话：没有小程序就不要写小程序。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "intake-import-dry-run",
+    "kind": "lesson",
+    "text": "客户回填表导入前，先试导入一次：导入会写变更台账并重新生成 06-需求变更台账.xlsx，正式项目上失败会留下半成品状态。试导入要复制状态根（raw）和项目目录两处到临时目录，并把副本 project.json 的 deliver_root 改成副本的项目目录，否则成果会写回正式项目；功能选“待定”仍算必填未答，需决定或 intake-defer。副本里 Crawl 检索记录是绝对路径，副本的 project.py check 会报“记录无效”，那是复制造成的，不是正式项目的问题。",
+    "why": "试导入时台账从 3 行增到 8 行，Luz-Design check_document 的分组列启发式把变更类型、分类等列误判为排在变更编号之后的分组列，导入在重渲染台账时报错；已在 _check_group_order 对首列为“变更编号”的台账表跳过该检查，并补测试。",
+    "uses": 3,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "客户回填表导入前，先复制项目到临时目录试导入一次：导入会写变更台账并重新生成 06-需求变更台账.xlsx，正式项目上失败会留下半成品状态；功能选“待定”仍算必填未答，需决定或 intake-defer。复制的项目里 Crawl 检索记录是绝对路径，副本的 project.py check 会报“记录无效”，那是复制造成的，不是正式项目的问题。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "baseline-by-surface",
+    "kind": "lesson",
+    "text": "底座按使用端过滤：小程序前端层和只属于小程序的前端项，只在项目功能清单里有小程序时才出现、才要说明；其他层的正文不分端，只对小程序成立的句子写在 by_surface.miniprogram，项目有小程序时才接在正文后显示。项目没有小程序时，生成架构页前还要同步改两处：data/baseline.json 删去不适用端的底座项（小程序前端 STK-MP-01~07 和只属于小程序的 FE-SK-01、FE-SK-03、FE-LG-03、FE-FT-04、FE-FT-08、FE-CL-06，写了会被校验器拒绝），架构规格的“技术栈”标签页删去“小程序前端”章节；两处做完，页面里小程序字样为 0。",
+    "why": "用户指出文档标准有‘项目没有这一端就不出这个标签页’的机制，但技术栈这一层没接上；底座正文里还写着小程序的条目",
+    "uses": 2,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "client-pdf-header-follows-style",
+    "kind": "lesson",
+    "text": "客户 PDF 的页眉由样式决定：正式版（方案书）保留文档标题页眉，系统架构图册（atlas）不设页眉；改了导出参数要同步规则页与规则卡",
+    "why": "用户要求 03-系统架构图去掉页首居中标题，而代码把标题固定写进 atlas 的页眉",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "reapproval-cascade",
+    "kind": "lesson",
+    "text": "重新批准一个前序阶段，会让它之后所有阶段的批准自动作废：改动已批准阶段的检索记录或功能清单之前，先算清下游要重批几次，并一次性问用户；确认变更要用 change add 带 feature-ops 登记新条目，已有的待确认条目不能补 feature-ops，只能先标已驳回再新增。",
+    "why": "确认 3 条合规变更后，功能清单变化导致方案阶段需要重批；检索记录被改写后需求阶段也要重批，连带调研、方案、客户信息各重批一次，共问了用户四次。",
+    "uses": 1,
+    "first_seen": "2026-11-03",
+    "last_confirmed": "2026-11-03"
+  },
+  {
+    "key": "design-stage-check-architecture-library-first",
+    "kind": "lesson",
+    "text": "设计阶段开工前，先把已批准架构里每个使用端的前端选型（data/baseline.json 的 STK-AD、FE-SK 条目）与 Luz-Design 的 component-libraries.json 和 dev-documents.md「原型的做法」对照：标准要求原型控件一律来自真实组件库、一个前端一个库，若架构写的是自写布局，就必须先登记技术变更（project.py change --category 技术 --affects architecture），改基线与架构规格，重新渲染系统架构并由用户重新批准，再做原型和前端界面设计文档。",
+    "why": "设计阶段：架构已批准手机页自写移动布局，新标准出台后手机原型改用 Vant，两个原型已建好才发现要回头改架构，技术变更重开了架构审批。",
+    "uses": 1,
+    "first_seen": "2026-11-04",
+    "last_confirmed": "2026-11-04"
+  },
+  {
+    "key": "reading-page-md-hierarchy",
+    "kind": "preference",
+    "text": "阅读型网页的文字层级做成 Markdown 渲染的样子：桌面正文 18、手机 16，样式取 Luz-Design 的 md-type 块（Luz-Project 里是 scripts/reading_style.py），产品界面的原型沿用产品字阶",
+    "why": "用户 2026-11-04：HTML 的字体偏小、不好看，桌面端要大、手机端可以小一点，层级做成 md 格式",
+    "uses": 1,
+    "first_seen": "2026-11-04",
+    "last_confirmed": "2026-11-04"
+  },
+  {
+    "key": "check-green-by-skipping",
+    "kind": "lesson",
+    "text": "检查器读不到它认识的结构时，不能整段跳过后报“通过”：数据结构换了版本，就同步改读取方，并为它写“删掉一项登记应该报缺口”的反例测试，用真实项目的副本验证一次（先看现状仍是绿的，再删一项看是否变红）。新增检查接进 check 之前，先在真实项目上只读跑一遍，确认它不会把本来没问题的项目标红：门槛要放在“这个阶段已经把文档交出来审阅”这类明确条件上，不是“阶段已批准”。",
+    "why": "trace 读旧字段导致 gaps 恒为空；交付物存在性检查若按“已批准”判断，会让许多只登记了评审页的现有流程变红",
+    "uses": 1,
+    "first_seen": "2026-11-04",
+    "last_confirmed": "2026-11-04"
+  },
+  {
+    "key": "init-makes-only-what-tools-read",
+    "kind": "lesson",
+    "text": "init 只建契约第一层和工具马上要写的东西：项目目录只有 docs 的三个目录，状态根只有 data/client、data/stages、data/ops 和 config 三个工具文件；没有任何代码读取的骨架文件（data/sources.json、data/decisions.json、crawl/evidence.json、config 里的空 project/environments/urls/features/validation.json）不生成，data/acceptance 等到写验收清单时才建，src/test/infra 等到有东西要写时才建；要去掉某个文件先 grep 确认确实没人读。project.json 的 crawl.evidence_index 指向真实记录所在的 00-crawl（旧布局是 raw/00-crawl）。契约文字、init、validate、adopt、migrate 和测试五处要一起改；旧项目的空骨架由 migrate 指出，删不删交给用户。项目目录的 .gitignore 起手就带 .env、node_modules/、dist/、build/，adopt 和 migrate 只补缺的行。",
+    "why": "审计在 014 项目里发现 20 个空目录、四个无人读取的骨架文件、指向空文件的 evidence_index，以及只有两行的 .gitignore",
+    "uses": 2,
+    "first_seen": "2026-11-04",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "init 只建契约第一层和工具马上要写的东西（data/client、data/stages、data/ops）；没有任何代码读取的骨架文件（data/sources.json、data/decisions.json、raw/crawl/evidence.json、config 里的空 project/environments/urls/features/validation.json）不生成，data/acceptance 等到写验收清单时才建；要去掉某个文件先 grep 确认确实没人读。project.json 的 crawl.evidence_index 指向真实记录所在的 raw/00-crawl。契约文字、init、validate、adopt、migrate 和测试五处要一起改；旧项目的空骨架由 migrate 指出，删不删交给用户。.gitignore 起手就带 .env、node_modules/、dist/、build/、raw/client-docs/，adopt 和 migrate 只补缺的行。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "artifact-number-never-reused",
+    "kind": "lesson",
+    "text": "产物编号（ART-NNN）发出去就不再发：新编号取登记表、各阶段 artifact_ids、阶段 approved_hashes 和 APPROVALS 里出现过的最大号加一，手工删了登记表里的条目也不会重发旧号；登记表里同一个号出现两次、同一阶段列表里一个号登记两次、一个号属于两个阶段，check 报错，register_artifact 直接拒绝登记，migrate 只去掉阶段列表里重复的号。",
+    "why": "014 的 design 阶段 artifact_ids 出现 [ART-029, ART-030, ART-030]：移除再重登记时编号被重发",
+    "uses": 1,
+    "first_seen": "2026-11-04",
+    "last_confirmed": "2026-11-04"
+  },
+  {
+    "key": "derived-docs-freeze-features-first",
+    "kind": "lesson",
+    "text": "需求说明书的需求清单由 features.json 自动生成，功能清单的任何改动（删功能、改规则、补标签）都会让 01 过期并改变 PDF 哈希，使已批准的需求作废；返工时先把已知的功能清单改动全部登记并生效，再生成 01、写评审页、批准需求。",
+    "why": "014 返工：FN-009 录音时长、FN-001 规则统一、标签、删三项功能若分散在需求与方案两段做，01 要重做并重批。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "change-update-affects",
+    "kind": "fact",
+    "text": "change update 可用 --affects 补记或改正影响的阶段（替换原列表并记进 note）；已确认的变更会重开新补进且已批准的阶段，--no-reopen 只记录；已实施或已驳回的只记录。三项功能被拿掉后，原先新增它们的变更标已驳回，不留已实施。",
+    "why": "014 返工：CHG-005 要补 requirements、client-intake，CHG-006 要补 architecture，工具原先没有改 affects 的入口。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "requirement-list-client-reading",
+    "kind": "lesson",
+    "text": "客户读的需求清单用连续序号作编号，不出现 FN 编号；只列客户仍然要的功能（确认表里选“不需要”的不列，在不在本期范围里写明）；来源登记 features.json 和 intake.json#feature_choices，选择变了 01 即过期，而确认表其他内容变了不连带过期。",
+    "why": "FN-001 这类编号在写作规则里算内部编号；可选功能被客户拒绝后仍列在需求清单里会和范围章矛盾。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "stage-review-page-blocks",
+    "kind": "fact",
+    "text": "阶段评审页的 sections 可以用 blocks（text、sub、bullets、带表题的 table）代替 content，表题自动编号为表 N；同类产品对比、需求与功能对照这类内容写成表，别拼成一段文字。评审页避免“摘要”类章节标题、“说明：建议：”开头的段落和“下一步计划”这类元信息词，check_document 会报。",
+    "why": "014 返工：01 评审页被判附属章节与建议前缀，来源表里的“下一步计划”也被拦。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "client-docs-no-amounts",
+    "kind": "preference",
+    "text": "客户文件里的人日与金额由 config/documents.json 的 estimate 两个开关决定（旧的 amounts 开关作废：amounts:false 等价于都关，amounts:true 无证据也按关）：默认都关，04 功能清单只有“功能清单”一张表；方案、需求说明书、架构图册、确认表项目专属问题、台账里客户可见的条目和 03、04 两页评审页里出现人天、工时、报价、单价、小计、元每人天、合计加金额，在对应开关没开时都会被 check、gate、approve 拦下，评审页讲这件事写“价格页”；只顺带提到钱的业务规则（100 分抵 1 元）不算。",
+    "why": "用户 2026-11-05：「补充，有一些项目是不需要写预算的，只有明确要求写人日和报价，才写，否则只需要给出清单即可，且报价必须人工报价，不允许agent随便填」",
+    "uses": 2,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "用户决定客户文件不出现金额时，在 config/documents.json 写 amounts:false：04 功能清单只留“功能清单”一张表并在类型后加工时（人天）列，不读也可以删掉 quote.json；方案、架构图册、需求说明书、确认表项目专属问题、台账里客户可见的条目和 03、04 两页评审页里出现报价、单价、小计、元每人天、合计加金额都会被 check、gate、approve 拦下，评审页讲这件事写“价格页”；只顺带提到钱的业务规则（100 分抵 1 元）不算",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "intake-changed-logic-reconfirm",
+    "kind": "lesson",
+    "text": "确认表里某行的拟定逻辑改过之后，客户原来的“确认”是针对旧文字的：清空该行回填格（不改客户的其他答案），用 intake-defer 登记待客户重新确认并写进评审页的待确认清单；选用可选功能的“需要”是功能选择，保留；原始回填找不回时在评审页和批准说明里如实写明，不编答案、不代签。确认表给基础功能预填“确认”，已答的“确认”是否逐条看过无法核实，也要写明",
+    "why": "审计 A-12 与 014 整体返工：FN-001、FN-009 和保存期限的拟定逻辑在返工中变了",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "ledger-shows-function-names",
+    "kind": "lesson",
+    "text": "客户可见的变更台账“关联功能”列写功能名，不写 FN 编号；三个客户 Excel（功能清单、确认表、台账）的副标题版本取方案封面的“版本”，日期取北京时间；确认表的“需要修改”和“需修改”两种写法都要当作客户写了新逻辑",
+    "why": "014 返工：台账显示 FN 编号违反客户文字不出现内部编号；导入只认“需修改”，功能行的下拉却是“需要修改”",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "atlas-overview-images",
+    "kind": "fact",
+    "text": "系统架构图册（atlas）构建后也在状态根的 client-docs 写页面总览图 <名>-pages-N.png，和 Word 客户 PDF 一样先逐页看图再交付；架构图册页面占满率不满时调整块的顺序、缩短泳道步骤文字，不加空白",
+    "why": "审计 A-32；014 架构图册从 13 页调到 12 页、各页不低于 70%",
+    "uses": 2,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "系统架构图册（atlas）构建后也在 raw/client-docs 写页面总览图 <名>-pages-N.png，和 Word 客户 PDF 一样先逐页看图再交付；架构图册页面占满率不满时调整块的顺序、缩短泳道步骤文字，不加空白",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "removed-feature-needs-no-architecture-card",
+    "kind": "lesson",
+    "text": "功能清单里 status 为 removed 的功能（编号作废、不复用）不要求功能卡，它独占的模块不要求子标签、独占的使用端不要求页签和底座层；project_context 先去掉它们再核对。trace 仍列出它们（in_scope 为 false，带变更编号）作为编号作废的记录，gaps 里不出现。",
+    "why": "014 架构返工：拿掉 FN-026 至 FN-028 后文档校验仍要求它们的卡",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "architecture-approval-needs-frontend-spec-bundle",
+    "kind": "lesson",
+    "text": "有界面的项目，architecture 阶段批准前必须登记界面功能说明数据（frontend-spec）、界面功能说明页面（frontend-spec-page）和入口表（entrances，各份合起来每个仍在项目里的功能有一行入口或 no_entrance 理由）；缺一项 approve 不放行（client_flow.architecture_frontend_errors）。离线演练用 dev_fixture.frontend_handover 生成最小文件。",
+    "why": "014 审计 B-06、B-22：界面功能说明在 raw 里没登记，批准说明点名了它却不受哈希保护",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "project-two-roots",
+    "kind": "preference",
+    "text": "项目目录保存源码、规范子目录和正式资料，状态根保存制作源稿、审批及过程记录。项目会话与用户指定或仓库现有的根目录同名。独立任务仍使用编号会话，项目内正式资料仍按文种编号。",
+    "why": "用户明确要求按实际项目命名，整理子目录。",
+    "uses": 2,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "项目有两个根：项目目录（D:\\Codes\\NNN-项目名）只放成果，即 docs 三个平铺目录和产品的实现；状态与过程文件（project.json、MANIFEST、APPROVALS、data、config 的工具文件、00-crawl、uploads、reviews、client-docs、备份）都在会话的 raw（状态根）。工具给一个路径找状态根：有 project.json 的就是状态根，否则按项目目录名到输出根下找；写成果时 deliver = deliver_root，没有则状态根（旧项目）。路径登记成相对它所在的根，不要在项目目录里放 raw、README.html、project.json。",
+      "replaced_at": "2026-11-23"
+    },
+    "codified": "references/project-structure.md › 现行工具目录"
+  },
+  {
+    "key": "migrate-previews-first-and-keeps-approved-files",
+    "kind": "lesson",
+    "text": "migrate 默认只预演；--apply 才搬。被审批绑定哈希的文件（登记的数据文件与评审页、被跟踪的客户数据、Crawl 检索记录）内容不改：只改登记表里的路径，旧写法 raw/… 的引用在新布局里仍指向状态根的同名文件夹。检索记录里写着旧项目根下日志的绝对路径，搬家后 crawl_gate 在新的 00-crawl 下按同样的位置读取，日志哈希照样核对；不要为了它去改记录。",
+    "why": "迁移预演发现真实项目的检索记录里有旧项目根下日志的绝对路径",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "brand-copy-independent-ui",
+    "kind": "lesson",
+    "text": "用户只授权沿用公司介绍并要求重做界面时，既有项目仅提供品牌事实，新平台的布局、样式和交互从本次需求重新推导。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "baseline-ordered-state-ramp-item",
+    "kind": "lesson",
+    "text": "底座里有序进度状态的色阶是 FE-CL-09，强制表态：有同屏多取值的有序集合才用、没有就选“不用”并写理由；它不算 FE-CL-03 的状态色也不是 FE-CL-06 的模块点缀色，石墨主题只用文字色或圆点加文字；项目表态时写取值（集合、取哪几级、令牌来源）和与技能值的差别，并在 FE-CL-01、03、05、06 与可访问性“不只靠颜色”的理由里指向它",
+    "why": "用户 2026-11-05 要求同页不同进度状态按进度递增配色，014 设计阶段第四段补基线并更新 02",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "publication-and-access-separate",
+    "kind": "lesson",
+    "text": "产品宣传的发布状态、产品阶段和访问条件应分别核对；公开登录页只能支持入口受限的观察，不能当作产品能力正文，也不能把需求通过解释为选中了可选后台。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "optional-admin-explicit-exclusion",
+    "kind": "lesson",
+    "text": "用户明确只做公开网站时，将未选用的运营后台记录为范围决定；不要把历史的可选项带入功能、架构或实现。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "client-intake-known-facts-prepopulate",
+    "kind": "lesson",
+    "text": "用户已提供的资料应先填入确认表；新增拟定规则与真实答复分别记录，不让模板默认值代表客户确认。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "approve-docs-files-one-at-a-time",
+    "kind": "preference",
+    "text": "用户只审批 docs 里的文件，一次一个：生成一个，只报这一个（路径、是什么、怎么看，三行以内），用户说通过才记录审批、再生成下一个；有修改意见就登记、改完重新出示。评审页、Crawl 记录与结论、规则卡采用记录、专家技能自检、trace 是内部步骤，一步不省略，也不请用户审、不向用户罗列；当前该审哪个、之后的队列都看 project.py next。",
+    "why": "用户只关心 docs 的产出，但要求路径完整、不能跳步骤、不能偷工减料",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05",
+    "codified": "Luz-Project/references/runbook.md › 0"
+  },
+  {
+    "key": "internal-gates-stay-when-user-reviews-less",
+    "kind": "lesson",
+    "text": "用户少看东西不等于少做事：每个阶段的 steps（上游已通过、规则卡采用记录、Crawl、专家产出、生成、内部记录、trace）是不可跳过的内部门，缺一步时生成命令、approve --doc、下游阶段都拒绝并指出缺哪一步；上游阶段的内部记录事后缺了，即使它的文件已批准，下游也不放行。测试用删掉一项登记应报缺口的反例覆盖。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "blanket-authorization-is-pending-review",
+    "kind": "lesson",
+    "text": "整体预先授权不等于用户逐件审过：升级时按文件拆成 pre-authorized 记录，视为待用户复核，哈希不变所以不使下游作废，但 next 把它们排在最前，存在待复核文件时不得生成新阶段的文件；用户逐个复核后记 mode user。blanket 只有用户显式设置，不是默认路径，备注要如实标明。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "document-approval-binds-file-source-and-upstream-hashes",
+    "kind": "lesson",
+    "text": "文件级批准绑定该文件哈希、来源数据哈希和顺序在前各文件的哈希：改一个已批准文件，它和顺序在它之后的文件批准作废，重批前面的不会让后面的复活。客户的回填（intake.json、签字后的 checklist.json）是迟到的来源，不能绑进被回填文件自己的批准，否则导入回填会让用户刚批的确认表作废；它们在阶段完成时才绑定。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "runbook-is-the-single-manual",
+    "kind": "fact",
+    "text": "references/runbook.md 是执行项目的 agent 的唯一操作手册（铁律、每个文件的循环、十二阶段路径、变更、动作门、旧项目升级、常见错误）；test_runbook.py 把里面每条 project.py 命令在副本项目上 parse 并运行（ProjectError 算通过，参数错和异常不算），并核对它点名的脚本存在、覆盖矩阵里每个阶段和文件。改了命令或矩阵要同步改手册。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "doc-approval-known-intake-transcription",
+    "kind": "lesson",
+    "text": "需求提供人明确认可具体确认表时，可保留原话与文件摘要并机械转录审核格；转录须明示来源，不伪称客户上传或签字，不重复索要已有答案。",
+    "why": "逐文件批准及确认表回填的输入来源应可复核。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "derived-sheet-policy-repair",
+    "kind": "lesson",
+    "text": "规则更新暴露旧表中的未授权估算时，用同一事实源及正式渲染器修正派生表，逐值核对保留列；按正常文件哈希链处理重审，不虚构估算授权或恢复下游批准。",
+    "why": "派生文件修正与业务范围变更须可区分，已批准事实和未修改文件保持可核验，用户只批准实际看到的版本。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "estimate-policy-human-quote",
+    "kind": "lesson",
+    "text": "报价的数字只能来自人工：config/documents.json 的 estimate.quote 打开（要同时打开 workdays，且带谁要求、何时、原话三项证据）后，单价由 project.py client <项目> quote 记录，必须带 provided_by（具体的人）和 evidence（原话或 uploads/ 里的来源文件，文件记哈希）；agent、技能、工具、示例、暂估、默认值一律拒绝，技能和模板里没有任何默认单价；没有合格的 quote.json 就是“等待人工报价”：列为用户待办，方案阶段的三个文件都不生成，也不出示。04 里的数字只有两种来源：人给的单价，或功能的 hours；金额、小计、合计全是公式。人日（hours 与 hours_basis）是 agent 的估算，用户批准前标“拟定”。开关或数字在批准后变了，是变更：自动登记台账并作废 02、03、04 的批准。",
+    "why": "用户 2026-11-05：「补充，有一些项目是不需要写预算的，只有明确要求写人日和报价，才写，否则只需要给出清单即可，且报价必须人工报价，不允许agent随便填」",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05",
+    "codified": "Luz-Project/references/runbook.md › 11"
+  },
+  {
+    "key": "no-estimate-unless-asked",
+    "kind": "preference",
+    "text": "默认只给功能清单：客户文件和 docs 里不写人日、工时、预算、单价、金额、合计、报价；用户或客户明确要求才写，并且要把谁要求的、哪天、原话记进 config/documents.json 的 estimate（project.py client <项目> estimate），没有证据开关打不开。“基础/可选”是功能分级，不是价格，保留。",
+    "why": "用户 2026-11-05：「补充，有一些项目是不需要写预算的，只有明确要求写人日和报价，才写，否则只需要给出清单即可，且报价必须人工报价，不允许agent随便填」",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05",
+    "codified": "Luz-Project/references/runbook.md › 11"
+  },
+  {
+    "key": "crawl-age-current-stage-only",
+    "kind": "lesson",
+    "text": "Crawl 记录的七天期限只管正在做的阶段：上游已批准阶段的记录只核对存在、有效（任务标记、日志哈希）、已 conclude，超过七天不挡下游（check、gate 同理），不要为它重跑已批准阶段的调研；变更重开某阶段后，该阶段重新算作进行中，记录超过七天就要重新检索。实现：crawl_gate.crawl_errors(waive_expiry=…)，判据是阶段是否已完成（approval_docs.stage_complete）。",
+    "why": "协调者对前一位子代理遗留问题的决定：否则项目拖过一周就走不下去，还会逼人重跑已批准阶段的调研",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "requirements-rebuild-separates-approval-and-evidence",
+    "kind": "lesson",
+    "text": "重建需求时先归档旧产物与旧审批，以新事实源区分用户明示、实测事实和拟定规则；不得沿用旧批准替代新文件审阅。",
+    "why": "从既有文档重新定义项目时，旧需求与新范围可能冲突，文件审批必须绑定本轮产物。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "font-check-follows-the-document",
+    "kind": "lesson",
+    "text": "字体检查按文档实际选定规范执行：微软雅黑文档与采用宋体、黑体及 Times New Roman 的正式文档分别检查，禁止混用与导出回退；单字体文档使用默认单字体检查，只有明确采用对应格式时才用 paper 或 official 例外。",
+    "why": "项目引用设计规则卡时同样记录构建器默认与当前字体偏好的差异，不能以放宽检查冒充合规。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "business-agent-proposes-before-write",
+    "kind": "lesson",
+    "text": "自动转写和纪要属于获授权的分析流程，可在录音结束后直接启动；客户、项目及正式需求的新增修改先展示可编辑结果再确认。不要把所有 Agent 步骤一律做成人工审批。",
+    "why": "区分分析授权与业务写入，按用户明确的自动化时点执行。",
+    "uses": 2,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05",
+    "previous": {
+      "text": "业务 Agent 需求应明确任务对象、资料来源、拟修改字段、确认时点、实际保存结果与失败恢复；确认绑定当前版本和权限，重试先核查结果，不能把生成文本或批准状态当作业务动作已经完成。",
+      "replaced_at": "2026-11-05"
+    }
+  },
+  {
+    "key": "docx-table-keep-together",
+    "kind": "lesson",
+    "text": "Word 短表是否能整表放下取决于实际行高，不能只看行数；导出后核对每个续表片段至少两行。若末段仅一行，将前一行一同移入并重新真实排版，同时把引出表格的文段、表题和起始行保持同页，不删减需求来凑行数。",
+    "why": "项目使用 Design 规则卡时同样保留版式自查经验；自动检查零错误并不能代替实际分页检查。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "deletion-covers-provider-state",
+    "kind": "lesson",
+    "text": "需求要求删除后不留内容时，删除须覆盖原件、派生草稿、任务写回、日志、缓存和可恢复备份；外部接口及工具逐一核查留存，不用于训练或关闭保存不等于全链路零留存。",
+    "why": "官方数据控制按接口、应用状态、监测和缓存分别说明限制；删除状态必须跟实际清理结果一致。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "research-update-must-reach-client-docs",
+    "kind": "lesson",
+    "text": "补查结论必须回写正式事实源，并重建、核查所有受影响文件；研究页不能代替文档更新，补查也不能倒填成旧版形成前的依据。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "blank-client-review-before-return",
+    "kind": "lesson",
+    "text": "业务逻辑确认表必须保留空白审核结果；上游功能批准不等于逐项规则回填，模板默认确认不得冒充客户答复。",
+    "why": "DemoKit client-intake 核查发现共享构建默认确认与规则卡冲突，采用本次构建策略清空审核默认值，正式入口与检查保留。",
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "explicit-text-intake-with-materials-deferred",
+    "kind": "lesson",
+    "text": "用户明确确认全部规则并授权资料后补时，可转录文字决定并记录延期责任人与节点；保留原表，不标成手填，不再重复索取同一授权。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-05",
+    "last_confirmed": "2026-11-05"
+  },
+  {
+    "key": "visual-choice-separate-from-architecture-approval",
+    "kind": "lesson",
+    "text": "架构文件批准不自动扩展为视觉风格批准；在既定业务范围内先完成真实调研、布局核对和可比较候选，再按设计技能的明确确认门选择风格与作用范围。",
+    "why": "逐文件批准与设计风格选择是不同对象，不重复索取已确认业务规则或延期资料。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "business-entry-research-gate",
+    "kind": "lesson",
+    "text": "业务 CLI（含汇总页）必须在写入正式内容前核验同需求、对应技能与项目阶段的正文归档、采用结论和报告；纯排版 API 由已通过门禁的上游负责，不递归检索；诊断只写过程目录并明确标记，不能冒充正式交付。",
+    "why": "跨技能审计已覆盖缺证据零写入、项目状态根、引用绑定、汇总入口与下游纯 API 的正负回归。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06",
+    "codified": "Luz-Crawl/references/evidence-policy.md"
+  },
+  {
+    "key": "readonly-agent-scope-before-metrics",
+    "kind": "lesson",
+    "text": "数据库可读不等于指标可用。问数项目先核实租户项目授权、删除状态、金额单位、时间与关联；配置可先保存，业务查询在范围确认前保持关闭。",
+    "why": "连接和少量记录读取不能证明经营指标口径，也不能把全库读取权限当作业务用户授权。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "windows-git-ignore-nul-input",
+    "kind": "lesson",
+    "text": "Windows 下用 Python 验证 Git 忽略规则时，路径清单采用 NUL 分隔的字节输入和输出；text 模式的换行转换可能让回车进入文件名，造成误判。",
+    "why": "Git check-ignore 的路径标准输入不会自动把残留回车当成换行的一部分。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "proactive-platform-requirements-research",
+    "kind": "preference",
+    "text": "建设运营或问数平台时，要主动调研同类产品，并从经营驾驶舱、指标口径、权限、业务流程、缓存与故障降级、运行治理和验收逐项补齐需求；不能只围绕最小问答入口写需求，也不能未经分析排除平台能力。",
+    "why": "用户纠正：需求过于简单，明确要求认真搜索智能体和问数平台，补充驾驶舱、权限控制、流程优化和 Redis 缓存，并沉淀经验。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "platform-research-capability-to-acceptance",
+    "kind": "lesson",
+    "text": "运营问数平台调研要覆盖问数智能体、BI 驾驶舱、流程平台、授权与缓存治理，形成能力对照、业务痛点、采纳取舍、分期需求与可执行验收的映射；来源事实、产品判断和客户数据证据分别记录，不能把一篇 SQL 教程当作完整平台需求。",
+    "why": "用户纠正只做简单问答的需求；SQLBot、WrenAI、Vanna、Metabase、Superset 与 Dify 的正文比较显示，看板复用、语义版本、权限传播、事项闭环和运行恢复需一起考虑，扩展能力按收益及前置条件取舍。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "official-source-lifecycle-edition-validation",
+    "kind": "lesson",
+    "text": "官方来源也要逐项核对占位声明、仓库归档、文档版本、社区与商业版边界和许可；先读正文再决定采用，记录读取日期、采用位置与未覆盖范围，不把 README 的能力介绍或厂商准确率当本项目已验证结果。",
+    "why": "2026-11-06 读取 https://vanna.ai/docs/placeholder/auth 与 https://github.com/vanna-ai/vanna，发现占位认证页及归档标识；https://github.com/Canner/WrenAI 有商业权限与界面边界；Metabase v0.65 缓存及 Superset Next 文档均有版本限制。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "nlq-cache-authorization-freshness-backpressure",
+    "kind": "lesson",
+    "text": "问数缓存先验证当前权限，键身份绑定授权范围与版本、指标和连接版本、规范化参数、绝对期间及结果形态；结果时效与源数据延迟分开显示，撤权使旧结果不可再用；外部只读源无可靠变更事件时用有界时效，故障以限流、排队或暂停保护业务库，结果缓存与持久任务状态分开。",
+    "why": "读取 Redis 客户端缓存及淘汰文档 https://redis.io/docs/latest/develop/clients/client-side-caching/ 和 https://redis.io/docs/latest/develop/reference/eviction/，并对照 Superset 缓存与 OWASP 授权指南；Redis 键跟踪不能发现外部 MySQL 更新，命中缓存不能绕过授权，故障全量回源会放大问数负荷。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "business-schema-before-metric-claims",
+    "kind": "lesson",
+    "text": "问数和驾驶舱指标必须核对字段注释、状态枚举、数据粒度、去重关联、有效范围及更新时点，再与业务报表对账；表名含 order 可能是工单，零值可能表示启用，采集记录不等于业务交易，计次数不等于去重人数，应实收差额不自动等于逾期欠款。",
+    "why": "本次只读元数据核对发现招商工单、上次合同到期日、识别采集记录和设备启用反向枚举等歧义；字段可见只能支持候选需求，不能直接据此承诺营业额、出租率、转化率或实时设备状态。经验不保存客户表名、记录和连接资料。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "approved-project-current-evidence-contract",
+    "kind": "lesson",
+    "text": "重新调用已有项目时，核对历史引用格式与当前证据检查合同；新规则不兼容时保留真实归档和既有审批，不改检查器或伪造通过，另行记录缺口。",
+    "why": "当前检查发现历史阶段检索数量及带调用方前缀的来源引用不满足新版合同。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "agent-workbench-three-column-verified-charts",
+    "kind": "preference",
+    "text": "数据分析 Agent 工作台采用左侧导航与会话、中间分析图表、右侧问答的三列关系；提问后由核实结果自动出图，追问更新关联分析，图表与解释共用同一结果和权限范围；图表数量服务真实问题，不填造业务数据。",
+    "why": "本轮功能清单继续核对已确认的三列工作台和图表同源偏好；范围说明不冒充应用实现。",
+    "uses": 2,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06",
+    "previous": {
+      "text": "数据分析 Agent 工作台采用左侧导航与会话、中间分析图表、右侧问答的三列关系；提问后由核实结果自动出图，追问更新关联分析，图表与解释共用同一结果和权限范围；图表数量服务真实问题，不填造业务数据。",
+      "replaced_at": "2026-11-06"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "agent-langgraph-complete-lifecycle",
+    "kind": "preference",
+    "text": "问数智能体用 LangGraph 编排意图识别、澄清、记忆调取、受控工具调用、分类限次重试、结果核验和交付；程序控制授权与运行预算，持久记忆和恢复不能绕过当前授权。",
+    "why": "沿用用户已确认要求，当前确认表核实业务边界，不把方案当作应用实现。",
+    "uses": 3,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06",
+    "previous": {
+      "text": "问数智能体用 LangGraph 编排意图识别、澄清、记忆调取、受控工具调用、分类限次重试、结果核验和交付；程序控制授权与运行预算，持久记忆和恢复不能绕过当前授权。",
+      "replaced_at": "2026-11-06"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "stage-research-template-evidence",
+    "kind": "preference",
+    "text": "每个独立业务阶段和项目阶段先实际调用 Luz-Crawl：至少5组不同查询、10篇去重正文、3个独立主体，其中至少3篇官方/标准/一手原文；文档与UI实际使用Design模板。读完正文，逐字引用、定位与覆盖核验后才写作设计开发；关键缺口阻塞，禁止凭模型记忆编造。",
+    "why": "用户2026-11-06明确要求及现行AGENTS规则；统一合同见Luz-Crawl/references/evidence-policy.md。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06",
+    "codified": "Luz-Crawl/references/evidence-policy.md"
+  },
+  {
+    "key": "project-docs-require-business-prototypes",
+    "kind": "lesson",
+    "text": "用户要求项目docs业务原型时，通用模板候选不能代替该项目成果；按已确认业务规则生成页面，并分别核对真实模板来源与业务交互覆盖。",
+    "why": "DemoKit用户明确纠正：查看luz-project，根据业务规则生成docs中的html，而非通用模板。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "project-docs-use-business-and-selected-components",
+    "kind": "preference",
+    "text": "项目界面docs应从已确认页面、动作、权限与状态生成，并使用用户明确指定的真实组件库；通用模板目录不能替代项目专属可交互成果。",
+    "why": "用户连续纠正通用模板，并明确指定组件库。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "blank-verdicts-before-client-review",
+    "kind": "lesson",
+    "text": "确认表可以预填拟定规则和客户已给的资料，但客户审核结果应保持空白；共享模板默认确认不能冒充客户答复。",
+    "why": "实际追踪规范化、功能自动问题与生成链；回归先失败后通过，真实确认表还要逐格复核。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "native-spreadsheet-com-host-identification",
+    "kind": "lesson",
+    "text": "Excel.Application 及 Application.Name 可能由 WPS 兼容实现提供；原生核验须结合应用路径确认实际宿主，并分别记录文件结构、只读导出、逐页目检与未测交互，不把兼容版本号当作 Microsoft Excel 实测。",
+    "why": "实际只读导出后核对宿主路径，修正检查回执的引擎标识；原工作簿哈希保持不变。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "formal-entrypoint-exact-template-contract",
+    "kind": "lesson",
+    "text": "审计正式产出时同时检查CLI与公开Python API。选择记录必须绑定真实Design模板、准确源/目标路径和产物哈希；交付前重验来源与哈希。私有布局夹具不作为业务生成入口，机器台账索引仅免递归研究仍核对模板。",
+    "why": "用户要求逐阶段真实检索、实际使用模板库；本次发现原型套件CLI已禁用但公开build_suite仍可生成，已用拒绝写入负例和全入口审计复验。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "completed-stage-live-evidence-revalidation",
+    "kind": "lesson",
+    "text": "用户审批只绑定当时审阅的文件；next与状态刷新必须重新核验已完成阶段的Crawl、准确模板post与完整UI来源。依据删除或篡改时降级并阻塞，保留历史审批；恢复相同原件后才可恢复状态，业务内容变化继续触发原哈希失效。",
+    "why": "七技能协同审计发现已批准缓存可能跳过实时内部门；以缺Crawl、缺模板和terminal错误done的真实负例复现后修复。",
+    "uses": 1,
+    "first_seen": "2026-11-06",
+    "last_confirmed": "2026-11-06"
+  },
+  {
+    "key": "byte-preserving-template-relocation",
+    "kind": "lesson",
+    "text": "旧项目迁移须先核验真实模板post；00-design记录、快照、已批准文件与产物保持原字节，准确旧新路径由独立同字节凭据连接。凭据只允许读取原产物，新生成必须重新select；原post损坏在任何移动前阻塞。",
+    "why": "实际test_layout先发现00-design遗留，再发现Crawl结论绝对位置失效；接入Design prepare_output_migration/record_output_migration后，24项定向通过，删除凭据拒绝、恢复通过，损坏原post整树不移动。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "mobile-reference-table-manual-review",
+    "kind": "lesson",
+    "text": "阅读报告的自动检查通过后仍须目检手机截图。141审计报告的引用表曾把采用位置挤成逐字换行；依据Design既有长文本160至360像素列宽规则，保留真实reading-html模板并使用其表内滚动容器，最终390像素视口的页面宽度仍为390。",
+    "why": "以真实浏览器的显示、不同宽度的截图和复查记录核对阅读效果。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "explicit-intake-deferral-scoped",
+    "kind": "lesson",
+    "text": "用户明确暂缓业务回填并要求先开发时，将原话和已确认变更绑定为有限阶段的继续记录，保留未答项和原确认表摘要；不得伪造回填、导入时间或批准，真实数据接入与验收发布前仍需核实缺口。",
+    "why": "用户本次明确指示先不回填并执行；以默认阻塞、绑定失效和验收隔离测试验证。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "reset-visual-history-preserve-business-evidence",
+    "kind": "lesson",
+    "text": "用户要求重置前端设计历史时，应区分视觉产物与已确认业务要求；先登记变更并核对引用，清理后按现行上游门禁继续，不沿用旧视觉审批。删除受工具策略阻断时如实记录并采用可恢复隔离。",
+    "why": "本次核查发现旧设计记录与上游需求文件属于不同范围，现行模板与来源校验不能由历史批准替代。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "paginated-builder-task-font-adapter",
+    "kind": "lesson",
+    "text": "正式分页生成器更新调用入口后，任务内字体与分页适配须跟随真实渲染路径；保留原公开入口的检索、模板、检查和成品登记，并核验最终PDF字体、目录与正文。",
+    "why": "生成检查通过仍可能使用默认字体；本轮在官方门禁内部适配并检查实际导出结果。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "source-lock-agent-functional-gap",
+    "kind": "lesson",
+    "text": "设计阶段先将已批准页面动作对应到实际准入来源；仅文字复用无法覆盖必需交互时记录可复核缺口并请求明确的项目范围调整，不伪造功能覆盖或以批准架构代替设计批准。",
+    "why": "已有架构批准保留；本阶段来源与20页54动作匹配记录均在关联Design会话raw。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "ux-dx-ax-measured-rules-20261107",
+    "kind": "lesson",
+    "text": "项目按quality-rules共享库路由具体UX/DX/Agent Experience规则；关键决定逐轴记收益、中性或退步，只有改善主张需要基线；正式文件与具体新手写组件批准保留真实范围。 适用当前七技能协作；具体数值、例外与证据见Luz-Project/references/quality-rules.md及quality-rules.json。",
+    "why": "用户要求把大厂规范与UX/DX/AX研究落为逐条可验证指标，2026-11-07；不得仅写三轴口号。",
+    "uses": 3,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07",
+    "previous": {
+      "text": "项目按quality-rules共享库路由具体UX/DX/Agent Experience规则；关键决定逐轴记收益、中性或退步，只有改善主张需要基线；正式文件与具体新手写组件批准保留真实范围。 适用当前七技能协作；具体数值、例外与证据见Luz-Project/references/quality-rules.md及quality-rules.json。",
+      "replaced_at": "2026-11-07"
+    },
+    "codified": "Luz-Project/references/quality-rules.md"
+  },
+  {
+    "key": "chinese-first-readable-content",
+    "kind": "preference",
+    "text": "说明、报告和界面文案尽量使用中文；代码、字段、命令、路径、固定协议值、必要专名及核对用原文保留原样。必要缩写首次解释中文含义，不无故中英文夹杂。",
+    "why": "2026-11-07 用户明确要求中文表达，并取消强制双主题、组件最低数量及所有按钮图标规则。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07",
+    "codified": "Luz-Project/references/skill-architecture.md › 用户的共同硬规则"
+  },
+  {
+    "key": "ui-decisions-follow-function",
+    "kind": "preference",
+    "text": "界面只需清楚展现已确认功能，由模型根据任务、成熟组件和统一规范决定主题、组件与图标；取消全局双主题、至少六种组件和按钮一律配图标等配额。按实际功能、操作和整体一致性验收，保留必要语义与恢复。",
+    "why": "2026-11-07 用户明确要求中文表达，并取消强制双主题、组件最低数量及所有按钮图标规则。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07",
+    "codified": "Luz-Project/references/skill-architecture.md › 用户的共同硬规则"
+  },
+  {
+    "key": "approved-template-history-binding",
+    "kind": "lesson",
+    "text": "模板升级后先按准确目标核验：新生成始终使用当前模板；历史产物只有原快照、原生成回执、当前成品哈希、有效批准及完整来源和上游绑定一致时才可只读通过。最新撤销不能回退到更早批准，缺旧证据不能补写历史。",
+    "why": "本轮真实模板升级拒绝边界和浏览器淡入、持续动画反例已执行验证；原失败记录保留。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "browser-painted-readiness",
+    "kind": "lesson",
+    "text": "截图前须等实际字体、图片、布局和可见性稳定，并真实看图；有限淡入未完成不能算通过。持续旋转等合法动画不必强制停止，但目标透明度、位置、布局和资源失败仍须检查。自动成功记录不能代替语义和视觉审阅。",
+    "why": "本轮真实模板升级拒绝边界和浏览器淡入、持续动画反例已执行验证；原失败记录保留。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "xlsx-print-page-group-labels",
+    "kind": "lesson",
+    "text": "分组合并单元格不得让打印页失去分组名或截断文字；按实际导出页分段合并并重复组名，核对全部数据行与分组值，再逐页看图。打印接口的预估分页不替代最终导出结果。",
+    "why": "DemoKit本轮实际发现跨页合并标签被裁成两半；按WPS实际导出的4页修复7个合并范围，36行内容与分组一致并逐页重看。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07"
+  },
+  {
+    "key": "session-concurrency-limit-two",
+    "kind": "preference",
+    "text": "用户明确本会话总并发上限为2：主代理加最多1个活动子代理，其余任务顺序接续。",
+    "why": "用户原话：注意，这个会话的并发上限是2；2026-11-07。",
+    "uses": 1,
+    "first_seen": "2026-11-07",
+    "last_confirmed": "2026-11-07",
+    "scope": "project"
+  },
+  {
+    "key": "skill-contract-drift-check",
+    "kind": "lesson",
+    "text": "七技能共享生命周期、研究合同、文档合同与质量规则只维护在各自负责技能；改标题、路径和生成器后串行检查入口链接、规则卡、注册和受影响回归。统计条目或哈希不证明语义和产品质量。",
+    "why": "2026-11-08 实测 skill_contracts.py 与 test_skill_contracts.py；共同合同链接和 82 张卡可解析。",
+    "uses": 1,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08"
+  },
+  {
+    "key": "feature-audit-not-page-count",
+    "kind": "lesson",
+    "text": "完整工作台按登记功能的输入、行为、权限和验收逐项核对；页面可打开和演示已上线不能证明功能闭环。保存视图需核对条件、图形、刷新和明细的一致性，团队共享等未完成子项继续保留缺口。",
+    "why": "源代码与公网浏览器核对发现保存视图只保存主题、明细丢失项目。修复后局部操作链通过，计划调度、角色管理及完整交付仍未完成；在新增功能或阶段交付前复核。",
+    "uses": 1,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08"
+  },
+  {
+    "key": "ops017-actual-component-redesign-evidence",
+    "kind": "lesson",
+    "text": "017运营工作台的组件库重设计需将实际复用源码、内部用户授权、适配文件、固定依赖、源包哈希与公网构建绑定。浏览器表格与图表测试应跟随真实DOM更新，但保留业务数值、范围、失效与跨会话竞态断言。单凭22项结果联动或19页可访问不能宣布34项完整需求验收。",
+    "why": "依据为CHG-014至016及library-redesign真实浏览器和源码清单；更换组件实现、图表容器、会话恢复时复验，正式文档和UI素材门禁仍独立记录。",
+    "uses": 1,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08",
+    "scope": "project"
+  },
+  {
+    "key": "cjk-rendered-weight-and-browser-cache",
+    "kind": "lesson",
+    "text": "字体一致性同时核对统一令牌、实际字体文件与真实字重；中文字体分片须核对字形覆盖和网络字节。浏览器缓存实测避免启用会关闭缓存的认证或路由拦截，并等待动态图表字体加载。",
+    "why": "适用于中文Web工作台；依据实际字体、逐页继承、子集覆盖和公网缓存实测。换字体包、浏览器或测试认证方式须重验。",
+    "uses": 1,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08"
+  },
+  {
+    "key": "saved-questions-current-scope",
+    "kind": "lesson",
+    "text": "收藏问法不等于保存执行权限；会话、常用问题和查询结果分开管理，并用归属、撤权、过期与失败恢复验证完整链路。",
+    "why": "FN-009本次后端与公网验证；团队共享和版本管理仍须独立验收。",
+    "uses": 1,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08"
+  },
+  {
+    "key": "font-consistency-is-not-readability",
+    "kind": "lesson",
+    "text": "字体一致性审查要同时包含实际字体、语义字号、字重和同页截图；用户指出丑或小后不能只引用CSS一致的检查。按用户指定库复核并验证各页面和窄屏。",
+    "why": "基于实际渲染与前后对比；仅适用已有界面的可读性修正，跨操作系统需复核。",
+    "uses": 1,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08"
+  },
+  {
+    "key": "one-question-all-business-topics",
+    "kind": "preference",
+    "text": "017-OpsPlatform用户要求一个问题覆盖全部已接入经营主题；任务拆解、缓存和限频由系统负责，不让用户逐主题拆问。",
+    "why": "用户明确要求一个问题问完所有数据；八主题已接入并验证，缺失或中断逐项保留其余结果，仍遵守真实数据、单并发和源库保护。主题及权限变化时复核。",
+    "uses": 2,
+    "first_seen": "2026-11-08",
+    "last_confirmed": "2026-11-08",
+    "previous": {
+      "text": "017-OpsPlatform用户要求一个问题覆盖全部已接入经营主题；任务拆解、缓存和限频由系统负责，不让用户逐主题拆问。",
+      "replaced_at": "2026-11-08"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "all-readable-agent-scope-not-fixed-topics",
+    "kind": "preference",
+    "text": "用户要求一个对话中的任意问题可以面向当前账号授权可读的全部业务数据，由模型按问题检索相关表、组合证据并综合分析；固定经营主题或示例不能作为问数范围边界，也不是每次强制查全库。",
+    "why": "本轮用户纠正及动态目录、真实跨表问答验证；只适用于已授权可读数据，模型仍须遵守只读、字段权限、成本与缓存保护。权限、业务关系或模型工具变化时重测。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09",
+    "scope": "project"
+  },
+  {
+    "key": "public-access-preserve-browser-isolation",
+    "kind": "lesson",
+    "text": "免登录公开工作台使用自动独立访客身份，保持原有会话归属；验收必须用新浏览器，不沿用管理员凭据。",
+    "why": "本次用户明确要求公开访问，线上HTML/API无挑战、两个浏览器隔离及真实审批问数实测通过；复杂跨业务分析仍单独待验。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09"
+  },
+  {
+    "key": "explicit-single-concurrency",
+    "kind": "preference",
+    "text": "用户明确要求本会话只允许一个并发时，所有工具、脚本及浏览器任务按单队列执行；不启动子代理、不做并行调用，长任务结束后再执行下一项。该约束按会话适用，不泛化为所有未来任务的默认偏好。",
+    "why": "本次用户原话：注意，此会话只允许一个并发。优先于默认并行建议；用户后续明确修改约束时复核。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09",
+    "scope": "project"
+  },
+  {
+    "key": "taskbook-front-end-scope",
+    "kind": "lesson",
+    "text": "从科研任务书截图形成纯前端需求时，区分原课题建设目标、用户本次授权范围和拟定交互规则；产能、准确率、设备联网及集成目标不能写成已实现能力。工单、工序、质量与单件追溯用官方业务正文核对；没有现场工艺参数时只能标明演示。",
+    "why": "本次逐张检查任务书截图并核对 Frappe、Odoo、Microsoft 与 Siemens 原文，形成需求文件；没有生产测量或实际产品集成证据。后续取得现场资料或范围变化时须复核，需求文件仍须真实用户审批。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09"
+  },
+  {
+    "key": "skill-drift-template-binding",
+    "kind": "lesson",
+    "text": "Design 的模板文件（check_document.py、make_summary.py）一变，已选模板记录与 Crawl 结论里的 template_uses 哈希同时失效；含用户文件的阶段，内部评审页和结论页不能走历史批准，只能重选模板再重生成。conclude 只接受仍与当前 Design 文件一致的模板，已批准成品的旧模板条目从新结论里移出并写进 gaps，不重生成已批准文件。",
+    "why": "018-MES 2026-11-09 方案阶段：Design 在会话中途多次修改，requirements/proposal 的 Crawl check 报“有用户文件的阶段不能用内部阶段批准替代文件批准”；等 Design 脚本停止变动后一次性重选、重新 conclude 才通过。复核触发：Design 的 SKILL.md 或 scripts 再次修改，或 project_template_history.py 规则改变。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09"
+  },
+  {
+    "key": "xlsx-no-subtitle-generators",
+    "kind": "lesson",
+    "text": "Design 的 make_xlsx 禁止表格标题下的说明性副标题（第 2 行留空、表头固定第 3 行）；Project 里生成功能清单、确认表、台账、验收清单的 spec 都不得再传 subtitle，改规则时同步生成器、测试和 client-documents.md。",
+    "why": "018-MES 2026-11-09：04-功能清单.xlsx 构建报“表格标题下禁止说明性副标题”，修补 client_render.py 与 client_flow.py 共 5 处并让 test_client_flow 断言第 2 行为空；复核触发：make_xlsx.py 的标题规则再变。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09"
+  },
+  {
+    "key": "frontend-mode-project-binding",
+    "kind": "lesson",
+    "text": "Design 的 frontend.py 包（luz-frontend.json，Vue 加 Element Plus）要进 Project 的 prototype 块，须让 project_ui_source 认 frontend 模式（登记表 frontend_outputs、入口取自回执 entries、审阅取 review_sha256），并让 project_ui_requirements 接受关联本项目会话里、字节与架构阶段登记合同一致的 ui-requirements.json 拷贝；其余三种模式不动。",
+    "why": "018-MES 设计阶段：seal 报 UI requirements must be the registered architecture artifact 与未知 UI 来源合同模式；用户明确同意“我来修补对接”，只改 Project 两个文件，带两条单测，现有 4 条测试通过。复核触发：Design 把 frontend 模式正式接入 Project，或 ui_package.py 的返回结构改变。",
+    "uses": 1,
+    "first_seen": "2026-11-09",
+    "last_confirmed": "2026-11-09"
+  },
+  {
+    "key": "gate-change-moves-fixtures",
+    "kind": "lesson",
+    "text": "给生成器或阶段加门禁（模板选择、界面需求合同、前置检索）时，同一次改动里更新所有构造该输出的测试夹具与演练夹具，否则夹具会长期以“既存失败”掩盖真回归",
+    "why": "2026-11-11 维护：Project 演练仍调用已删除的 source_ui.py、架构夹具缺 ui-requirements.json、Design showcase 测试未选模板，共 20 余条基线失败",
+    "uses": 1,
+    "first_seen": "2026-11-11",
+    "last_confirmed": "2026-11-11",
+    "scope": "maintenance"
+  },
+  {
+    "key": "maintenance-no-research",
+    "kind": "preference",
+    "text": "维护七个技能自身的代码与规则时，用户要求先不检索时直接改代码，不跑 Crawl 前置检索，改完用各技能测试、包校验与 skill_contracts.py 验证",
+    "why": "2026-11-11 用户：先不检索，直接修改代码",
+    "uses": 1,
+    "first_seen": "2026-11-11",
+    "last_confirmed": "2026-11-11",
+    "scope": "maintenance"
+  },
+  {
+    "key": "local-preflight-stage-documents",
+    "kind": "lesson",
+    "text": "本地依据已足够时，项目阶段校验并登记绑定的本地记录。联网阶段另核对正文和结论页。",
+    "why": "本地记录通过后，架构成稿与阶段登记之前仍强制要求联网 findings 和结论页。已复现并增加回归。",
+    "uses": 1,
+    "first_seen": "2026-11-18",
+    "last_confirmed": "2026-11-18",
+    "scope": "maintenance",
+    "codified": "references/runbook.md › 每份文件的内部门禁"
+  },
+  {
+    "key": "project-client-file-catalog",
+    "kind": "lesson",
+    "text": "项目目录、文件用途、内容结构与阶段路径由 Project 负责。出稿与审批读取开发矩阵的 documents。Design 维护实际模板与排版。",
+    "why": "Project 出稿路径曾另列一份，文档页也复写了 Design 的字体、页眉、表格与页码参数。",
+    "uses": 1,
+    "first_seen": "2026-11-18",
+    "last_confirmed": "2026-11-18",
+    "scope": "maintenance",
+    "codified": "references/client-documents.md › 需求对接文件的职责"
+  },
+  {
+    "key": "project-docs-source-and-audience",
+    "kind": "lesson",
+    "text": "对接资料和开发资料共用 NN-短文种.扩展名 命名规则，项目名称、编号和代号由项目登记和正文承载。按实际选用文档连续编号，缺项跳过。已发编号沿用，新增文件顺延。模板编号用于定位母版。更名同步导航、引用及产物记录，功能编号贯穿开发、测试与验收。",
+    "why": "保留既有对接和开发文档编号，与项目根目录命名自由的规则一致。",
+    "uses": 9,
+    "first_seen": "2026-11-19",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "对接资料和开发资料共用 NN-短文种.扩展名 命名规则，项目名称、编号和代号由目录与正文承载。按实际选用文档连续编号，缺项跳过。已发对接编号沿用，新增文件顺延。模板编号用于定位母版。更名同步导航、引用与产物记录，功能编号贯穿开发、测试与验收。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "maintenance",
+    "codified": "references/project-structure.md › 编号与归档"
+  },
+  {
+    "key": "project-bootstrap-file-ownership",
+    "kind": "lesson",
+    "text": "项目骨架提供目录、项目 README 和仓库基础文件。配置沿用 Luz-Dev 总入口，迁移沿用 infra/migrations。说明放在配置树之外，接入配置包时保留组件的唯一来源。",
+    "why": "现行配置检查会核对未登记文件，骨架用隔离副本实测 Git 忽略清单和 Dev 配置包接入。",
+    "uses": 1,
+    "first_seen": "2026-11-19",
+    "last_confirmed": "2026-11-19",
+    "scope": "maintenance",
+    "codified": "references/project-structure.md 的项目目录标准与 templates/项目骨架"
+  },
+  {
+    "key": "project-template-scenarios",
+    "kind": "lesson",
+    "text": "模板校对覆盖文种、填写示例、自动生成和题库。场景字段写触发环节、执行者和业务操作或结果，名称变化同步文件、内页和索引。功能需求清单按使用端、功能模块、使用角色分组，同一上级内合并。",
+    "why": "同类口语表述在需求草稿、确认表、图文说明与开发模板中反复出现，项目分组也需与通用表格校验一致。",
+    "uses": 1,
+    "first_seen": "2026-11-19",
+    "last_confirmed": "2026-11-19",
+    "scope": "maintenance",
+    "codified": "references/client-documents.md 客户文档与表格分组；templates/02-对接资料/README.md 填写说明"
+  },
+  {
+    "key": "generic-research-template",
+    "kind": "lesson",
+    "text": "通用 Word 与 PDF 文件从 Design 的母版生成。Project 收录无编号的 PDF 示例，调研、检索和其他成文文件按用途替换章节。",
+    "why": "用户要求把已确认的黑白报告版式用于后续调研及其他通用文件。",
+    "uses": 4,
+    "first_seen": "2026-11-19",
+    "last_confirmed": "2026-11-19",
+    "previous": {
+      "text": "通用调研报告以文种命名。正文交代范围、发现与复核事项，表格逐项记录来源和核验状态。按黑白 Word 版式导出 PDF，状态符号附文字解释，页码居中。",
+      "replaced_at": "2026-11-19"
+    },
+    "scope": "maintenance",
+    "codified": "Luz-Design references/design/documents.md 通用文档模板；Luz-Project SKILL.md 模板"
+  },
+  {
+    "key": "023-gold-dashboard-scaffold-first",
+    "kind": "preference",
+    "text": "黄金动态报价看板先在当前目录搭框架，明确行情与商家报价、账号、会员和三个支付渠道，再逐阶段接入。",
+    "why": "用户本轮明确要求使用 luz-project，先思考并搭好框架。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-rongtongjin-reference",
+    "kind": "preference",
+    "text": "黄金动态报价看板按用户指定以融通金公开贵金属行情页参考价格分列和状态提示，并核对行情时间与网页时钟。",
+    "why": "用户提供页面要求参考，Luz-Crawl 已复核正文和快照。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-merchant-membership-casting",
+    "kind": "preference",
+    "text": "黄金动态报价看板面向商家。商家用手机号登录，查看账户及办理会员支付，会员生效后调价和启用门店全屏给顾客观看。",
+    "why": "项目发起人在本轮明确补充使用对象、付费条件、登录、调价和投屏要求。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-local-demo-first",
+    "kind": "preference",
+    "text": "黄金动态报价看板需求通过后，本轮直接制作并验证本地前端 Demo。行情、手机验证、支付及会员使用清楚标明的演示状态。",
+    "why": "用户明确要求需求通过后先做可运行的前端 Demo，后续由用户调整项目流程规范。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-no-green",
+    "kind": "preference",
+    "text": "黄金动态报价看板禁止使用绿色，适用于页面、走势图、状态提示、支付方式高亮和全屏投屏。",
+    "why": "用户本轮明确要求禁止绿色，已检查 Demo 的配色及浏览器画面。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-standalone-demo",
+    "kind": "preference",
+    "text": "黄金动态报价看板的 Demo 可交付为独立 HTML 文件，打包现有源码与许可，布置可直接打开的黑金版。",
+    "why": "用户本轮要求直接生成 Demo，已用本地文件地址实测。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-quote-table",
+    "kind": "preference",
+    "text": "黄金动态报价看板的工作台和投屏使用商 品、回 购、销 售、高/低四列表，包含黄金 9999、白银、铂金、钯金。北京时间每秒走，行情更新时间只在收到新行情时变化。点击商品名单独调价。",
+    "why": "用户指定列表列名、多个品种及两种时间。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-red-fullscreen",
+    "kind": "preference",
+    "text": "黄金动态报价看板的全屏投屏使用深红色背景和金色销售价。",
+    "why": "用户指定红色投屏背景，深红色保证金色售价和时间标签的对比度。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-demokit-actual-device-cover",
+    "kind": "lesson",
+    "text": "黄金报价看板参照 DemoKit 的 ModernWMS 和易软通 OpenWMS 介绍页，使用平台模板从线上红底投屏和手机看板生成 1280×720 WebP，两端实际画面等高 480 像素。",
+    "why": "用户要求与已上线演示统一。用原公开链接校验封面与看板，发布时先实测健康接口的 data.ready 字段。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "023-gold-dashboard-mobile-fullscreen-landscape",
+    "kind": "preference",
+    "text": "黄金报价看板的手机端点全屏投屏后横向展示。原生全屏后尝试锁定方向，浏览器无法锁定时使用旋转布局，退出后解锁。",
+    "why": "用户明确要求手机端点击全屏后横屏展示。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "malaysia-wa-onboarding-research-template",
+    "kind": "preference",
+    "text": "022-Malaysia 先以通用模板独立提交 WhatsApp 商家入驻与开发测试的研究报告，供用户审阅。",
+    "why": "本轮用户指定先大量搜索、看报告，并要求使用 Luz-Project 的通用模板。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "agreement-quote-subtotal-conflict",
+    "kind": "lesson",
+    "text": "生成合作协议时逐项复核人工报价的单价、数量与小计，出现互相抵消的差额也应留空协议价款，待签署双方书面确认。",
+    "why": "报价总价一致时，分项单价乘数量仍可能与列示小计不符。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20"
+  },
+  {
+    "key": "agreement-exact-word-template",
+    "kind": "lesson",
+    "text": "按项目指定的合作协议模板重排文字时，使用本次读取的原始Word母版并记录哈希；样例商务条件依用户授权取舍。",
+    "why": "合作协议母版更新后，沿用旧结构或通用合同样式会偏离当前指定格式。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20"
+  },
+  {
+    "key": "agent-data-foundation-html-template",
+    "kind": "fact",
+    "text": "Agent 数据底座母版、填写说明和生成脚本由 Luz-Project 维护，母版归入 03-开发文档模板库。",
+    "why": "模板目录按原始文件、对接资料、开发文档和工程记录重排。",
+    "uses": 2,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-12-03",
+    "previous": {
+      "text": "Agent 数据底座母版、填写说明和生成脚本由 Luz-Project 维护，母版归入 03-开发资料模板库。",
+      "replaced_at": "2026-12-03"
+    },
+    "scope": "maintenance",
+    "codified": "templates/03-开发文档/README.md#agent-数据底座"
+  },
+  {
+    "key": "018-mes-matrix-directory-layout",
+    "kind": "lesson",
+    "text": "018-MES 按在用开发矩阵整理项目目录。逐文件审批依赖原路径和 SHA-256。原件和历史商务文件移入现有状态根 uploads，并登记旧路径、新路径及摘要。目录检查与严格检查分别核对，后者报告历史检索证据缺口。",
+    "why": "现有状态根在早期输出位置，默认输出根查不到；8 份逐文档审批都有有效的文件哈希。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-existing-repo-layout",
+    "kind": "lesson",
+    "text": "010ERP 的资料按来源与读者平铺编号，业务代码使用现有目录。归档旧产物前检索脚本和测试依赖，迁移后核对链接、忽略规则和原件字节。",
+    "why": "现有图像回归曾从历史输出目录加载辅助脚本，迁移到测试夹具后以合成小图核对入口。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "021-wms-running-reference-layout",
+    "kind": "lesson",
+    "text": "021-WMS 用目录骨架归档参考源码。整理前核对运行进程、Git 工作树与外部脚本的固定路径。OpenWMS UI 保留原工作树位置，标准目录提供入口。已移动的前端仓库通过旧路径链接支持原有调用。",
+    "why": "本机的 Vite 预览占用 OpenWMS UI，DemoKit 从固定路径导出 ModernWMS 提交。PowerShell 的递归目录移动在失败前已移出部分文件，恢复并检查 Git 后按独立仓库使用同卷目录重命名，候选仓库的文件身份及 Git 状态与原先一致。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-standard-development-docs",
+    "kind": "lesson",
+    "text": "010ERP 开发资料重编按实际入口和源码使用 Project 标准文种。归档原稿并登记去向，核验新文档和链接后替换旧 Markdown。",
+    "why": "重编涉及多代开发计划、实现与运行记录，原件可恢复且各版本证据可追溯。",
+    "uses": 1,
+    "first_seen": "2026-11-20",
+    "last_confirmed": "2026-11-20",
+    "scope": "project"
+  },
+  {
+    "key": "commercial-project-three-review-packages",
+    "kind": "preference",
+    "text": "成熟商业项目由 Project 主导。先由 System 调 Crawl，需求与方案成组确认；四份开发说明成组确认；可操作的 HTML 原型单独确认，随后定稿对接资料 03 至 06 再进入实施。",
+    "why": "用户于 2026-11-21 明确更新项目矩阵和审批顺序。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "codified": "references/commercial-project.md › 三次确认和实施基线"
+  },
+  {
+    "key": "commercial-prototype-business-coverage",
+    "kind": "preference",
+    "text": "商业系统原型按已确认功能逐项办理，岗位可查询主数据、处理单据、核对业务影响并追溯来源；正式成品直接呈现动作、条件和结果。",
+    "why": "用户要求原型覆盖可操作的业务模块，交付文案清除制作话术。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "codified": "references/commercial-project.md#原型验收"
+  },
+  {
+    "key": "商业原型逐状态验收",
+    "kind": "lesson",
+    "text": "商业项目的应用原型逐操作执行 Design 成品检查，将实际 HTML、走查记录与规则版本绑定；界面问题先修正规范、基线与生成入口，再用既有业务样例回归。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "maintenance",
+    "codified": "references/commercial-project.md#原型验收"
+  },
+  {
+    "key": "project-chinese-readme",
+    "kind": "preference",
+    "text": "每个项目以仓库根目录中文 README 介绍用途、核心功能、典型流程与架构，并提供可复现的启动步骤和开发文档入口。",
+    "why": "用户要求开发者打开项目即可了解用途和接手方式，章节顺序参考 GreaterWMS README。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "maintenance",
+    "codified": "references/project-structure.md#项目-readme"
+  },
+  {
+    "key": "atlas-numbered-management-source-reuse",
+    "kind": "preference",
+    "text": "Agent Atlas 沿用现有产品名与 D:/Codes/Agent 仓库路径，目录与正式文档就地整理，Luz 项目状态在本机输出根。",
+    "why": "用户明确要求命名不变并直接整理原仓库。",
+    "uses": 2,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "previous": {
+      "text": "Agent Atlas 以编号项目目录管理阶段和交付资料，通过 repository 指向现有 Agent 仓库。",
+      "replaced_at": "2026-11-21"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "commercial-design-shared-technical-research",
+    "kind": "preference",
+    "text": "新商业项目在第二批由 System 和 Dev 共同使用本阶段实际技术检索，新设计来源与该阶段采纳原文绑定。",
+    "why": "本次在现行商业矩阵落实用户要求的底层开发技术、组件与兜底调查。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "maintenance",
+    "codified": "references/commercial-project.md › 功能与技术设计"
+  },
+  {
+    "key": "既有项目归档短文种",
+    "kind": "preference",
+    "text": "既有编号项目按原始资料、对接资料、开发资料整理。对接和开发文件采用两位序号和短文种，项目代号留在项目目录，客户原件保留。",
+    "why": "用户确认批量整理编号项目，要求 02 和 03 直接命名并保留客户资料。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "codified": "references/project-structure.md#编号与归档"
+  },
+  {
+    "key": "readme-section-emoji",
+    "kind": "preference",
+    "text": "项目中文 README 在快捷导航与主要章节使用少量符合主题的 Emoji，保留文字和已有锚点。",
+    "why": "用户确认在 README 模板的标题和内容中加入图标。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "codified": "references/project-structure.md#项目-readme"
+  },
+  {
+    "key": "atlas-established-ui-entry-as-baseline",
+    "kind": "lesson",
+    "text": "Agent Atlas 既有界面以真实构建为验收基线，资料目录迁移时记录 apps 与 tests 的实际位置。",
+    "why": "第三批原型的页面框架与现有工作台不同。用户要求沿用实际界面和项目名。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-repeat-e2e-on-release-bundle",
+    "kind": "lesson",
+    "text": "Agent Atlas 的界面与接口证据都绑定实际候选构建，记录每次复现、修复、预演和现场复核。",
+    "why": "当前版的记忆搜索和来源菜单由已确认的用例发现问题，经双浏览器、候选镜像和实际部署逐步核对。",
+    "uses": 1,
+    "first_seen": "2026-11-21",
+    "last_confirmed": "2026-11-21",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-design-change-verified-at-current-entry",
+    "kind": "lesson",
+    "text": "Agent Atlas 的设计规范更新在现有工作台和候选构建上核对，已验证的修复、正式验收受阻及实际发布均各留可追溯记录。",
+    "why": "本次复测覆盖双浏览器与同一个构建，内置浏览器工具以旧目标拦截，保留实际状态。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-scope-refresh-before-batch-confirmation",
+    "kind": "lesson",
+    "text": "Agent Atlas 的范围批次失效后，按已确认变更校正事实，用现行模板重建并保留旧文件哈希，再整批提交确认。",
+    "why": "范围文档仍有早期对话配置入口，和已实施的管理页启停不一致。重建完成后 scope 的六项内部门已通过。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "continued-goal-resume-evidence",
+    "kind": "lesson",
+    "text": "持续目标按可运行的业务切片推进，记录分支、独立验收、证据版本和下一条操作。续接前重查工作区与原阶段授权。允许并行时明确文件归属和验收环境，主代理集成并复核交接。逐项证据齐全才收尾。",
+    "why": "Agent Atlas 的模板界面、上游依据和隔离运行并行完成。协调端回收浏览器实测，并通过独立验收发现及修正了停用附件后模板仍可选的回归。",
+    "uses": 2,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "previous": {
+      "text": "持续目标按可运行的业务切片推进，记录分支、独立验收、证据版本和下一条操作。续接前重查工作区与原阶段授权，逐项证据齐全才收尾。",
+      "replaced_at": "2026-11-22"
+    },
+    "codified": "references/runbook.md › 持续目标与续接"
+  },
+  {
+    "key": "atlas-harness-task-files",
+    "kind": "preference",
+    "text": "Agent Atlas Harness 在根目录维护 AGENTS.md、PLANS.md、tasks.json 和 PROGRESS.md，开源依据写 docs/research.md。",
+    "why": "用户附件明确指定仓库续接文件和开源依据位置。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-portable-postgres-acceptance",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 PostgreSQL 迁移可先用经校验和签名验证的本机便携实例验收。保存双连接测试、业务与检查点备份摘要、恢复实例回读和外部供应商失败回执。",
+    "why": "本轮在没有 Docker 的工作机启动真实 PostgreSQL 17.12，使用新库还原运行和检查点。模型上游 502 独立记录。",
+    "uses": 1,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-durable-handoff",
+    "kind": "lesson",
+    "text": "Agent Atlas 的持久运行续接按配置校验、组件联通、进程启动与实际流转记录证据；每轮写明验到的运行环境、同一运行 ID 的事件回放和还需验证的组合。",
+    "why": "实际 PostgreSQL 与 Redis 的故障复现覆盖 Windows 独立进程和 Ubuntu WSL1 prefork 子进程，Docker Compose 另有配置校验回执。",
+    "uses": 2,
+    "first_seen": "2026-11-22",
+    "last_confirmed": "2026-11-22",
+    "scope": "project",
+    "codified": "references/runbook.md › 持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-budget-and-ingest-evidence",
+    "kind": "lesson",
+    "text": "Agent Atlas 的并行验收保留模型端实际请求数、账号并发拒绝后的原状态、文档队列重投、内置浏览器回读和现有模型不可用回执。",
+    "why": "预算耗尽和缺用量在真实 HTTP 上通过，合成文档故障恢复可重现，实际模型网关返回 502。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md › 持续目标与续接"
+  },
+  {
+    "key": "atlas-parallel-integration-receipts",
+    "kind": "lesson",
+    "text": "Agent Atlas 并行交接需记录进程端口、源码边界、浏览器入口和独立测试回执。先分别验证真实组件，再由主任务在同一产品入口复验并记录配置、真实服务、测试夹具和现场环境各自的证据。",
+    "why": "数据库进程、嵌入权重、上传界面与记忆逻辑可独立验证，最后在项目台账按真实证据登记，并以实际用户入口核对上传回执。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-windows-original-path-fixture",
+    "kind": "lesson",
+    "text": "Agent Atlas Windows 验收应在默认临时目录下覆盖原件保存、解析、读取、备份和恢复。短路径跑通后还要验证含工作区标识和摘要的真实对象路径。",
+    "why": "普通 TEMP 下真实网关导入触发 Win32 路径长度限制，端到端回归区分应用文件存取和验收脚本的备份清理边界。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-approval-replacement-worker",
+    "kind": "lesson",
+    "text": "Agent Atlas 的独立进程审批验收用同一运行标识关联批准事务、续接作业、事件和真实工具日志。替换工作进程后重放，核对待批为零及获批写入次数。",
+    "why": "PostgreSQL 17、真实 Redis/Celery 与本机 MCP 验证同一运行，两次批准与三次投递重放各自可追溯。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-subagent-worker-evidence",
+    "kind": "lesson",
+    "text": "Agent Atlas 以同一父调用标识串联子任务实际发送、用量和事件，故障演练至少包含已完成和已发送待回执两支，复核替换进程后的实际发送次数。",
+    "why": "在真实 PostgreSQL、Redis、独立 Celery worker 和本机模型连接上复现，两个子请求各只发送一次。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-file-receipt-cutover",
+    "kind": "lesson",
+    "text": "Agent Atlas 的可下载产物验收串联运行、操作和内容摘要。替换进程与数据库迁移后都从实际入口读回文件字节。",
+    "why": "Agent Atlas，真实工作进程替换、SQLite 迁移后的字节与权限核对",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-frozen-skill-plan-handoff",
+    "kind": "lesson",
+    "text": "Agent Atlas 的续接记录保留获批技能版本、计划修订、当前授权和原运行编号，通过实际事件核对工作进程释放及恢复。",
+    "why": "Agent Atlas 的浏览器计划版本、PostgreSQL 与 Redis 替换 worker 的原作业与事件回执",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-record-expiry-manual-and-object-outcomes",
+    "kind": "lesson",
+    "text": "Agent Atlas 的续接台账保留审批期限、外部调用原始状态、独立人工业务回执和真实发送次数。S3 交付另登记工作区元数据和对象字节回读。",
+    "why": "同一运行在独立数据库连接、浏览器刷新和 SeaweedFS 验收时有可回读证据",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "atlas-context-audit-handoff",
+    "kind": "lesson",
+    "text": "Agent Atlas 的实际模型证据关联运行、调用、请求阶段、保守输入占用和供方回报。交接时以同一回放确认实时、重试、结束和刷新后的来源统计。",
+    "why": "隔离回环 HTTP 和实际桌面、窄屏工作台一致",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-terminal-event-retention-replay",
+    "kind": "lesson",
+    "text": "Agent Atlas 的保留期验收用相同终态运行和游标核对 REST、SSE、AG-UI 与工作台，同时留存取消后的业务回执及独立库维护预览。",
+    "why": "两个实际业务存储与内置浏览器回放已覆盖，字段隐藏、主表清理和备份保留分列。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "atlas-real-local-model-acceptance",
+    "kind": "lesson",
+    "text": "Agent Atlas 既有生成服务受阻时，在隔离 Windows 进程用校验过官方许可和摘要的模型完成真实文件入库、运行内工具和原文引用联验。沿同一运行保存请求、事件和游标回执。",
+    "why": "真实 Qwen3 运行完成 4 次模型请求、1 次知识工具及 60 条连续事件，宿主机容器部署仍待验。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "frozen-run-config-workflow",
+    "kind": "lesson",
+    "text": "验收生效配置时，按同一运行核对保存值、实际调用和刷新回读。运行中修改普通默认值，再对照原运行和新运行。撤权单列外部发送次数。",
+    "why": "Agent Atlas 生效配置、实际调用、撤权与回放验收",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "codified": "references/runbook.md#持续目标与续接"
+  },
+  {
+    "key": "explicit-project-research-note-path",
+    "kind": "lesson",
+    "text": "用户明确指定 docs/research.md 时，通过项目状态登记该普通文件，保留三组正式资料目录。正式调研原文、模板、事实和审批各走原关口。",
+    "why": "Agent Atlas 附件第 245 行与 docs 默认结构产生实测冲突；已核对默认、选择性放行和审批账本不变。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "codified": "references/project-structure.md#现行工具目录"
+  },
+  {
+    "key": "agent-atlas-planning-receipt-acceptance",
+    "kind": "lesson",
+    "text": "Agent Atlas 的显式多工具任务用同一运行核对模型提议、获准发送、每步业务回执、最终答复及检查点恢复。分开记录确定性夹具、真实模型与独立工作进程的源码版本。",
+    "why": "真实 Qwen 的旧运行只保存首版却宣称取得计算结果。同提示复验取得计算器 63 和两次持久计划。",
+    "uses": 2,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "Agent Atlas 的真实任务验收按同一运行核对模型提议、已授权工具发送、持久业务回执、事务版本及最终文字。组件验证、确定性负路径与真实模型执行使用各自证据。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "project",
+    "codified": "references/runbook.md §持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-runtime-lock-and-release-manifest",
+    "kind": "lesson",
+    "text": "Agent Atlas 升级执行框架时同时确认源码锁与容器安装清单，用旧锁建等待运行，再用新锁核对原运行、实际工具结果及游标续读。分别记录已验证的环境与正式发布条件。",
+    "why": "Deep Agents 0.7.41 产品锁在 SQLite 与 PostgreSQL 17 上续接旧运行，事件前缀、SSE 和实际计算回执一致。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md §持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-history-version-resume",
+    "kind": "lesson",
+    "text": "Atlas 历史压缩版本随新运行保存，缺字段的旧等待运行用原选择器继续，并始终重新应用当前来源权限。",
+    "why": "E:/Skill输出/Luz-Project/025-AgentAtlas/raw/harness-context-component-20261123/api-regression/legacy-process-verification.json",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-live-delegation-replay",
+    "kind": "lesson",
+    "text": "Atlas 从同一真实委派运行登记父模型决定、每支实际模型请求和总用量，再用相同持久记录验证工作台及另一答复的详情归属。",
+    "why": "E:/Skill输出/Luz-Project/025-AgentAtlas/raw/harness-live-delegation-20261123/real/verification-index.json 及 E:/Skill输出/Luz-Project/025-AgentAtlas/raw/harness-live-delegation-20261123/ui/browser-verification.json",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "references/runbook.md 持续目标与续接"
+  },
+  {
+    "key": "agent-atlas-demokit-scoped-release",
+    "kind": "preference",
+    "text": "Agent Atlas 每项完成并验收的功能和界面修改都直接发布到 DemoKit /agent/，同一次交付完成可回退发布、线上复核和发布记录。回执绑定用户授权、实际运行镜像和核验结果。",
+    "why": "用户明确说修改好要上线，每次都是。本次按站点实际运行构建记录验收和回退镜像。",
+    "uses": 2,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "previous": {
+      "text": "Agent Atlas 的 DemoKit 发布回执应绑定本次用户指令原话、发布入口、实际运行镜像和上线后核验，项目文档继续按审阅批次及版本记录。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 的 DemoKit 交付"
+  },
+  {
+    "key": "deployment-evidence-by-process-and-kernel",
+    "kind": "lesson",
+    "text": "Agent Atlas 部署验收绑定 API、网页、锁和部署文件的制品摘要，登记实际内核、数据卷、配置解析、API 就绪、worker 领取、业务终态和再次回读。Windows 原生、软件模拟的 Linux 来宾和 WSL2 分别登记。",
+    "why": "相同网页和当前 API 的 198 项制品已在 Windows 原生启动及 Linux ext4 来宾运行。宿主没有启用固件虚拟化，现有 WSL1 发行版不足以证明 WSL2 可用。",
+    "uses": 2,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "codified": "runbook.md §持续目标与续接",
+    "previous": {
+      "text": "Agent Atlas 部署验收绑定制品、实际内核和共享数据卷，分别登记配置解析、API 就绪、worker 领取和业务终态。",
+      "replaced_at": "2026-11-23"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "atlas-preserve-entry-and-route-on-ux-change",
+    "kind": "lesson",
+    "text": "Agent Atlas 的对话入口和短创建表单变更用同尺寸的线上基线和候选实测，分别检查锚点、系统选取器、创建后路径与刷新回读。项目发布与全量范围文档的正式验收各自记录。",
+    "why": "用户纠正加号与新建项目交互。已在候选实际完成菜单、文件和原页新建，持续目标保留原自托管验收范围。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-existing-architecture-inventory",
+    "kind": "lesson",
+    "text": "010ERP 的架构初稿同时核对当前平台容器、财务试点和一期客户需求。历史验收按各自版本引用，架构评审稿与商业批次确认分别登记。工程分类保留运行日志、提示词与依赖的实际工作路径。",
+    "why": "目录与架构盘点核对了打包和启动入口、需求编号及历史文件哈希。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-calculator-independent-check",
+    "kind": "preference",
+    "text": "Agent Atlas 对话调用计算器时，模型和工具独立计算同一算式，结果一致后使用回执，不一致时在原运行预算内重算两边。",
+    "why": "用户明确要求模型算一遍、工具算一遍并在不一致时重新计算。已在生产隔离工作区用 DeepSeek 验证一致，在断网副本验证重算。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 的 Harness 研发与续接"
+  },
+  {
+    "key": "atlas-memory-off-execution-and-replay",
+    "kind": "lesson",
+    "text": "Agent Atlas 验收关闭记忆时，同时核对实际运行、文件工具、子任务、REST 和 SSE 回放的长期记忆读写。记录隔离运行和真实回执。",
+    "why": "授权文件和委派同轮成功时，旧回放读取记忆表三次。修复后执行和回放均为零，历史删除标记仍正常。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 的 Harness 研发与续接"
+  },
+  {
+    "key": "atlas-readonly-memory-replay",
+    "kind": "lesson",
+    "text": "Agent Atlas 只读记忆验收结合文件读取、委派和模型重试，分别观察授权召回、历史脱敏查询和写表，重开原数据后核对记忆和修订不变。",
+    "why": "回环原始协议两条组合用例共 213 条事件，均出现授权记忆召回，禁止写入和自动提炼。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-celery-unknown-result-evidence",
+    "kind": "lesson",
+    "text": "Agent Atlas 验收外部结果未知时，使用独立进程写入无害合成回执后中断，记录跨真实队列重投和人工核对的作业、操作及调用编号，再按原始次数核对。",
+    "why": "PostgreSQL 与 Redis Celery 联验只保留一次合成写入，额外两次重投不执行，授权核对保持幂等。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-windows-workspace-lab-and-e-environment",
+    "kind": "preference",
+    "text": "Agent Atlas 的 Windows 实验目录和临时运行数据放在当前仓库，Python、Node、浏览器、模型和依赖缓存放在 E 盘。",
+    "why": "用户明确纠正盘符归属。核对实际使用的两个端口、物理运行路径及已搬迁文件。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "AGENTS.md#项目资料"
+  },
+  {
+    "key": "atlas-xiaozhi-wifi-acceptance-boundary",
+    "kind": "lesson",
+    "text": "Agent Atlas 接小智时分别记录 OTA/WSS、云端转写与可解码语音、工作区来源权限、真机 Wi-Fi 与扬声器回执。固件配置和授权须绑定当前实体与工作区。",
+    "why": "本次 USB 与 WLAN 识别成功，云端合成设备走通语音收发。设备仍需要一次配置切换和实机播报确认。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-native-provider-release-proof",
+    "kind": "lesson",
+    "text": "Agent Atlas 的模型能力在兼容代理、隔离产品和已发布镜像上分别取回执。核对真实工具、输出、回放、权限和可回退版本后再关闭能力验收。",
+    "why": "原始代理探测成功后，首个产品候选仍实际重复调用计算器。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-phone-navigation-release",
+    "kind": "lesson",
+    "text": "Agent Atlas 修复手机导航前先在已发布版本实点并测网格尺寸，沿用现有入口，发布后用同尺寸核对唯一主区、选项跳转和返回。",
+    "why": "旧回归把导航与内容上下并存当作正确布局。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-source-connectors-delivery",
+    "kind": "lesson",
+    "text": "Agent Atlas 的源项目接入分开登记适配器制品、来源工作区授权和 Atlas 发布。用同一个源任务编号保存实际运行、回执、逐条回答回放和未获授权的线上状态。",
+    "why": "独立样本真实执行与公共环境可用性需要各自证据。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-real-index-format-matrix",
+    "kind": "lesson",
+    "text": "Agent Atlas 用实际解析器、已校验的本机嵌入权重和独立工作区记录每种必需文件的阶段、原件摘要、切片定位、向量与重启回读。坏文件、权限、替换和删除各有反例。",
+    "why": "同一轮用接口检索与向量表核对真实样本，排除关键词命中伪装成向量验证。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-workbench-overlay-release",
+    "kind": "lesson",
+    "text": "Agent Atlas 同轮涉及界面和网关的发布要分别绑定已验证制品、实际入口和可回退记录，并用线上签入复核确认工作台。项目续接记录指向同一轮的逐帧、协议和发布证据。",
+    "why": "本轮由旧界面逐帧复现和同版鉴权子请求回放确定两处原因，分别验证镜像覆盖与网关变更。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-real-embedding-switch-coverage",
+    "kind": "lesson",
+    "text": "Agent Atlas 用真实模型和同一项目的已发布文档验收嵌入切换。保存两套索引指纹，用实测查询区分选定范围完成、全范围部分重建、缺权重和回退。",
+    "why": "SQLite 验证了独立的 512 与 1024 维向量、断点补建、回退和删除。pgvector 对照以独立进程验证真实重建和旧行保持。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-account-capability-isolation",
+    "kind": "lesson",
+    "text": "Agent Atlas 以登录主体和工作包保存个人开关，验收身份隔离、逐项调用、重启读回和回退后恢复。单次运行冻结原配置，当前限制在后续执行前再次生效。",
+    "why": "双账号实际计算器、MCP、记忆、知识库和技能验证，内置浏览器刷新回读。回环小智直连工具也核对绑定账号。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-text-button-capsule",
+    "kind": "preference",
+    "text": "Agent Atlas 文字按钮的背景统一用胶囊圆角，覆盖主次操作、筛选、菜单选项、分段标签和主导航高亮。用同尺寸前后构建核对实际背景层和触控尺寸。",
+    "why": "用户以筛选与分类按钮为参考。桌面与手机实测筛选背景为 28 像素高，文字按钮与背景层共享圆角。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md 界面文字"
+  },
+  {
+    "key": "atlas-trial-capacity-by-runtime",
+    "kind": "lesson",
+    "text": "Agent Atlas 用冻结制品分开验证入口分流、按事务接纳的队列和上游故障恢复。并发容量记录目标环境、实际响应数和分位延迟，发布以隔离恢复与线上回读闭环。",
+    "why": "同一候选在 Windows 和 Linux 的高并发结果不同。隔离 Linux 的制品指纹、工作区组合和实际响应数可核对，线上先观察受控试运行。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project",
+    "codified": "Agent Atlas config/README.md 并发和故障恢复"
+  },
+  {
+    "key": "atlas-latency-phase-verification",
+    "kind": "lesson",
+    "text": "Agent Atlas 的答复性能先在同一线上工作区跑等价合成题，记录首字、总耗时、模型阶段和真实工具调用。算式和明确折扣可复用一次模型独立计算和一次计算器核验，出入须两边重算。总耗时和分段共用有效运行区间，工具跨度从实际发起算起，补充、审批和暂停期间不计入。",
+    "why": "两道计算题实际各走五轮模型，约20秒。旧工具计时包含模型复算，旧摘要遗漏规划和生成；本次回放展开后九段合计和总计都为22439毫秒。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-settings-and-voice-speed",
+    "kind": "lesson",
+    "text": "Agent Atlas 的小智独立语音配置取当前工作区与选库权限的交集。分别验收设备 Wi-Fi、专用 OTA、真实实体 WSS、扬声器及浏览器保存。语音速率用同一 Opus 输入比较停讲至首声，区分转写、首声与播完。",
+    "why": "本轮公网四组回放读取知识和记忆并返回可解码帧，真实设备仍需配网和扬声器回执。配置浏览器刷新与实体链路需要各自证明。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-demokit-full-coverage-confirmed-image",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 DemoKit 全量检查先冻结并核对线上镜像、API 源码和 Web 构建指纹。按同一最终收集清单合并各平台与真实可选依赖的原始测试报告。已在线且字节一致的候选执行同版本部署同步，并核对容器启动时间、就绪和线上文字与语音。",
+    "why": "本轮工作台与语音制品均可逐项核对，实际结论由回归、发布和线上回执共同支撑。",
+    "uses": 1,
+    "first_seen": "2026-11-23",
+    "last_confirmed": "2026-11-23",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-echoear-demo-workspace-ota",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 EchoEar 配网使用经设备登记的专用 OTA 地址，通过本机受限文件交付。说明要写清已绑定的 DemoKit 工作区，确认知识库和记忆适用范围。可用无设备头的 GET 核对地址存在。实体上线和扬声器结果单独实测。",
+    "why": "本次公网健康与设备专用入口均返回 200，现有配网地址对应验收工作区。原厂固件进入配网的实际操作仍以设备提示为准。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "agent-atlas-echoear-hotspot-after-existing-wifi",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 EchoEar 若已连路由器，说明引导应指明在开机搜索网络阶段轻触屏幕一次或短按 BOOT，然后按屏幕显示的名称查找配网热点。区分设备联网和设备取得 Atlas OTA 配置，使用该工作区的实际知识回执验证服务。",
+    "why": "实体已联网由屏幕和局域网同设备身份核对。重新进入配网动作由喵伴使用说明和板级上游代码支持。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "echoear-cloud-provisioning-and-vad",
+    "kind": "lesson",
+    "text": "Agent Atlas 的 EchoEar 独立核验 OTA、GetXConfig、WSS 和真实语音闭环。自动聆听以无手动停止的 Opus 验收，分别记录说完到退出聆听、转写和可解码首声。候选须用带句中停顿的语句检查完整性。",
+    "why": "EchoEar 真机与 20261124095442 公网对照，快速接收和首声是两个不同阶段。",
+    "uses": 2,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "previous": {
+      "text": "Agent Atlas 的 EchoEar 上线应分别核验真机 OTA、厂商 GetXConfig、WSS 握手和实际语音闭环；自动断句以无手动停止的 Opus 输入验证，计时从同一段语音结束到第一段可解码回复。",
+      "replaced_at": "2026-11-24"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-front-desk-workflow",
+    "kind": "preference",
+    "text": "Agent Atlas 的小智在已建立连接后保持在线，语音对话实时进入设备绑定的工作区，明确客房服务请求生成前台待确认卡片，工作人员确认后原设备自动播报接单状态。",
+    "why": "2026-11-24 用户指出每次等待连接、当前页面看不到实时聊天，并要求送拖鞋请求由前台确认后回复。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-echoear-single-turn-tap",
+    "kind": "preference",
+    "text": "Agent Atlas 的 EchoEar 每轮只在用户主动点按时采集语音，答完回待机并保持网络连接；设备在线、麦克风采集和接单回执各自验证。",
+    "why": "2026-11-24 用户明确要求不一直聆听、点击对话并持续保持连接。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-echoear-online-standby",
+    "kind": "preference",
+    "text": "Agent Atlas 的 EchoEar 联网后在待机时保持语音连接，只有点按才开始收音，答完关闭收音并回待机。",
+    "why": "用户明确要求点击对话，同时实时保持连接，真机确认了单轮回到待机。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-step-seconds-and-e-drive",
+    "kind": "preference",
+    "text": "Agent Atlas 小智语音沿用文本消息与折叠执行步骤，界面显示整秒和短于一秒的提示，数据保留原始实测值。Windows 代码和实验结果沿用项目目录，运行环境、缓存与进程临时目录放在 E 盘。",
+    "why": "用户要求分步耗时显示到秒，并将 C 盘项目文件移至 E 盘。借助文件哈希与本机回读复核迁移。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md"
+  },
+  {
+    "key": "atlas-voice-shared-tool-dispatch",
+    "kind": "preference",
+    "text": "Agent Atlas 的小智语音按意图和授权选择真实工具，已知意图与模型工具调用共用执行入口。路由只提取参数，正文依据实际输出，步骤耗时由执行者计量。用变换问法、日期、时区与不同工具覆盖验收。",
+    "why": "用户确认完整圆屏文字后，明确要求真实调用及避免逐题写固定答复。日期快路径和模型调用已经使用同一工具函数。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md"
+  },
+  {
+    "key": "atlas-desk-request-summary",
+    "kind": "preference",
+    "text": "Agent Atlas 小智把客户最后确认的客房需求提炼为前台工单，保留数量、时段和配送限制。房号沿用设备配对及识别规则，需求有歧义时先询问。",
+    "why": "用户要求前台查看整理后的需求。两种语音服务和自定义回复已在隔离实例实际验证。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-clear-workbench",
+    "kind": "preference",
+    "text": "Agent Atlas 小智在当前工作区清空记录时，用持久化清空时间同步清空语音对话、前台工单展示和知识库引用，新业务继续显示。",
+    "why": "用户要求清空记录同时清空中间业务结果。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-first",
+    "kind": "preference",
+    "text": "Agent Atlas 小智优先给即时语音反馈，同时识别意图。查资料、计算或办理业务时继续执行实际工具，核验后播报结果。验收拆开记录说完到首声和说完到结果的时间。",
+    "why": "用户要求减少听觉空白，知识库和业务准确性仍需真实依据。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-voice-query-only",
+    "kind": "preference",
+    "text": "Agent Atlas 小智普通问答直接播正式答复。只有真实查询已经开始且仍在等待时，播一次正在查询。后台处理耗时与实际工具耗时分别记录。",
+    "why": "通用等待句在未触发任何查询的对话也会出现，用户要求只在需要查询时提示。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-knowledge-directory",
+    "kind": "lesson",
+    "text": "验收 Atlas 小智知识库时，用同一已配对工作区分别验证库名、已发布文档清单、正文引用和关闭知识库后的行为。",
+    "why": "目录问题可在已有已发布资料时触发原文未命中，单测正文检索看不出这类故障。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-answer-quality-cross-surface",
+    "kind": "lesson",
+    "text": "Atlas 用真实失败问法归类复测网页、设备 MCP 和语音，分别检查普通问答、日期时区、计算、公开信息、知识库正文与跟问。",
+    "why": "目录答对无法覆盖问资料内容。网页和语音可能对相同资料给出不同状态，验收要核对各端实际答复和工具证据。",
+    "uses": 1,
+    "first_seen": "2026-11-24",
+    "last_confirmed": "2026-11-24",
+    "scope": "project"
+  },
+  {
+    "key": "atlas-xiaozhi-single-local-project",
+    "kind": "preference",
+    "text": "Agent Atlas 小智底栏依次为 MCP、知识库、记忆。先开启 MCP 的 RAG，才可启用知识库并选择一个经授权的外部 RAG 项目。",
+    "why": "2026-11-25 用户最后明确知识库位于外部 MCP，取代先前的本地项目说法。",
+    "uses": 2,
+    "first_seen": "2026-11-25",
+    "last_confirmed": "2026-11-25",
+    "previous": {
+      "text": "Agent Atlas 小智右栏底部的知识库选择限一个本站本地项目，可跟随工作区；联网检索及配套网页读取由 MCP 选项控制。",
+      "replaced_at": "2026-11-25"
+    },
+    "scope": "project",
+    "codified": "Agent Atlas AGENTS.md › 界面文字"
+  },
+  {
+    "key": "atlas-natural-memory-replies",
+    "kind": "preference",
+    "text": "Agent Atlas 网页和小智的普通问答直接表达相关的有效记忆，按用户身份和已保存条件回答。明确查询记录、来源或原文时按该意图呈现。",
+    "why": "用户要求普通答复省略查阅记忆的叙述，真实网页与配对接口分别用同一多轮场景验证。",
+    "uses": 1,
+    "first_seen": "2026-11-25",
+    "last_confirmed": "2026-11-25",
+    "scope": "project",
+    "codified": "D:/Codes/Agent/AGENTS.md › 界面文字"
+  },
+  {
+    "key": "project-progress-single-markdown",
+    "kind": "preference",
+    "text": "项目进度从业务方角度交代总体状态，并逐项写业务功能、具体交付进展、负责人、协作或验收人及待确认事项。合同与当期进展相关时记录。项目分工和验收资料用于核实，工程细节沿用原记录。",
+    "why": "用户指出仅有阶段和状态过于简单，要求写具体功能、具体进度和人员关联。",
+    "uses": 3,
+    "first_seen": "2026-11-26",
+    "last_confirmed": "2026-11-26",
+    "previous": {
+      "text": "项目进度只从业务角度写目前状态，记录当前阶段与当前状态。合同与当期进展相关时补充合同状态，验收写整体结果。项目材料用于核实，功能开发、技术细节和历史流水留在原记录。",
+      "replaced_at": "2026-11-26"
+    },
+    "codified": "references/project-progress.md › 填写口径"
+  },
+  {
+    "key": "numbered-project-internal-layout",
+    "kind": "preference",
+    "text": "目录整理沿用既有项目根目录名。按仓库真实路径与已有审批识别项目结构，正式资料用实际序号和短文种，开发、测试、发布、运维和变更记录按用途归档。",
+    "why": "多项目目录与对应材料已按现行项目规则核对。",
+    "uses": 1,
+    "first_seen": "2026-11-26",
+    "last_confirmed": "2026-11-26",
+    "codified": "references/project-structure.md › 项目目录标准、编号与归档"
+  },
+  {
+    "key": "018-mes-formal-delivery-rebaseline",
+    "kind": "fact",
+    "text": "018-MES 的用户在 2026 年 12 月 3 日确认，现有导航完善、业务表单和后台数据库纳入客户正式交付，沿原逐文件矩阵重新确认项目基线。",
+    "why": "项目变更 CHG-002 明确确认范围，正式文件和实施仍按各阶段门禁处理。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project"
+  },
+  {
+    "key": "018-mes-legacy-crawl-recovery",
+    "kind": "lesson",
+    "text": "018-MES 既有逐文件项目的原 Crawl 归档确实缺失。范围变更已确认且新版需求已批准后，用 recover-crawl 按本项目核验完成的调研证据恢复绑定，另行执行普通调研阶段完成命令。",
+    "why": "实际恢复保留原路径、新路径、变更编号及用户授权。APPROVAL-010 保持有效。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project",
+    "codified": "references/runbook.md › 开始之前"
+  },
+  {
+    "key": "four-document-groups-and-repository-scaffold",
+    "kind": "preference",
+    "text": "新建和既有项目统一使用 01-原始文件、02-对接资料、03-开发文档、04-工程记录。旧路径只用于迁移和核验历史，旧成稿包括已批准原件归档保全，未完成事项用现行模板和事实生成。核对原批准后跳过有效通过的文件或阶段，从下一项未完成事项继续；仅目录与模板变化不触发重新审批。",
+    "why": "用户纠正规则：既有项目也使用同一结构，禁止复用旧成稿，已审批文件直接续接下项。",
+    "uses": 2,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "previous": {
+      "text": "模板和新项目 docs 统一使用 01-原始文件、02-对接资料、03-开发文档、04-工程记录。原件、双方往来文件、开发测试说明、工程与文档修订记录分别归档。新骨架具备源码、配置、数据、测试、日志、素材、维护脚本、迁移和部署目录。已登记项目沿用原目录。",
+      "replaced_at": "2026-12-03"
+    },
+    "codified": "references/project-structure.md#既有项目换用现行目录"
+  },
+  {
+    "key": "018-mes-rebaseline-client-intake",
+    "kind": "lesson",
+    "text": "018-MES 正式交付重定基线时，保留经批准的空白确认表作为审批版本，为本轮回填另建同字节副本。历史回填留档，本轮回传后再导入。",
+    "why": "使填写操作和审批哈希互不影响，并保留两轮确认的期限与业务口径。",
+    "uses": 2,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "previous": {
+      "text": "018-MES 重新确认正式交付范围时，业务逻辑按已审功能逐条生成。历史回填及文件保留，新的审核结果和现场资料留空，按本轮回传重新导入。",
+      "replaced_at": "2026-12-03"
+    },
+    "scope": "project"
+  },
+  {
+    "key": "018-mes-docs-purpose-check",
+    "kind": "lesson",
+    "text": "整理 018-MES 既有逐文件项目时，按原矩阵核对目录名，逐件查归属和版次，客户历史回填归入原件档案，已作废开发页归入历史版本。",
+    "why": "按后缀和编号通过的文件仍可能是历史回填或作废稿。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project"
+  },
+  {
+    "key": "018-mes-current-layout-with-legacy-approvals",
+    "kind": "lesson",
+    "text": "018-MES 换用现行四类文档目录后，按原逐文件审批顺序续做；保留迁移前原件、账本和模板凭据，验证新路径、旧摘要及第一待办。",
+    "why": "目录迁移不改变已确认业务事项，生成、审批和后续验收须读取现行路径。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project"
+  },
+  {
+    "key": "fixed-template-file-numbering",
+    "kind": "preference",
+    "text": "02-对接资料和03-开发文档强制使用模板固定编号；缺用模板保留空号，其他模板保持原编号，非模板文件不加序号。08专属合作协议书，09仍是需求变更确认表。旧外发文件名只用于核对历史记录。",
+    "why": "用户明确要求两类编号固定、缺项跳过、非模板不编号。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "codified": "references/project-structure.md#编号与归档"
+  },
+  {
+    "key": "project-functional-spec-from-reference",
+    "kind": "preference",
+    "text": "商业项目第二批从项目事实和 System 行业参考目录生成 01-功能说明.html，与技术方案、前端开发说明、后端开发说明一起归档，目录以实际项目矩阵为准。",
+    "why": "用户要求具体项目生成项目版文档并沿用 Luz-Project 归档和阶段规则。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "codified": "references/commercial-project.md#三次确认和实施基线"
+  },
+  {
+    "key": "010erp-standard-layout-legacy-evidence",
+    "kind": "lesson",
+    "text": "010ERP 将历史材料按文种迁入现行目录，正式批次保留独立位置。状态根保存同字节档案和路径映射，已有工程入口通过别名维持。",
+    "why": "旧商业矩阵目录与现行固定编号不同，已有历史架构绑定原哈希。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-scope-first-package-confirmation",
+    "kind": "lesson",
+    "text": "010ERP 先用客户一期七项范围及可观察结果一起确认需求和方案。企业审批、计量与整合由实际样单和账套回执继续核对。",
+    "why": "客户修订稿、隔离演示和目标环境的验收证据职责不同。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-shared-crawl-retention-conflict",
+    "kind": "lesson",
+    "text": "010ERP 首批检索封存后，已绑定的任务无法接受第二批新记录；同一项目的多阶段研究应在首次结论前登记后续阶段。恢复须保护原审批、原结论和证据哈希。",
+    "why": "首批记录有效但正式 design 构建要求复用绑定的已封存任务。",
+    "uses": 1,
+    "first_seen": "2026-12-03",
+    "last_confirmed": "2026-12-03",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-durable-finance-jobs-review",
+    "kind": "lesson",
+    "text": "010ERP一期处理票据识别、工资试算、往来对账和引出时，提交受理、后台结果、业务复核和外部入账分别回读。原件旁保留 OCR 定位和手工校正，试算异常定位员工，任务在断线恢复后仍可查询。",
+    "why": "用户本次明确提出异步四态、幂等、超时和过期判断，项目变更登记 CHG-001。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-login-reviewed-payroll-isolation",
+    "kind": "lesson",
+    "text": "010ERP一期演练的登录使用独立财务和员工账户。员工工资条通过服务端绑定的员工编号读取。把工资条的发布与查收留在服务端，避免通过浏览器岗位切换决定权限。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-local-review-remember-sign-in",
+    "kind": "lesson",
+    "text": "010ERP本机演练通过浏览器密码管理器预填、持续会话及短效单次本机入口减少密码输入。显式退出撤销当前会话。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-sidebar-outline-account-profile",
+    "kind": "preference",
+    "text": "010ERP侧栏金蝶记账和任务中心使用细黑色描边，内部留白。账号卡片位于桌面侧栏左下角，点击进入个人中心。",
+    "why": null,
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project"
+  }
+]
