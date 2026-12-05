@@ -120,8 +120,9 @@ def project_context(root: Path | None) -> dict[str, Any] | None:
     if not path.is_file():
         return None
     data = json.loads(path.read_text(encoding="utf-8-sig"))
-    # A function the change ledger removed (status removed) keeps its number but is no longer part of the project: no card, no module of its own, no use of its surface.
-    features = [f for f in data.get("features", []) if f.get("status", "in-scope") != "removed"]
+    from client_data import active_features
+
+    features = active_features(data)
     used = {str(f.get("module")) for f in features}
     modules = [m for m in data.get("modules", []) if not features or str(m.get("id")) in used]
     return {"modules": modules, "features": features, "surfaces": {f.get("surface") for f in features if f.get("surface")}}
@@ -564,6 +565,8 @@ CSS = """<style>
 .tcap{margin:20px 0 6px;color:var(--ink)}
 figure.fig,figure.shot{margin:18px 0}
 figure.fig svg{width:100%;height:auto;display:block}
+.fig-scroll{max-inline-size:100%;overflow-x:auto}
+.fig-scroll-tip{display:none}
 figure.shot img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px}
 figure.shots{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
 figure.shots figure.shot{margin:0}
@@ -585,6 +588,10 @@ div.proto{margin:0 0 18px;border:1px solid var(--line);border-radius:12px;overfl
 .proto-act a:hover,.proto-act button:hover{background:var(--tint1)}
 div.proto iframe{display:block;width:100%;border:0;background:#f5f6f8}
 @media(max-width:700px){.twrap{overflow-x:auto}.twrap table.tbl{table-layout:auto}.twrap .tbl th,.twrap .tbl td{min-width:4.5em;overflow-wrap:normal;word-break:normal}}
+@media screen and (max-width:1000px){
+figure.fig svg{min-inline-size:var(--figure-width)}
+.fig-scroll-tip{display:block;margin:0 0 4px;font-size:var(--md-table);color:var(--ink)}
+}
 </style>"""
 FS, FS_NAME = 14, 16
 
@@ -626,7 +633,13 @@ def _box(x: float, y: float, w: float, h: float, name: str, note: str = "") -> s
 
 
 def _svg(width: float, height: float, body: str, label: str) -> str:
-    return f'<svg role="img" aria-label="{E(label, quote=True)}" viewBox="0 0 {width:.0f} {height:.0f}" xmlns="http://www.w3.org/2000/svg"><title>{E(label)}</title>{body}</svg>'
+    name = E(label, quote=True)
+    return (
+        '<span class="fig-scroll-tip" aria-hidden="true">横向滑动查看全图</span>'
+        f'<div class="fig-scroll" role="region" aria-label="{name}" tabindex="0" style="--figure-width:{width:.0f}px">'
+        f'<svg role="img" aria-label="{name}" viewBox="0 0 {width:.0f} {height:.0f}" '
+        f'xmlns="http://www.w3.org/2000/svg"><title>{E(label)}</title>{body}</svg></div>'
+    )
 
 
 def figure_layers(b: dict[str, Any]) -> str:

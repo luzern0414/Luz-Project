@@ -2654,5 +2654,100 @@
     "first_seen": "2026-12-04",
     "last_confirmed": "2026-12-04",
     "scope": "project"
+  },
+  {
+    "key": "010erp-local-employee-identity-verification",
+    "kind": "lesson",
+    "text": "010ERP 管理后台导入实名 XLS 时按可见源表与原件哈希登记，按源行逐条回读，缺失或重复工号及缺合同主体均保留原始记录，员工状态待核验期间阻止账号绑定。",
+    "why": "39 条实际员工记录可追溯，四条身份问题不触发错误开户，相同文件重复导入无新增副作用。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project",
+    "codified": "admin-console/README.md 开始使用"
+  },
+  {
+    "key": "010erp-brand-and-current-login-prefill",
+    "kind": "lesson",
+    "text": "010ERP 管理后台按用户提供的原始品牌图统一登录页、侧栏与标签图，验收时核对拷贝哈希。真实账号的当前表单预填使用本机初始化凭据，保留正常认证并清除临时入口。",
+    "why": "实际运行页显示正确品牌和遮蔽后的密码字段，网页源码未携带凭据。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-overview-scope-brand",
+    "kind": "lesson",
+    "text": "010ERP 员工概览与员工档案共用读取权限和完整部门路径。主题绿色从用户指定品牌原图取样，Logo 保留原始颜色，深绿色衍生档用于文字和按钮。",
+    "why": "按部门下钻可核对人数，重叠权限不会重复计数，品牌原色与文字对比度均可核验。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project",
+    "codified": "admin-console/docs/04-工程记录/开发/界面交互契约.md 管理概览"
+  },
+  {
+    "key": "010erp-cockpit-metrics-and-department-drilldown",
+    "kind": "lesson",
+    "text": "010ERP 驾驶舱从运行中的 OpenAPI、智能体配置和流程版本计算有效指标。部门下钻与图表共用员工读取范围，按账套显示已授权流程和直接或继承权限。",
+    "why": "真实数据和隔离数据各验其适用范围，零流程显示实际状态，接口操作数可同契约复算。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project",
+    "codified": "admin-console/docs/04-工程记录/开发/界面交互契约.md 管理概览、部门详情"
+  },
+  {
+    "key": "010erp-four-color-department-pie",
+    "kind": "lesson",
+    "text": "010ERP 基于原标识四色映射图表类别和组件状态，统一导航图标颜色。一级部门饼图合并下级人数，按旧的员工作用域同时校验图表人数、合同公司分组和跨公司档案。",
+    "why": "实测7组共39条，账套下拉可由键盘和鼠标使用，原始标识未重编码。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project",
+    "codified": "admin-console/docs/04-工程记录/开发/界面交互契约.md 管理概览与账套筛选"
+  },
+  {
+    "key": "010erp-provider-model-discovery",
+    "kind": "lesson",
+    "text": "010ERP 模型配置以服务商与地址预设、实时目录和手动回退组合。账号的API Key由服务端加密存储，只在同服务商同地址编辑时沿用。",
+    "why": "实测官方地址要求鉴权，隔离用例覆盖自动发现、手动填写、模型绑定和旧数据迁移。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project",
+    "codified": "admin-console/README.md 接口与模型"
+  },
+  {
+    "key": "018-mes-deferred-intake-architecture",
+    "kind": "lesson",
+    "text": "018-MES 暂缓回填时以明确授权及批准工作簿绑定推进架构，按拟定数据口径编制，64 项有效功能的入口和技术方案逐项对应。",
+    "why": "保留现场复核和真实联调门禁；演练功能继续留在历史范围。",
+    "uses": 1,
+    "first_seen": "2026-12-04",
+    "last_confirmed": "2026-12-04",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-separated-relocation-verification",
+    "kind": "lesson",
+    "text": "010ERP 双端工程的可移动验收须从无原运行配置的副本试打包，随后实测使用打包资产的发票和凭证功能。",
+    "why": "只测管理后台和启动进程时未发现缺少凭证核对模板。异地回归触发实际凭证引出后定位。",
+    "uses": 1,
+    "first_seen": "2026-12-05",
+    "last_confirmed": "2026-12-05",
+    "scope": "project"
+  },
+  {
+    "key": "010erp-split-runtime-evidence",
+    "kind": "lesson",
+    "text": "010ERP 交付进度按功能编号链接本轮证据，将本机正在运行的版本、当前源码的真实网关联调和客户正式验收分别记实。",
+    "why": "现行工作台返回旧资源版本，当前仓库实测已通过真实网关，正式构建仍受共享调研档案绑定。",
+    "uses": 1,
+    "first_seen": "2026-12-05",
+    "last_confirmed": "2026-12-05",
+    "scope": "project"
   }
 ]

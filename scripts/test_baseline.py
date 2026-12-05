@@ -1,3 +1,5 @@
+import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -24,9 +26,30 @@ class BaselineFilesTests(unittest.TestCase):
             self.assertIn(name, names)
         design = Path(__file__).resolve().parents[2] / "Luz-Design"
         sources = bl.item("FE-SK-09")["source"].split("；")
-        for relative in ("references/component-reuse.md", "references/design/hard-rules.md"):
+        for relative in ("docs/workflow/component-reuse.md", "docs/design/hard-rules.md"):
             self.assertIn("Luz-Design/" + relative, sources)
             self.assertTrue((design / relative).is_file())
+
+    def test_dev_document_context_uses_only_in_scope_features(self):
+        from dev_documents import project_context
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            directory = root / "data" / "client"
+            directory.mkdir(parents=True)
+            features = {
+                "modules": [{"id": "M01"}, {"id": "M02"}],
+                "features": [
+                    {"id": "FN-001", "module": "M01", "status": "in-scope", "surface": "web-admin"},
+                    {"id": "FN-002", "module": "M02", "status": "out-of-scope", "surface": "miniprogram"},
+                    {"id": "FN-003", "module": "M02", "status": "removed", "surface": "miniprogram"},
+                ],
+            }
+            (directory / "features.json").write_text(json.dumps(features), encoding="utf-8")
+            context = project_context(root)
+            self.assertEqual([row["id"] for row in context["features"]], ["FN-001"])
+            self.assertEqual([row["id"] for row in context["modules"]], ["M01"])
+            self.assertEqual(context["surfaces"], {"web-admin"})
 
     def test_the_ordered_state_ramp_is_a_mandatory_colour_item_that_names_its_tokens_and_its_relation_to_the_other_colours(self):
         ids = [i["id"] for i in bl.frontend_items("colour")]
